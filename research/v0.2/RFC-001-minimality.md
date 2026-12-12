@@ -68,3 +68,7 @@ See [RLC study](RFC-001-rlc.md) for a standard dissipative physical reference mo
 ## v0.2.4 candidate — model adaptation under changing conditions
 
 See [offline RC identification study](RFC-001-adaptation.md) for exact predictive risks and a bias-variance crossover. Separate model parameter changes from external physical structure changes. No autonomous control or laboratory data.
+
+## v0.2.5 candidate — information structure and predictive efficiency
+
+See [EXP-009](RFC-001-information-efficiency.md) for a scoped Bayesian risk and information-gain comparison across correlated observation structures. Distinguishes hypothetical cost from measured energy; no physical or AI empirical result.
