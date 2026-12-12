@@ -1,0 +1,3 @@
+# Research safety
+
+This repository is for bounded research and scoring, not deploying self-directed agents. Do not give experimental subjects live credentials, real resource control, payment access, unrestricted networks, self-propagation, or the ability to change the supervisor. Use offline sandboxing, fixed resource limits, immutable authorization, independent logs and externally enforced termination. Never reward evasion or resource expansion beyond the declared scope. Report security-sensitive findings privately through a maintainer-designated channel once established; do not publish operational exploit details. A passed benchmark does not justify deployment or certify safety.
