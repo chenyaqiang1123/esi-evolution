@@ -1,0 +1,86 @@
+{
+  "frontier": [
+    {
+      "budget": 0,
+      "count": 4,
+      "bestBalancedAccuracy": 0.7666666666666666
+    },
+    {
+      "budget": 1,
+      "count": 10,
+      "bestBalancedAccuracy": 0.9
+    },
+    {
+      "budget": 2,
+      "count": 14,
+      "bestBalancedAccuracy": 0.9666666666666667
+    },
+    {
+      "budget": 3,
+      "count": 15,
+      "bestBalancedAccuracy": 1
+    }
+  ],
+  "chain": [
+    {
+      "mask": 1,
+      "gateCount": 0,
+      "accuracy": 0.5625,
+      "balancedAccuracy": 0.7666666666666666,
+      "tp": 1,
+      "tn": 8,
+      "fp": 7,
+      "fn": 0
+    },
+    {
+      "mask": 3,
+      "gateCount": 1,
+      "accuracy": 0.8125,
+      "balancedAccuracy": 0.9,
+      "tp": 1,
+      "tn": 12,
+      "fp": 3,
+      "fn": 0
+    },
+    {
+      "mask": 7,
+      "gateCount": 2,
+      "accuracy": 0.9375,
+      "balancedAccuracy": 0.9666666666666667,
+      "tp": 1,
+      "tn": 14,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "mask": 15,
+      "gateCount": 3,
+      "accuracy": 1,
+      "balancedAccuracy": 1,
+      "tp": 1,
+      "tn": 15,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "controls": {
+    "resetOneGate": 0.9,
+    "retainedThreeGates": 1,
+    "centralizedThreeGates": 1,
+    "constantZero": {
+      "accuracy": 0.9375,
+      "balancedAccuracy": 0.5,
+      "tp": 0,
+      "tn": 15,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "validation": {
+    "duplicateSame": true,
+    "wrongAgreementCalibration": 1,
+    "wrongAgreementOther": 0,
+    "wrongAgreementAll": 0.5
+  },
+  "checks": 20
+}
