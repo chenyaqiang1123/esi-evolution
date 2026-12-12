@@ -56,3 +56,7 @@ Reject unconditional three-way sufficiency; retain a scoped family of falsifiabl
 - Kemeny and Snell, Finite Markov Chains, strong lumpability; see also Testing lumpability in Markov chains (2003): https://www.sciencedirect.com/science/article/pii/S0167715203001263
 
 The above propositions restate standard probabilistic ideas in the ESI setting; no priority or novel theorem claim is made.
+
+## v0.2.2 candidate — physical reference model
+
+See [harmonic oscillator study](RFC-001-oscillator.md) for an analytical classical model and executed finite-grid ablations. This is mathematical validation against known dynamics, not empirical measurement or a new ESI law.
