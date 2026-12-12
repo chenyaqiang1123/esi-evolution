@@ -1,0 +1,288 @@
+{
+  "p": 0.25,
+  "checks": 135,
+  "rows": [
+    {
+      "name": "reset",
+      "q": 0,
+      "r": 0,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 5,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 7,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 9,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        }
+      ]
+    },
+    {
+      "name": "perfect",
+      "q": 1,
+      "r": 0,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 3,
+          "bayesRisk": 0.15625,
+          "majorityRisk": 0.15625,
+          "continuityGain": 0.09375,
+          "normalization": 1
+        },
+        {
+          "g": 5,
+          "expectedRecords": 5,
+          "bayesRisk": 0.103515625,
+          "majorityRisk": 0.103515625,
+          "continuityGain": 0.146484375,
+          "normalization": 1
+        },
+        {
+          "g": 7,
+          "expectedRecords": 7,
+          "bayesRisk": 0.070556640625,
+          "majorityRisk": 0.070556640625,
+          "continuityGain": 0.179443359375,
+          "normalization": 1
+        },
+        {
+          "g": 9,
+          "expectedRecords": 9,
+          "bayesRisk": 0.04892730712890625,
+          "majorityRisk": 0.04892730712890625,
+          "continuityGain": 0.20107269287109375,
+          "normalization": 1
+        }
+      ]
+    },
+    {
+      "name": "erasure",
+      "q": 0.7,
+      "r": 0,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 2.19,
+          "bayesRisk": 0.21784375,
+          "majorityRisk": 0.21784375,
+          "continuityGain": 0.03215625,
+          "normalization": 0.9999999999999996
+        },
+        {
+          "g": 5,
+          "expectedRecords": 2.7731,
+          "bayesRisk": 0.19151263061347645,
+          "majorityRisk": 0.19151263061347645,
+          "continuityGain": 0.05848736938652355,
+          "normalization": 0.9999999999999997
+        },
+        {
+          "g": 7,
+          "expectedRecords": 3.058819,
+          "bayesRisk": 0.18047668638410996,
+          "majorityRisk": 0.18047668638410996,
+          "continuityGain": 0.06952331361589004,
+          "normalization": 0.9999999999999948
+        },
+        {
+          "g": 9,
+          "expectedRecords": 3.19882131,
+          "bayesRisk": 0.17541778126931448,
+          "majorityRisk": 0.17541778126931448,
+          "continuityGain": 0.07458221873068552,
+          "normalization": 0.9999999999999898
+        }
+      ]
+    },
+    {
+      "name": "distortion",
+      "q": 1,
+      "r": 0.1,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 3,
+          "bayesRisk": 0.211,
+          "majorityRisk": 0.211,
+          "continuityGain": 0.03900000000000001,
+          "normalization": 0.9999999999999999
+        },
+        {
+          "g": 5,
+          "expectedRecords": 5,
+          "bayesRisk": 0.1985977216,
+          "majorityRisk": 0.20627295040000004,
+          "continuityGain": 0.0514022784,
+          "normalization": 0.9999999999999999
+        },
+        {
+          "g": 7,
+          "expectedRecords": 7,
+          "bayesRisk": 0.19150635395981808,
+          "majorityRisk": 0.21277265384040941,
+          "continuityGain": 0.058493646040181924,
+          "normalization": 1
+        },
+        {
+          "g": 9,
+          "expectedRecords": 9,
+          "bayesRisk": 0.188975486079031,
+          "majorityRisk": 0.22355370753163592,
+          "continuityGain": 0.061024513920969,
+          "normalization": 0.9999999999999988
+        }
+      ]
+    },
+    {
+      "name": "both",
+      "q": 0.7,
+      "r": 0.1,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 2.19,
+          "bayesRisk": 0.236623,
+          "majorityRisk": 0.252163,
+          "continuityGain": 0.013377,
+          "normalization": 0.9999999999999998
+        },
+        {
+          "g": 5,
+          "expectedRecords": 2.7731,
+          "bayesRisk": 0.23087073777276546,
+          "majorityRisk": 0.24924120969744581,
+          "continuityGain": 0.019129262227234545,
+          "normalization": 1.0000000000000004
+        },
+        {
+          "g": 7,
+          "expectedRecords": 3.0588189999999997,
+          "bayesRisk": 0.22991084969737138,
+          "majorityRisk": 0.25157599876571435,
+          "continuityGain": 0.020089150302628617,
+          "normalization": 0.9999999999999986
+        },
+        {
+          "g": 9,
+          "expectedRecords": 3.1988213099999996,
+          "bayesRisk": 0.22971823799672814,
+          "majorityRisk": 0.2537974828963299,
+          "continuityGain": 0.020281762003271864,
+          "normalization": 1.0000000000000016
+        }
+      ]
+    },
+    {
+      "name": "randomized",
+      "q": 1,
+      "r": 0.5,
+      "rows": [
+        {
+          "g": 1,
+          "expectedRecords": 1,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.25,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 3,
+          "expectedRecords": 3,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.375,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 5,
+          "expectedRecords": 5,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.40625,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 7,
+          "expectedRecords": 7,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.421875,
+          "continuityGain": 0,
+          "normalization": 1
+        },
+        {
+          "g": 9,
+          "expectedRecords": 9,
+          "bayesRisk": 0.25,
+          "majorityRisk": 0.431640625,
+          "continuityGain": 0,
+          "normalization": 1
+        }
+      ]
+    }
+  ]
+}
