@@ -12,3 +12,7 @@ Counterexamples: a static archive can preserve knowledge but lacks active organi
 Evidence labels: individual competence, bounded initiative, collective coordination, cumulative transmission candidate. Preserve separate dimensions; avoid a binary civilization verdict until validated. No self-preservation, acquisition of real resources, unauthorized replication, evasion, or modification of governance in tests. Use passive review of bounded records.
 
 Acceptance: publish definitions, discriminant examples, preregistered comparisons, and explicit uncertainty. If matched controls reproduce the same results, withdraw the incremental-capability claim. Reference: Mesoudi & Thornton (2018), https://pmc.ncbi.nlm.nih.gov/articles/PMC6015846/ .
+
+## v0.2.6 candidate — static collective predictive evidence
+
+See [EXP-010](RFC-003-collective-evidence.md), a bridge from RFC-001 to ACB-O. Exact static examples distinguish correlated errors, higher-order dependence, complementary evidence, and aggregation cost. They do not establish persistent organization or civilization.

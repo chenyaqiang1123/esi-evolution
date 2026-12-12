@@ -1,0 +1,158 @@
+{
+  "p": 0.25,
+  "mixture": [
+    {
+      "rho": 0,
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "majorityError": 0.15625,
+      "correlation": 0
+    },
+    {
+      "rho": 0.25,
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.109375,
+        0.109375,
+        0.109375
+      ],
+      "majorityError": 0.1796875,
+      "correlation": 0.25
+    },
+    {
+      "rho": 0.5,
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.15625,
+        0.15625,
+        0.15625
+      ],
+      "majorityError": 0.203125,
+      "correlation": 0.5
+    },
+    {
+      "rho": 0.75,
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.203125,
+        0.203125,
+        0.203125
+      ],
+      "majorityError": 0.2265625,
+      "correlation": 0.75
+    },
+    {
+      "rho": 1,
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "majorityError": 0.25,
+      "correlation": 1
+    }
+  ],
+  "higher": [
+    {
+      "t": 0,
+      "countProbabilities": [
+        0.4375,
+        0.375,
+        0.1875,
+        0
+      ],
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "majorityError": 0.1875,
+      "correlation": 0
+    },
+    {
+      "t": 0.015625,
+      "countProbabilities": [
+        0.421875,
+        0.421875,
+        0.140625,
+        0.015625
+      ],
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "majorityError": 0.15625,
+      "correlation": 0
+    },
+    {
+      "t": 0.0625,
+      "countProbabilities": [
+        0.375,
+        0.5625,
+        0,
+        0.0625
+      ],
+      "marginal": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "pairwise": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "majorityError": 0.0625,
+      "correlation": 0
+    }
+  ],
+  "xorResult": {
+    "aOnly": 0.5,
+    "bOnly": 0.5,
+    "joint": 0,
+    "constantPredictions": 0.5
+  },
+  "checks": 23,
+  "illustrativeCost": {
+    "individual": 1,
+    "group": 3.5,
+    "independentGain": 0.09375,
+    "breakEvenLambda": 0.0375
+  }
+}
