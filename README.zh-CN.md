@@ -2,7 +2,9 @@
 
 [English](README.md) · [理论正文](theory/ESI-v0.1.md) · [基准测试规范](benchmark/ACB-v0.1.md) · [研究路线](ROADMAP.md)
 
-**状态：v0.1.0 发布候选草案。** ESI 是开放研究提案，而非已确立的物理定律；项目发起者身份已确认；历史版本的 MIT 授权保持不变，新增理论文档按明确标注采用 CC BY 4.0。
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132154.svg)](https://doi.org/10.5281/zenodo.25132154)
+
+**状态：v0.2.1 已存档研究快照。** ESI 是开放研究提案，而非已确立的物理定律；项目发起者身份已确认；历史版本的 MIT 授权保持不变，新增理论文档按明确标注采用 CC BY 4.0。
 
 ## 核心问题
 
@@ -34,4 +36,4 @@ python -m unittest discover -s tests -v
 
 ## 项目发起者与引用
 
-**陈亚强（yaqiang.chen） · Independent Researcher（独立研究者）**。见 [作者信息](AUTHORS.md)、[标准引用](CITATION.cff)、[研究起源](ORIGIN.md)、[贡献记录](CONTRIBUTIONS.md)、[AI 辅助声明](AI-DISCLOSURE.md) 和 [许可证范围](LICENSES.md)。已有 MIT 授权保持不变；未来新增理论文档按明确标注采用 CC BY 4.0。DOI 与论文作者名单待确认。
+**陈亚强（yaqiang.chen） · Independent Researcher（独立研究者）**。见 [作者信息](AUTHORS.md)、[标准引用](CITATION.cff)、[研究起源](ORIGIN.md)、[贡献记录](CONTRIBUTIONS.md)、[AI 辅助声明](AI-DISCLOSURE.md) 和 [许可证范围](LICENSES.md)。已有 MIT 授权保持不变；未来新增理论文档按明确标注采用 CC BY 4.0。v0.2.1 存档 DOI：[10.5281/zenodo.25132154](https://doi.org/10.5281/zenodo.25132154)。论文作者名单待确认。
