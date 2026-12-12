@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the ESI Evolution Framework, please cite this repository and identify the exact version or commit."
+title: "ESI Evolution Framework: From Energy to Civilization"
+type: software
+authors:
+  - family-names: "chen"
+    given-names: "yaqiang"
+    affiliation: "Independent Researcher"
+    email: "chenyaqiang1985@gmail.com"
+repository-code: "https://github.com/chenyaqiang1123/esi-evolution"
+url: "https://github.com/chenyaqiang1123/esi-evolution"
+abstract: "An open research framework investigating energy, structure, and information in the emergence and evolution of intelligent systems and civilization-like collective capabilities. The framework is a research proposal, not a validated universal law."
+keywords:
+  - energy-structure-information
+  - complex systems
+  - artificial intelligence
+  - predictive sufficiency
+  - cumulative evolution
+  - artificial civilization benchmark

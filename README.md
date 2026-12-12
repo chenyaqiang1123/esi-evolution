@@ -60,7 +60,7 @@ The example scores are synthetic. Thresholds are placeholders, not empirical cut
 
 ## Contributing and citation
 
-We welcome counterexamples, replication, formalization and negative results. See [CONTRIBUTING.md](CONTRIBUTING.md). Cite the version and, after publication, the tagged commit. See [LICENSE](LICENSE) for the repository license. Formal academic authorship and citation metadata remain to be established.
+We welcome counterexamples, replication, formalization and negative results. See [CONTRIBUTING.md](CONTRIBUTING.md). Cite the version and, after publication, the tagged commit. See [LICENSE](LICENSE) for the repository license. Project founder: **yaqiang.chen (陈亚强), Independent Researcher**. See [AUTHORS.md](AUTHORS.md), [CITATION.cff](CITATION.cff), [ORIGIN.md](ORIGIN.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [AI-DISCLOSURE.md](AI-DISCLOSURE.md), and [LICENSES.md](LICENSES.md). Code and previously MIT-licensed materials retain MIT; new original theoretical documents will be explicitly marked CC BY 4.0. DOI and manuscript author list remain pending.
 
 ## v0.2 research proposals
 

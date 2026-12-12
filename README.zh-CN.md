@@ -2,7 +2,7 @@
 
 [English](README.md) · [理论正文](theory/ESI-v0.1.md) · [基准测试规范](benchmark/ACB-v0.1.md) · [研究路线](ROADMAP.md)
 
-**状态：v0.1.0 发布候选草案。** ESI 是开放研究提案，而非已确立的物理定律；本仓库采用 MIT 许可证；学术作者署名仍待确认。
+**状态：v0.1.0 发布候选草案。** ESI 是开放研究提案，而非已确立的物理定律；项目发起者身份已确认；历史版本的 MIT 授权保持不变，新增理论文档按明确标注采用 CC BY 4.0。
 
 ## 核心问题
 
@@ -31,3 +31,7 @@ python -m unittest discover -s tests -v
 仅依赖 Python 3.10+ 标准库。当前程序只是对合成评分记录进行计算，尚未运行真实 AI 文明实验。示例阈值不具有科学认证效力。
 
 欢迎提出反例、数学修正、重复实验与失败报告。详见 [MIT 许可证](LICENSE) 与 [贡献规范](CONTRIBUTING.md)。
+
+## 项目发起者与引用
+
+**陈亚强（yaqiang.chen） · Independent Researcher（独立研究者）**。见 [作者信息](AUTHORS.md)、[标准引用](CITATION.cff)、[研究起源](ORIGIN.md)、[贡献记录](CONTRIBUTIONS.md)、[AI 辅助声明](AI-DISCLOSURE.md) 和 [许可证范围](LICENSES.md)。已有 MIT 授权保持不变；未来新增理论文档按明确标注采用 CC BY 4.0。DOI 与论文作者名单待确认。
