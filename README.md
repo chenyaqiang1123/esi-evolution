@@ -4,7 +4,9 @@
 
 [简体中文](README.zh-CN.md) · [Theory](theory/ESI-v0.1.md) · [Benchmark](benchmark/ACB-v0.1.md) · [References](REFERENCES.md) · [Roadmap](ROADMAP.md)
 
-**Status:** v0.1.0 release candidate — unvalidated research proposal, not established physical law. Published for open research and review under the repository's MIT license.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132154.svg)](https://doi.org/10.5281/zenodo.25132154)
+
+**Status:** v0.2.1 archived research snapshot — unvalidated research proposal, not established physical law. Published for open research and review under the repository's MIT license.
 
 ## Research question
 
@@ -60,7 +62,7 @@ The example scores are synthetic. Thresholds are placeholders, not empirical cut
 
 ## Contributing and citation
 
-We welcome counterexamples, replication, formalization and negative results. See [CONTRIBUTING.md](CONTRIBUTING.md). Cite the version and, after publication, the tagged commit. See [LICENSE](LICENSE) for the repository license. Project founder: **yaqiang.chen (陈亚强), Independent Researcher**. See [AUTHORS.md](AUTHORS.md), [CITATION.cff](CITATION.cff), [ORIGIN.md](ORIGIN.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [AI-DISCLOSURE.md](AI-DISCLOSURE.md), and [LICENSES.md](LICENSES.md). Code and previously MIT-licensed materials retain MIT; new original theoretical documents will be explicitly marked CC BY 4.0. DOI and manuscript author list remain pending.
+We welcome counterexamples, replication, formalization and negative results. See [CONTRIBUTING.md](CONTRIBUTING.md). Cite the version and, after publication, the tagged commit. See [LICENSE](LICENSE) for the repository license. Project founder: **yaqiang.chen (陈亚强), Independent Researcher**. See [AUTHORS.md](AUTHORS.md), [CITATION.cff](CITATION.cff), [ORIGIN.md](ORIGIN.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [AI-DISCLOSURE.md](AI-DISCLOSURE.md), and [LICENSES.md](LICENSES.md). Code and previously MIT-licensed materials retain MIT; new original theoretical documents will be explicitly marked CC BY 4.0. Archived v0.2.1: [DOI 10.5281/zenodo.25132154](https://doi.org/10.5281/zenodo.25132154). Manuscript author list remains pending.
 
 ## v0.2 research proposals
 
