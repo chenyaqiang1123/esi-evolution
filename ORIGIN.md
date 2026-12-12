@@ -1,6 +1,6 @@
 # ESI research provenance / 研究起源与版本证据
 
-Status: working record; academic authorship and rights confirmation pending.
+Status: working record. Project founder and public identity confirmed; see [AUTHORS.md](AUTHORS.md).
 
 ESI Evolution Framework studies energy, structure and information as descriptive dimensions of the emergence and evolution of intelligent systems. The public project is maintained at https://github.com/chenyaqiang1123/esi-evolution. The project makes no claim that its foundational physical or mathematical principles were discovered here, nor that its proposed synthesis is globally unprecedented.
 
@@ -18,4 +18,4 @@ Times below are UTC timestamps reported by GitHub for the listed commits; they a
 
 Distinguish inherited science (see REFERENCES.md), project-specific synthesis, new experimental evidence, and future hypotheses. A public repository timestamp establishes a traceable version, not exclusive ownership of an idea. Use a specific commit permalink when citing an untagged version. Independent discoveries must not be presumed plagiarism.
 
-Formal author names, affiliation, ORCID, archived version DOI and rights attestations must be confirmed before academic publication; no placeholders should be published as identifiers. Keep private research records private unless separately authorized. Existing MIT license remains unchanged.
+The founder, yaqiang.chen (陈亚强), has confirmed independent researcher affiliation and declared publication and licensing rights. Formal manuscript author approval, ORCID and archived version DOI remain pending. Keep private research records private unless separately authorized. Existing MIT grants remain unchanged; see [LICENSES.md](LICENSES.md) for prospective document licensing.
