@@ -2,23 +2,21 @@
 
 Status: preparation only; no DOI, ORCID, manuscript submission or official release is asserted by this document.
 
-## Owner confirmation (collect privately)
-- Public citation name (given and family names), optional Chinese display name, approved author list and roles.
-- Affiliation or independent researcher status, public contact only if expressly approved, optional ORCID URL.
-- Rights to publish/license the material, employer or third-party obligations, whether any potentially patentable material needs review before further disclosure.
-- Choice of prospective license scope and contributor consent. Retain existing MIT grants; no retroactive revocation.
-- Venue-specific author approval and final manuscript review.
+## Owner confirmation
+- Founder name, independent researcher affiliation, public academic email and personal publication/licensing rights have been confirmed by the owner; see ../AUTHORS.md.
+- Prospective license policy confirmed; see ../LICENSES.md. Contributor consent is required for their own material.
+- Pending: ORCID, archive DOI, venue-specific author approval and final manuscript review. Assess potentially patentable material before further disclosure.
 
 ## Repository work
 - Maintain ORIGIN.md, AI-DISCLOSURE.md and a per-claim contribution ledger.
-- Once names are confirmed, create validated CITATION.cff, AUTHORS.md and aligned archive metadata; omit unknown DOI and ORCID rather than invent them.
+- CITATION.cff, AUTHORS.md and draft .zenodo.json metadata have been added; validate and inspect archive metadata before releasing. Omit unknown DOI and ORCID.
 - Record exact commit and archive checksum. Preserve version history. Review third-party sources and copyright before release.
 - Prepare an English technical report with limitations, existing work, formal definitions, falsifiers, exact toy examples and reproducibility instructions. Clearly label non-empirical results.
 
 ## External archive and submission
 - Register or sign in to ORCID personally: https://orcid.org/register
 - Sign in to Zenodo and enable the repository integration: https://help.zenodo.org/docs/vcs/enable-repository/
-- After metadata and rights review, publish a reviewed snapshot; verify the Zenodo landing page and DOI before adding it to repository citation metadata.
+- After metadata and rights review, confirm record-level license scope (including mixed licenses where applicable) and publish a reviewed snapshot; verify the Zenodo landing page and DOI before adding it to repository citation metadata.
 - Zenodo uses .zenodo.json in preference to CITATION.cff when both exist; keep metadata consistent: https://help.zenodo.org/docs/vcs/describe-software/
 - Prepare preprint separately; check arXiv category, endorsement, policies and author approval. A deposit is not peer review.
 - Do not post or register accounts using a third party's identity; no passwords, API tokens or verification codes in repository or chat.
