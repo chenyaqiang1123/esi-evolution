@@ -60,3 +60,7 @@ The above propositions restate standard probabilistic ideas in the ESI setting; 
 ## v0.2.2 candidate — physical reference model
 
 See [harmonic oscillator study](RFC-001-oscillator.md) for an analytical classical model and executed finite-grid ablations. This is mathematical validation against known dynamics, not empirical measurement or a new ESI law.
+
+## v0.2.3 candidate — dissipation and observability
+
+See [RLC study](RFC-001-rlc.md) for a standard dissipative physical reference model, energy-only closure counterexample, finite-grid ablations, and noise-conditioned two-sample observability. No empirical measurement or universal coupling law is claimed.
