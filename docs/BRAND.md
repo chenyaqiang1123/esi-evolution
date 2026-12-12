@@ -1,15 +1,10 @@
 # ESI visual identity / 品牌规范
 
-Design proposal for the ESI project, not a registered trademark. No global name or logo conflict review has yet been completed.
+Founder-approved visual direction, implemented as a clean SVG redraw of the approved reference image. Not a registered trademark; global name and mark clearance remains pending.
 
-- Wordmark: ESI Evolution Framework (short form: ESI Evolution)
-- Tagline: From Energy to Civilization. / 从能量到文明。
-- Mark: three nodes connected around a central point, representing a shared system viewed through E, S and I. Connections indicate conceptual relationships, not a scientifically established causal order.
-- Energy: #D99A46 (amber); Structure: #36ADA1 (teal); Information: #739BDF (blue).
-- Main ink: #142B3D; action/accent teal: #087D78; paper: #F7F9F8.
-- Use the SVG vector mark at 32 px or larger. Do not stretch, recolor arbitrarily, or present it as proof of scientific validation.
-- System sans-serif for web; academic text uses a readable serif and consistent teal headings.
-- New original logo design proposed under CC BY 4.0, subject to any applicable rights; no permission to imply official endorsement or claim authorship of other contributors' work. Website HTML/CSS code is MIT. See ../LICENSES.md.
-
-Brand status: initial design. Before trademark application or wider promotion, conduct name/logo clearance in relevant jurisdictions.
-
+- Wordmark: ESI EVOLUTION. ESI uses bold weight, EVOLUTION uses regular weight with restrained tracking.
+- Tagline: FROM ENERGY TO CIVILIZATION / 从能量到文明 (no terminal punctuation).
+- Mark: three compact interwoven curved lobes around a shared negative-space center; inspired by the visual language of traditional Chinese yin-yang interweaving. The mark does not assert a physical causal order.
+- Energy E: #DC2416 (red); Structure S: #004FA4 (blue); Information I: #F7A709 (gold); wordmark #0B253C; tagline #41464D.
+- Flat, solid colors only. No gradients, shadows or 3D effects. White or light neutral field. Use [mark](assets/esi-mark.svg) for compact contexts and [full lockup](assets/esi-lockup.svg) for publication and website. Preserve proportions; use the full lockup at widths of at least 320 px. The wordmark is editable SVG text, so exact glyphs can vary by installed font.
+- SVG redraw and website implementation reflect the approved direction; original reference art was AI-assisted. License statements apply only to rights actually held. See ../LICENSES.md. No third-party endorsement is implied.
