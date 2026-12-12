@@ -64,3 +64,7 @@ See [harmonic oscillator study](RFC-001-oscillator.md) for an analytical classic
 ## v0.2.3 candidate — dissipation and observability
 
 See [RLC study](RFC-001-rlc.md) for a standard dissipative physical reference model, energy-only closure counterexample, finite-grid ablations, and noise-conditioned two-sample observability. No empirical measurement or universal coupling law is claimed.
+
+## v0.2.4 candidate — model adaptation under changing conditions
+
+See [offline RC identification study](RFC-001-adaptation.md) for exact predictive risks and a bias-variance crossover. Separate model parameter changes from external physical structure changes. No autonomous control or laboratory data.
