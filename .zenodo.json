@@ -3,7 +3,8 @@
   "creators": [
     {
       "name": "chen, yaqiang",
-      "affiliation": "Independent Researcher"
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-0563-2623"
     }
   ],
   "description": "An open research framework for studying energy, structure and information in the emergence and evolution of intelligent systems and civilization-like collective capabilities. Contains theory proposals, formal criteria, finite mathematical examples and benchmark specifications; not a validated universal law. Code and previously MIT-licensed material retain MIT; prospectively marked new theoretical documents use CC BY 4.0. See LICENSES.md for file-level scope. Review record-level license metadata against the archived snapshot before publication.",
