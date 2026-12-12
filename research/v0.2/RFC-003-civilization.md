@@ -20,3 +20,7 @@ See [EXP-010](RFC-003-collective-evidence.md), a bridge from RFC-001 to ACB-O. E
 ## v0.2.7 candidate — knowledge continuity across replacement
 
 See [EXP-011](RFC-003-knowledge-continuity.md) for finite archival erasure and distortion models, matched new-observation counts, no-history and randomized-history controls, and distinction between record survival and predictive benefit. No real AI evaluation or equal-energy advantage is claimed.
+
+## v0.2.8 candidate — compositional novelty and functional validation
+
+See [EXP-012](RFC-003-cumulative-composition.md) for static Boolean truth-table comparisons separating semantic novelty, task improvement, validation coverage and logical operation budget. Centralized control matches the prescribed retained sequence. No autonomous innovation or civilization claim.
