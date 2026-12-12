@@ -61,3 +61,7 @@ The example scores are synthetic. Thresholds are placeholders, not empirical cut
 ## Contributing and citation
 
 We welcome counterexamples, replication, formalization and negative results. See [CONTRIBUTING.md](CONTRIBUTING.md). Cite the version and, after publication, the tagged commit. See [LICENSE](LICENSE) for the repository license. Formal academic authorship and citation metadata remain to be established.
+
+## v0.2 research proposals
+
+See [the five core questions](research/v0.2/README.md) for proposed formalization, falsification and evaluation criteria. These are draft research plans, not new validated results.

@@ -19,3 +19,7 @@
 - RFC-006: Compare with artificial-life and collective-intelligence literature.
 
 All timelines are intentionally unspecified; progress depends on evidence.
+
+## v0.2 research program (proposed)
+
+Five core research tracks, dependencies, acceptance criteria and falsifiers: [v0.2 research program](research/v0.2/README.md). This supersedes the *planning order* of the initial RFC list above without claiming the old questions are resolved. Earlier numbered items remain historical proposals; v0.2 RFC numbering is local to its directory. No new release tag until review.
