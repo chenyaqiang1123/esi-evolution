@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "If you use the ESI Evolution Framework, please cite this repository and identify the exact version or commit."
+message: "Please cite the archived v0.2.1 research snapshot using its DOI; for later work, identify the exact version or commit."
 title: "ESI Evolution Framework: From Energy to Civilization"
 type: software
+version: "0.2.1"
+doi: "10.5281/zenodo.25132154"
 authors:
   - family-names: "chen"
     given-names: "yaqiang"
