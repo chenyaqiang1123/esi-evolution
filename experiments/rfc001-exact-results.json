@@ -1,0 +1,114 @@
+[
+  {
+    "case": "independent",
+    "ESI": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 8
+    },
+    "ES": {
+      "error": 0.125,
+      "diameter": 1,
+      "groups": 4
+    },
+    "EI": {
+      "error": 0.125,
+      "diameter": 1,
+      "groups": 4
+    },
+    "SI": {
+      "error": 0.125,
+      "diameter": 1,
+      "groups": 4
+    },
+    "full": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 8
+    }
+  },
+  {
+    "case": "redundant",
+    "ESI": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 4
+    },
+    "ES": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 4
+    },
+    "EI": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 4
+    },
+    "SI": {
+      "error": 0.25,
+      "diameter": 1,
+      "groups": 2
+    },
+    "full": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 4
+    }
+  },
+  {
+    "case": "hidden",
+    "ESI": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 8
+    },
+    "ES": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "EI": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "SI": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "full": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 16
+    }
+  },
+  {
+    "case": "closed_controlled",
+    "ESI": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 8
+    },
+    "ES": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "EI": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "SI": {
+      "error": 0.5,
+      "diameter": 1,
+      "groups": 4
+    },
+    "full": {
+      "error": 0,
+      "diameter": 0,
+      "groups": 16
+    }
+  }
+]
