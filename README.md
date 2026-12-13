@@ -2,11 +2,11 @@
 
 **Energy · Structure · Information | An open research framework for the emergence of intelligent civilizations**
 
-[简体中文](README.zh-CN.md) · [Theory](theory/ESI-v0.1.md) · [Benchmark](benchmark/ACB-v0.1.md) · [References](REFERENCES.md) · [Roadmap](ROADMAP.md)
+[简体中文](README.zh-CN.md) · [Theory v0.3.0 candidate](theory/ESI-v0.3.0.md) · [ACB v0.2 candidate](benchmark/ACB-v0.2-candidate.md) · [References](REFERENCES.md) · [Roadmap](ROADMAP.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132154.svg)](https://doi.org/10.5281/zenodo.25132154)
 
-**Status:** v0.2.1 archived research snapshot — unvalidated research proposal, not established physical law. Published for open research and review under the repository's MIT license.
+**Status:** v0.3.0 research consolidation candidate on main; v0.2.1 is the archived release identified by the DOI above. Not a validated physical law or empirical civilization benchmark. No v0.3.0 release or DOI is claimed. See [evidence review](research/v0.3/EVIDENCE-REVIEW.md) and [historical theory](theory/ESI-v0.1.md).
 
 ## Research question
 
@@ -31,14 +31,14 @@ flowchart TD
 
 Arrows indicate conceptual dependencies and feedback, not necessary historical stages.
 
-The state description is $X_t=(E_t,S_t,I_t)$, with boundary conditions $\Omega_t$ and a transition kernel $P(X_{t+1}\mid X_t,\Omega_t)$. This is a modeling vocabulary, not yet a predictive equation. The civilization candidate combines functional agency, organization, transmission and evolution, subject to resources and governance.
+The scoped representation is $Z_t=\pi_\Lambda(X_t)=(E_t,S_t,I_t)$, with boundary conditions $\Omega_t$ and a transition kernel $P(X_{t+1}\mid X_t,\Omega_t)$. This is a modeling vocabulary, not yet a predictive equation. The civilization candidate combines functional agency, organization, transmission and evolution, subject to resources and governance.
 
 ## Research tracks
 
-- **ESI theory:** three descriptive dimensions; seven candidate principles; falsification criteria.
+- **ESI theory:** three typed descriptive dimensions; five scoped research hypotheses; falsification criteria.
 - **ESI-ACB:** Artificial Civilization Benchmark; eight capability dimensions; independent safety gate.
 - **ESI-ACM:** Artificial Civilization Maturity; operational levels L0–L7, not a certification standard.
-- **Experiments:** reproducible, resource-bounded simulations and comparative measurements. This release implements only a scoring demonstration, not an autonomous agent or a complete benchmark.
+- **Experiments:** reproducible, resource-bounded simulations and comparative measurements. The current reference studies are analytical and synthetic; no empirical civilization evaluation. The historical v0.1 scorer remains synthetic-only.
 
 ## Quick start
 
@@ -55,7 +55,7 @@ The example scores are synthetic. Thresholds are placeholders, not empirical cut
 
 - `theory/`: theory in Chinese and English overview, definitions and hypotheses
 - `benchmark/`: protocol, sample record and scoring utility
-- `experiments/`: proposed first experiment
+- `experiments/`: finite reference models and archived calculation outputs
 - `tests/`: tests for scoring only
 - `REFERENCES.md`: research antecedents
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`: review and governance
