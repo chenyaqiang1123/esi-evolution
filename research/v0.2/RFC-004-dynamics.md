@@ -12,16 +12,14 @@ For the count of present entries K_t, define G_t as the count of absent entries 
 
 Let each absent entry become present with fixed probability a and each present entry become absent with fixed probability d per step. Assume independent entries and independent transitions conditional on current states. The expectation is
 
-\[
+$$
 x_{t+1}=x_t+a(1-x_t)-d x_t.
-\]
-
+$$
 For a+d>0, the stationary fraction and exact solution are
 
-\[
+$$
 x_*=\frac{a}{a+d},\qquad x_t=x_*+(x_0-x_*)(1-a-d)^t.
-\]
-
+$$
 For 0<a+d<1, the mean approaches x_* monotonically; growth, decline and stationarity depend on x_0 relative to x_*. For a+d=0, the initial state persists. More generally |1-a-d|<1 ensures convergence, which may oscillate if a+d>1. The tested cases are monotone. These are standard elementary Markov-chain results. Identical equilibrium can arise from different rates; equilibrium alone cannot identify turnover or transient speed. No causal mapping from E, S and I to a or d is claimed. Such a mapping would require independent measurements, interventions, and model comparisons.
 
 | case | a | d | initial fraction | stationary fraction | step 5 | step 20 |
