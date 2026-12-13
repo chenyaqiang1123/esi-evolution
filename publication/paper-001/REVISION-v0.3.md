@@ -17,12 +17,12 @@ Physical constraints, relational organization and information processing jointly
 | State description | use typed system scope and separate reference state, projected representation and observations; distinguish world structure and model parameters |
 | Candidate principles | replace seven-law framing with inherited laws, mathematical criteria, definitions, hypotheses and policy |
 | Mathematical criteria | retain scoped TV sufficiency, deletion and closure; check assumptions and notation |
-| Results | summarize v0.2.2–0.2.9 reference models and negative results; explicitly label pending PR #15/#16 until merged |
+| Results | summarize v0.2.2–0.2.9 reference models and negative results; reference merged PR #15/#16 with exact revisions |
 | Collective continuity | distinguish joint evidence, coordination, record persistence, usable capability and innovation |
 | Benchmark | replace suggested civilization classification with evidence protocol; no calibrated thresholds |
 | Transition | add independent-entry threshold null; no physical criticality conclusion |
 | Limitations, conclusion | no measured energy or real AI benchmark data; no proof of novelty or universal law; state independent review requirements |
 
 ## Submission gate
-Merge or explicitly reject pending research PRs; complete v0.3 review; rerun reference scripts in a pinned runtime; audit references and compare full texts; resolve authorship and disclosure with author; ensure every claim has a traceable result and limitations; approve the complete revised manuscript before any release or submission. No publication action has been taken. Do not use the previous framework DOI as a paper DOI.
+Confirm the reviewed research revisions (PR #15/#16 are merged); complete v0.3 review; rerun reference scripts in a pinned runtime; audit references and compare full texts; resolve authorship and disclosure with author; ensure every claim has a traceable result and limitations; approve the complete revised manuscript before any release or submission. No publication action has been taken. Do not use the previous framework DOI as a paper DOI.
 
