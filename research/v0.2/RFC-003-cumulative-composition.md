@@ -12,10 +12,9 @@ Let x1,...,xn be independent binary inputs, and let the candidate functions be n
 
 Every distinct subset gives a distinct full truth table: for unequal subsets choose a variable present in one but not the other, set it to zero and all others to one. For a formula involving k distinct variables at least k leaves and hence k-1 binary gates are needed. A conjunction tree achieves that bound. The same lower bound holds for a single-output connected binary-gate DAG with these leaves (at most b+1 distinct input nodes for b gates). Thus the number of distinct functions with at most b gates is
 
-\[
+$$
 N(n,b)=\sum_{k=1}^{\min(n,b+1)}{n\choose k}.
-\]
-
+$$
 The unrestricted count is 2^n-1, which is finite for fixed n. This counts mathematically distinct functions in a particular family, not inventions, useful technologies, reachable physical structures or open-ended creativity. It is elementary combinatorics and not a novel scientific law.
 
 ## 3. Fixed task and reference comparisons
