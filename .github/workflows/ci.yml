@@ -20,3 +20,31 @@ jobs:
           python-version: '3.12.10'
       - run: python -m unittest discover -s tests -v
       - run: python scripts/reproduce.py
+  exp001-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: teacherpeterpan/Logic-LLM
+          ref: d29f1e5e7203e8826cb9c41ba3003e43dc0b9d34
+          path: proofwriter-source
+          sparse-checkout: data/ProofWriter
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0 joblib==1.5.3 threadpoolctl==3.6.0
+      - run: python scripts/reproduce_exp001.py --proofwriter proofwriter-source/data/ProofWriter --output exp001-replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp001-replay
+          path: exp001-replay/
+          if-no-files-found: warn
