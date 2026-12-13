@@ -14,11 +14,10 @@ For discrete targets and base-2 logarithmic loss the optimal risk is H(Y|Z), and
 
 Define prospective efficiency metrics at a fixed task, reference risk, boundary, and operating distribution:
 
-\[
+$$
 \eta_Q=(R_0-R_1)/C_{\rm total},\qquad
 \eta_I=I(Y;Z)/C_{\rm total}.
-\]
-
+$$
 C_total>0 is a declared cost; only when it is independently measured in joules may the ratios be reported as risk reduction/J and bit/J. Measure acquisition, computation, storage, communication and setup or reset costs under a non-overlapping boundary and declared horizon; report absolute and baseline-relative energy separately. Avoid double counting components. A synthetic cost unit is not a joule. Average efficiency alone is not a reliable comparison when achieved accuracy differs. Report the risk-cost Pareto frontier, target risk, total improvement, and cost; no universal scalar intelligence ranking is proposed.
 
 ## 3. Gaussian observation reference model
@@ -27,11 +26,10 @@ Let an abstract dimensionless scalar Y have prior N(0,1). Observations Z_j=Y+eps
 
 For n>=1, the sample mean has noise variance rho+(1-rho)/n. It is sufficient for Y in this Gaussian location model; residual contrasts carry no additional information about Y. At rho=1, all observations coincide. Define effective count n_eff=n/[1+(n-1)rho]. The posterior variance (optimal expected squared-error risk), mutual information, and budget are
 
-\[
+$$
 R_n=\frac{1}{1+n_{\rm eff}},\quad
 I(Y;Z_{1:n})=\frac12\log_2(1+n_{\rm eff}),\quad C=n.
-\]
-
+$$
 The prior risk is 1, and risk reduction is 1-R_n. The same observation count and per-observation noise variance can yield very different gains because the joint noise structure changes. The correlation is conditional on the latent target; it is not the unconditional correlation between observed signals.
 
 ## 4. Executed checks and results
