@@ -26,4 +26,4 @@ Five core research tracks, dependencies, acceptance criteria and falsifiers: [v0
 
 ## v0.3.0 consolidation review candidate
 
-See [theory consolidation](theory/ESI-v0.3.0.md), [evidence/prior-art review](research/v0.3/EVIDENCE-REVIEW.md), [ACB v0.2 candidate](benchmark/ACB-v0.2-candidate.md), and [Paper 001 revision brief](publication/paper-001/REVISION-v0.3.md). Prioritize scientific review, literature comparison, reproducibility and passive empirical protocol over adding new toy examples. Pending PRs #15/#16 and this consolidation require review before a release. Original roadmap remains historical; no new release tag or DOI.
+See [theory consolidation](theory/ESI-v0.3.0.md), [evidence/prior-art review](research/v0.3/EVIDENCE-REVIEW.md), [ACB v0.2 candidate](benchmark/ACB-v0.2-candidate.md), and [Paper 001 revision brief](publication/paper-001/REVISION-v0.3.md). Prioritize scientific review, literature comparison, reproducibility and passive empirical protocol over adding new toy examples. PRs #15/#16/#17 are merged; release review remains open. Original roadmap remains historical; no new release tag or DOI.
