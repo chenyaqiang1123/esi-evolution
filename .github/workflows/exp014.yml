@@ -23,3 +23,32 @@ jobs:
           python-version: '3.12.10'
       - run: python -m pip install -r experiments/exp014/requirements.txt
       - run: python -m unittest discover -s experiments/exp014 -p 'test_*.py' -v
+  public-data-exploratory:
+    if: github.event_name == 'pull_request' && github.head_ref == 'fix/review-2-core'
+    needs: synthetic-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: python -m pip install -r experiments/exp014/requirements.txt
+      - run: python -m experiments.exp014.acquire
+      - run: python -m experiments.exp014.pilot --exploratory --data exp014-local-data --review-manifest exp014-acquisition.json --output exp014-results.json
+      - run: python -m experiments.exp014.to_acb exp014-results.json > exp014-acb.json
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("exp014-results.json"))
+          print("REAL_DATA_SUMMARY",json.dumps({"review":r["review_status"],"manifest":r["review_declarations"],"runtime":r["runtime"],"summaries":{k:v["summary"] for k,v in r["feature_runs"].items()}}))
+          from benchmark.acb_v02 import validate_record
+          print("ACB",json.dumps(validate_record(json.load(open("exp014-acb.json")))))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp014-exploratory-results
+          path: |
+            exp014-results.json
+            exp014-acb.json
+            exp014-acquisition.json
