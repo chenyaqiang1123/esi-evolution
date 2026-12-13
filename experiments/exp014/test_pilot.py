@@ -1,7 +1,10 @@
 """Synthetic-only checks; no UCI data and no empirical results."""
 import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
 import numpy as np
-from pilot import (parse_batch, feature_sets, sample_training, evaluate_pair,
+from pilot import (verify_runtime, load_reviewed_data, parse_batch, feature_sets, sample_training, evaluate_pair,
                    summarize, metrics, GROUPS, TARGETS, SEEDS)
 
 
@@ -26,6 +29,17 @@ class TestPilot(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_batch(line.replace("128:0.5", "128:nan").encode())
 
+    def test_runtime_and_manifest(self):
+        from pilot import PINS
+        with patch("pilot.version_info", return_value={"python":"3.12.11","packages":PINS}):
+            self.assertEqual(verify_runtime()["python"], "3.12.11")
+        with patch("pilot.version_info", return_value={"python":"3.13.5","packages":PINS}):
+            with self.assertRaises(ValueError):
+                verify_runtime()
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError):
+                load_reviewed_data(Path(d), {}, exploratory=True)
+
     def test_features(self):
         f = feature_sets()
         self.assertEqual(len(f["full128"]), 128)
@@ -38,10 +52,10 @@ class TestPilot(unittest.TestCase):
     def test_sampling_ignores_future_and_labels(self):
         data = fixture()
         m, samples, hashes = sample_training(data, 6, SEEDS[0])
-        self.assertEqual(m, 36)
-        self.assertEqual([len(samples[g][1]) for g in GROUPS], [72, 72, 72, 36, 72])
-        self.assertTrue(np.array_equal(samples["inherited"][0], samples["randomized-history"][0]))
-        self.assertTrue(np.array_equal(samples["recent-only"][0][:m], samples["inherited"][0][:m]))
+        self.assertEqual(m, 18)
+        self.assertEqual([len(samples[g][1]) for g in GROUPS], [36, 36, 36, 18])
+        self.assertTrue(np.array_equal(samples["historical-mix"][0], samples["randomized-history"][0]))
+        self.assertTrue(np.array_equal(samples["recent-only"][0][:m], samples["historical-mix"][0][:m]))
         changed = {i: (x.copy(), y.copy()) for i, (x, y) in data.items()}
         for i in range(6, 11):
             changed[i][0][:] = 999
@@ -51,25 +65,26 @@ class TestPilot(unittest.TestCase):
         for g in GROUPS:
             self.assertTrue(np.array_equal(samples[g][0], future[g][0]))
             self.assertTrue(np.array_equal(samples[g][1], future[g][1]))
-        self.assertTrue(np.array_equal(np.sort(samples["inherited"][1][m:]),
+        self.assertTrue(np.array_equal(np.sort(samples["historical-mix"][1][m:]),
                                        np.sort(samples["randomized-history"][1][m:])))
 
-    def test_fresh_fit_and_central_control(self):
-        r = evaluate_pair(fixture(), 6, SEEDS[0], feature_sets()["steady32"])
+    def test_fresh_fit_high_collinearity(self):
+        data = fixture()
+        for x, _ in data.values():
+            x[:, 1:] = x[:, :1]
+        r = evaluate_pair(data, 6, SEEDS[0], feature_sets()["full128"])
         self.assertEqual(r["failures"], [])
-        self.assertTrue(r["centralized_prediction_equal"])
-        self.assertIsNotNone(r["delta_k"])
+        self.assertIsNotNone(r["history_effect"])
         for v in r["conditions"].values():
             self.assertEqual(v["n"], 72)
             self.assertEqual(sum(map(sum, v["confusion"])), 72)
-        self.assertEqual(r["conditions"]["inherited"]["correct"],
-                         r["conditions"]["centralized-same-access"]["correct"])
+        self.assertTrue(all(isinstance(v["resources"]["converged"], bool) for v in r["conditions"].values()))
 
     def test_failure_excludes_pair(self):
         data = fixture()
         data[5][1][:] = 1
         r = evaluate_pair(data, 6, SEEDS[0], feature_sets()["steady32"])
-        self.assertIsNone(r["delta_k"])
+        self.assertIsNone(r["history_effect"])
         self.assertTrue(r["failures"])
 
     def test_unseen_class_and_summary(self):
@@ -77,13 +92,13 @@ class TestPilot(unittest.TestCase):
         self.assertEqual(a["accuracy"], 0.5)
         self.assertEqual(a["per_class_recall"]["6"], 0.0)
         self.assertIsNone(a["per_class_recall"]["2"])
-        rows = [{"target":t, "delta_k":.1, "delta_intact_vs_randomized":.2} for t in TARGETS]
-        rows.append({"target":6, "delta_k":None})
+        rows = [{"target":t, "history_effect":.1, "delta_intact_vs_randomized":.2} for t in TARGETS]
+        rows.append({"target":6, "history_effect":None})
         result = summarize(rows)
-        self.assertAlmostEqual(result["equal_batch_mean_delta_k"], .1)
+        self.assertAlmostEqual(result["equal_batch_mean_history_effect"], .1)
         self.assertEqual(result["batches"][0]["failed_pairs"], 1)
         np.testing.assert_allclose(result["batches"][0]["failure_sensitivity_bounds"], [-.45,.55])
-        self.assertIsNone(summarize(rows[:1])["equal_batch_mean_delta_k"])
+        self.assertIsNone(summarize(rows[:1])["equal_batch_mean_history_effect"])
 
 
 if __name__ == "__main__":

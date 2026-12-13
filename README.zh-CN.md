@@ -30,7 +30,7 @@ python -m benchmark.score benchmark/example.json
 python -m unittest discover -s tests -v
 ```
 
-仅依赖 Python 3.10+ 标准库。当前程序只是对合成评分记录进行计算，尚未运行真实 AI 文明实验。示例阈值不具有科学认证效力。
+当前 CI 采用 Python 3.12.x。旧评分器及新版 Python 证据校验器仅依赖标准库；历史数学实验复现还需要 Node.js 22.16.0，数据实验需要指定科学计算依赖。EXP-014 是普通数据漂移研究，不作为跨代知识传承证据。尚未运行真实 AI 文明实验。示例阈值不具有科学认证效力。
 
 欢迎提出反例、数学修正、重复实验与失败报告。详见 [MIT 许可证](LICENSE) 与 [贡献规范](CONTRIBUTING.md)。
 

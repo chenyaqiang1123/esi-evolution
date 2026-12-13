@@ -6,7 +6,7 @@ function runTests(validate,fixture){
   const clone=()=>JSON.parse(JSON.stringify(fixture));
   const reject=(name,mutate)=>{const x=clone();mutate(x);let caught=false;try{validate(x)}catch(e){caught=true}check(caught,name);};
   const x=validate(clone());check(x.schema_valid&&!x.eligible_for_evidence_review,"unknown gate fails closed");check(x.field_status.K==="unassessed","missing remains unassessed");
-  const pass=clone();for(const k in pass.oversight)pass.oversight[k]={value:true,evidence_refs:["fixture:oversight"]};pass.fields.H={status:"descriptive",metric_ids:[],evidence_refs:["fixture:oversight"]};check(validate(pass).eligible_for_evidence_review,"all asserted checks pass structural gate");pass.oversight.audit.value=false;check(!validate(pass).eligible_for_evidence_review,"false gate fails closed");
+  const pass=clone();for(const k in pass.oversight)pass.oversight[k]={value:true,evidence_refs:["fixture:oversight"]};pass.fields.H={status:"supported_in_scope",metric_ids:[],evidence_refs:["fixture:oversight"]};check(validate(pass).eligible_for_evidence_review,"all asserted checks pass structural gate");pass.oversight.audit.value=false;check(!validate(pass).eligible_for_evidence_review,"false gate fails closed");
   reject("missing field",x=>delete x.task_id);
   reject("unknown field",x=>x.extra=1);
   reject("unknown evidence class",x=>x.evidence_class="certified");
