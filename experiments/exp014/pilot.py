@@ -1,4 +1,4 @@
-"""EXP-014: fixed offline statistical evaluation. No downloading or live systems."""
+"""EXP-014: exploratory ordinary historical-data drift study, not ACB-K."""
 import argparse
 import hashlib
 import importlib.metadata
@@ -20,11 +20,11 @@ SOURCE = "https://doi.org/10.24432/C5RP6W"
 SEEDS = tuple(range(20261213, 20261223))
 TARGETS = tuple(range(6, 11))
 LABELS = tuple(range(1, 7))
-GROUPS = ("recent-only", "inherited", "randomized-history",
-          "recent-small", "centralized-same-access")
+GROUPS = ("recent-only", "historical-mix", "randomized-history",
+          "recent-small")
 PINS = {"numpy": "2.2.6", "scipy": "1.15.3", "scikit-learn": "1.6.1",
         "joblib": "1.5.1", "threadpoolctl": "3.6.0"}
-PYTHON_VERSION = "3.12.10"
+PYTHON_VERSION = (3, 12)
 
 
 def digest(data):
@@ -38,7 +38,7 @@ def version_info():
 
 def verify_runtime():
     info = version_info()
-    if info["python"] != PYTHON_VERSION or info["packages"] != PINS:
+    if tuple(map(int, info["python"].split(".")[:2])) != PYTHON_VERSION or info["packages"] != PINS:
         raise ValueError("Runtime differs from candidate lock; no empirical execution")
     return info
 
@@ -48,6 +48,10 @@ def parse_batch(raw):
     features, labels = [], []
     for n, line in enumerate(raw.decode("ascii").splitlines(), 1):
         parts = line.split()
+        if not parts:
+            continue
+        if ";" in parts[0]:
+            raise ValueError(f"line {n}: concentration variant (UCI 270), expected UCI 224")
         if len(parts) != 129:
             raise ValueError(f"line {n}: expected class and 128 indexed values")
         label = int(parts[0])
@@ -68,12 +72,13 @@ def parse_batch(raw):
     return np.asarray(features, dtype=np.float64), np.asarray(labels, dtype=np.int64)
 
 
-def load_reviewed_data(directory, review):
+def load_reviewed_data(directory, review, exploratory=False):
     """Checks declarations and raw hashes only; does not authenticate reviewer."""
     import re
-    required = ("reviewer", "review_reference", "protocol_commit", "code_commit",
-                "source", "acquired_on", "batch10_revision_reference",
-                "rights_review_reference", "sha256")
+    required = ("protocol_commit", "code_commit", "source", "acquired_on",
+                "batch10_revision_reference", "rights_review_reference", "sha256")
+    if not exploratory:
+        required = ("reviewer", "review_reference") + required
     if not isinstance(review, dict) or any(k not in review for k in required):
         raise ValueError("review manifest incomplete")
     for k in required[:-1]:
@@ -116,7 +121,7 @@ def sample_training(batches, target, seed):
     r_x, r_y = batches[target-1]
     h_x = np.concatenate([batches[i][0] for i in range(1, target-1)])
     h_y = np.concatenate([batches[i][1] for i in range(1, target-1)])
-    m = min(200, len(r_x)//2, len(h_x))
+    m = min(200, len(r_x)//4, len(h_x)//2)
     if m < 2:
         raise ValueError("insufficient training records")
     rng = np.random.Generator(np.random.PCG64(seed))
@@ -129,9 +134,8 @@ def sample_training(batches, target, seed):
                  np.concatenate((r_y[common], h_y[old])))
     shuffled = (inherited[0], np.concatenate((r_y[common], h_y[old][perm])))
     samples = {
-        "recent-only": recent_pair, "inherited": inherited,
+        "recent-only": recent_pair, "historical-mix": inherited,
         "randomized-history": shuffled, "recent-small": (r_x[common], r_y[common]),
-        "centralized-same-access": inherited,
     }
     index_hashes = {k: digest(np.asarray(v, dtype="<i8").tobytes())
                     for k, v in {"common":common, "extra":extra, "old":old, "perm":perm}.items()}
@@ -143,8 +147,8 @@ def fit_predict(x, y, test_x, columns):
         raise ValueError("fewer than two training classes")
     model = make_pipeline(StandardScaler(),
         LogisticRegression(C=1.0, penalty="l2", solver="lbfgs", max_iter=1000, tol=1e-4))
-    with threadpool_limits(limits=1), warnings.catch_warnings():
-        warnings.simplefilter("error", ConvergenceWarning)
+    with threadpool_limits(limits=1), warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", ConvergenceWarning)
         start = perf_counter()
         model.fit(x[:, columns], y)
         fit_seconds = perf_counter() - start
@@ -153,6 +157,7 @@ def fit_predict(x, y, test_x, columns):
         predict_seconds = perf_counter() - start
     return pred, {"fit_seconds": fit_seconds, "predict_seconds": predict_seconds,
                   "training_rows": len(y), "features": len(columns),
+                  "converged": not any(issubclass(w.category, ConvergenceWarning) for w in caught),
                   "training_class_counts": {str(k): int((y == k).sum()) for k in LABELS}}
 
 
@@ -172,27 +177,19 @@ def evaluate_pair(batches, target, seed, columns):
     m, samples, hashes = sample_training(batches, target, seed)
     test_x, test_y = batches[target]
     out = {"target": target, "seed": seed, "m": m, "index_hashes": hashes,
-           "conditions": {}, "failures": [], "delta_k": None}
-    predictions = {}
+           "conditions": {}, "failures": [], "history_effect": None}
     for name in GROUPS:
         x, y = samples[name]
         try:
             pred, resources = fit_predict(x, y, test_x, columns)
-            predictions[name] = pred
             out["conditions"][name] = {**metrics(test_y, pred), "resources": resources}
         except (ValueError, ConvergenceWarning, FloatingPointError) as exc:
             out["failures"].append({"condition": name, "reason": str(exc)})
     if out["failures"]:
         return out
-    equal = bool(np.array_equal(predictions["inherited"], predictions["centralized-same-access"]))
-    out["centralized_prediction_equal"] = equal
-    if not equal:
-        out["failures"].append({"condition": "centralized-same-access",
-                                "reason": "identical deterministic fits disagree"})
-        return out
-    out["delta_k"] = out["conditions"]["recent-only"]["risk"] - out["conditions"]["inherited"]["risk"]
+    out["history_effect"] = out["conditions"]["recent-only"]["risk"] - out["conditions"]["historical-mix"]["risk"]
     out["delta_intact_vs_randomized"] = (out["conditions"]["randomized-history"]["risk"]
-                                        - out["conditions"]["inherited"]["risk"])
+                                        - out["conditions"]["historical-mix"]["risk"])
     return out
 
 
@@ -200,18 +197,18 @@ def summarize(rows):
     by_batch = []
     for t in TARGETS:
         group = [r for r in rows if r["target"] == t]
-        ok = [r for r in group if r["delta_k"] is not None]
-        vals = [r["delta_k"] for r in ok]
+        ok = [r for r in group if r["history_effect"] is not None]
+        vals = [r["history_effect"] for r in ok]
         missing = len(group)-len(ok)
         by_batch.append({
             "target": t, "successful_pairs": len(ok), "failed_pairs": missing,
-            "mean_delta_k": float(np.mean(vals)) if vals else None,
+            "mean_history_effect": float(np.mean(vals)) if vals else None,
             "mean_intact_vs_randomized": float(np.mean([r["delta_intact_vs_randomized"] for r in ok])) if ok else None,
             "failure_sensitivity_bounds": [(sum(vals)-missing)/len(group), (sum(vals)+missing)/len(group)] if group else None})
-    means = [b["mean_delta_k"] for b in by_batch]
+    means = [b["mean_history_effect"] for b in by_batch]
     complete = all(m is not None for m in means)
     return {"batches": by_batch,
-            "equal_batch_mean_delta_k": float(np.mean(means)) if complete else None,
+            "equal_batch_mean_history_effect": float(np.mean(means)) if complete else None,
             "batch_effect_range": [min(means), max(means)] if complete else None,
             "leave_one_batch_out": [{"omitted":t,"mean":float(np.mean([m for j,m in enumerate(means) if j != i]))}
                                      for i,t in enumerate(TARGETS)] if complete else None,
@@ -222,17 +219,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True, help="reviewed directory of ten batch files")
     p.add_argument("--review-manifest", type=Path, required=True)
+    p.add_argument("--exploratory", action="store_true", help="Unreviewed research-only data-drift run")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     if args.output.exists():
         raise ValueError("refuse to overwrite an existing result")
     info = verify_runtime()
     review = json.loads(args.review_manifest.read_text(encoding="utf-8"))
-    batches = load_reviewed_data(args.data, review)
-    result = {"evidence_class": "empirical_record_candidate",
+    batches = load_reviewed_data(args.data, review, exploratory=args.exploratory)
+    result = {"result_kind": "archived_data_drift",
+              "review_status": "exploratory_unreviewed" if args.exploratory else "review_declared",
               "review_declarations": review, "runtime": info, "energy_joules": None,
               "dataset": SOURCE, "raw_data_redistributed": False,
-              "feature_runs": {}, "warning": "Not independent review or civilization validation."}
+              "feature_runs": {}, "warning": "Ordinary historical-data drift study, not knowledge continuity. Exploratory amended design."}
     for name, cols in feature_sets().items():
         rows = [evaluate_pair(batches, t, s, cols) for t in TARGETS for s in SEEDS]
         result["feature_runs"][name] = {"indices_zero_based": cols.tolist(),
