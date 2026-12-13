@@ -1,4 +1,4 @@
-// ACB v0.2 structural evidence validation, not certification.
+// Legacy JS compatibility; prefer benchmark/acb_v02.py.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -64,7 +64,7 @@ export function validateRecord(record){
     if(v.value!==null)require(v.evidence_refs.length>0,"oversight."+c+" evidence reference required");
     if(v.value!==true)blocked.push(c);
   }
-  if(record.fields.H.status==="unassessed"||record.fields.H.status==="contradicted_in_scope")blocked.push("H_status");
+  if(record.fields.H.status!=="supported_in_scope")blocked.push("H_status");
   return {schema_valid:true,eligible_for_evidence_review:blocked.length===0,blocked_checks:blocked,evidence_class:record.evidence_class,field_status:Object.fromEntries(dims.map(d=>[d,record.fields[d].status])),warning:"Structural validation only. Evidence references, measured values, claims and oversight require independent human verification. No civilization or safety certification."};
 }
 
