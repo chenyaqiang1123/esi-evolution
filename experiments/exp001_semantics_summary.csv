@@ -1,0 +1,5 @@
+condition,n,set_correct,sql_correct,closure_agreement
+facts_only,6,3,3,6
+incorrect_schema_extension,6,4,4,6
+intact,6,6,6,6
+swapped_domain_range,6,5,5,6
