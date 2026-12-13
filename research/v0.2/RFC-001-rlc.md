@@ -8,13 +8,12 @@ An unforced ideal series RLC circuit has fixed inductance L>0, capacitance C>0 a
 
 Use charge q=Cv and flux linkage phi=Li, x=(q,phi). Then
 
-\[
+$$
 H_S(x)=q^2/(2C)+\phi^2/(2L),\qquad
 \dot x=(J-D)\nabla_x H_S(x)+Bu,
 \quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
 \quad D=\operatorname{diag}(0,R),\quad B=(0,1)^T.
-\]
-
+$$
 Here u is a prescribed source voltage, set to zero in the calculation. The balance is dH/dt=-Ri²+ui. This is standard port-Hamiltonian modeling, not a new ESI law. See van der Schaft, *Port-Hamiltonian Modeling for Control* (2020), https://doi.org/10.1146/annurev-control-081219-092250 ; van der Schaft and Maschke, *Port-Hamiltonian systems on graphs* (2013), https://arxiv.org/abs/1107.2006 . Controlled state equivalence also has established antecedents: Givan, Dean and Greig (2003), https://www.sciencedirect.com/science/article/pii/S0004370202003764 .
 
 ## 2. Energy alone is not a closed state
@@ -25,10 +24,9 @@ With R=L=C=1 in SI units, two initial states (v,i)=(1,0) and (0,1) both store 0.
 
 Fixed uniform grid: L=1 H, R in {0,0.5,1} ohm, C in {1,2} F, E in {0.5,2} J, v0 in {-0.25,0.25} V, current sign d in {-1,+1}. Set i0=d sqrt((2E-Cv0²)/L). 48 admissible states; all underdamped. For alpha=R/(2L), beta=sqrt(1/(LC)-alpha²),
 
-\[
+$$
 v(t)=e^{-\alpha t}[v_0\cos(\beta t)+(i_0/C+\alpha v_0)\sin(\beta t)/\beta].
-\]
-
+$$
 Analogous current solution is used by the script. Target is voltage at specified time. Group identical observed features and use each group's conditional mean under the uniform finite prior; this gives optimal squared-error risk, not a fitted estimator or held-out test.
 
 A=(E; R,C; v0); B=(E; R,C; v0,d); C=(E; R,C; v0,i0). B reconstructs current exactly on the admissible state set. C has a redundant energy coordinate. All predictors know L and the target time.

@@ -12,10 +12,9 @@ A stationary target Y is a uniformly random bit. Each externally numbered stage 
 
 At stage g, record ages are a=0,...,g-1. The survival probability is q^a (age zero always available); the conditional error probability is
 
-\[
+$$
 p_a=\tfrac12-(\tfrac12-p)(1-2r)^a .
-\]
-
+$$
 The expected record count M_g=sum_{a=0}^{g-1} q^a equals (1-q^g)/(1-q) for q<1 and g for q=1. This counts available records, not useful information. If q<1 it approaches 1/(1-q), irrespective of fidelity.
 
 For a single age-a record Z_a (including erasure), mutual information with the fixed target is q^a[1-h_2(p_a)] bits, where h_2 is binary entropy. Independent erasure carries no target information. For conditionally independent records given Y, joint information is no greater than the sum of the individual mutual informations, and no greater than H(Y)=1 bit. Counting repeated records as independent information without this cap would overstate their value. The marginal information expression follows from the binary symmetric channel plus independent erasure; it is not an empirical cultural retention law.

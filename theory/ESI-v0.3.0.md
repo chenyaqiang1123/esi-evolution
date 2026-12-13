@@ -22,22 +22,23 @@ M3 Comparative evidence: measure capability against explicit controls on fixed o
 
 Define scope Lambda=(boundary, environment, admissible inputs, observation law, target, horizon, loss, resource accounting). Let X_t be the reference state, U_t externally specified input, Omega_t external conditions; extend the state with relevant history if necessary.
 
-$
+$$
 X_{t+1}\sim P(\cdot\mid X_t,U_t,\Omega_t),\quad
 Y_t\sim P_Y(\cdot\mid X_t,U_t,\Omega_t),\quad
 Z_t=\pi_\Lambda(X_t)=(E_t,S_t,I_t)\in\mathcal Z_\Lambda\subseteq\mathcal E\times\mathcal S\times\mathcal I.
-$
-
+$$
 For a partially observed system, use a declared observable history encoder rather than silently equating access to X with physical measurement. I_t is a representation (possibly a vector, symbol or probability distribution); denote mutual information by \mathsf{MI}, thermodynamic entropy by S_th. S_t is a typed relational structure, possibly including higher-order relations, parameter values or physical constraints. S_world and S_model distinguish external organization from internal model parameters. Overlap is allowed; no universal additive or product formula for E,S,I.
 
 For a closed-to-matter system with heat entering and work delivered, dU/dt=Qdot-Wdot (declare convention and account for all boundary transfers). Entropy balance dS_th/dt=Sdot_exchange+sigma, sigma>=0 in applicable thermodynamic descriptions. Internal energy U and exergy B are measured in J; power in W; thermodynamic entropy in J/K. Information measured in bits is not the same quantity as thermodynamic entropy. Define expenditure E_cost in J only for measured, non-overlapping system boundaries; hypothetical resource counters have their own units.
 
 ## 4. Three mathematical criteria (inherited from RFC-001)
 
+See [notation and continuous mathematical scope](NOTATION.md) for the canonical symbols, bounded-loss TV guarantees, unbounded-loss counterexample, Wasserstein and log-loss conditions, and observable-history distinction. The finite-state proofs below retain their original assumptions.
+
 For finite reference states and a declared conditional future-target distribution, let
-$
+$$
 D_H(\pi)=\max_{\pi(x)=\pi(x'),u}\mathrm{TV}(P_H(\cdot\mid x,u),P_H(\cdot\mid x',u)).
-$
+$$
 The input u denotes a declared admissible input sequence where appropriate. Exact target sufficiency is D_H=0. The minimax total-variation radius r* for approximating kernels by an abstract kernel obeys D_H/2<=r*<=D_H (triangle inequality and representative selection); this is a known metric argument. Average held-out risk cannot alone establish worst-case sufficiency.
 
 Controlled closure for a finite Markov reference requires equality, for all same-block x,x' and allowed u, of transition probabilities into each destination block, together with compatible observation laws. A transition-dependent emission requires the relevant joint law. Closure holds for declared abstract-history policies, not policies observing omitted microstate information. This is strong lumpability, not a new law.

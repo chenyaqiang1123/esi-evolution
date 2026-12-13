@@ -16,18 +16,16 @@ Two batches of n=8 independent synthetic trials have externally fixed coefficien
 
 For delta=b-a and independent zero-mean noise of variance sigma², squared prediction risks are
 
-\[
+$$
 R_f=\delta^2+\sigma^2/n,\qquad
 R_p=\delta^2/4+\sigma^2/(2n),\qquad
 R_r=\sigma^2/n.
-\]
-
+$$
 This follows from squared bias plus variance. The recent estimator outperforms the pooled estimator exactly when
 
-\[
+$$
 |\delta|>\sqrt{2}\sigma/\sqrt n.
-\]
-
+$$
 This is a risk crossover for two prespecified estimators, not a physical phase transition, an automatic drift detector, or a general law of learning. For a weighted estimate with old-batch weight w in [0,1], risk is w² delta²+(sigma²/n)(w²+(1-w)²). The oracle optimal weight is (sigma²/n)/(delta²+2sigma²/n); its dependence on unknown delta prevents treating it as an implemented adaptive method.
 
 ## 4. Executed enumeration
