@@ -1,5 +1,7 @@
 # From Energy to Civilization: An Energy–Structure–Information Framework for the Emergence and Evolution of Intelligent Systems
 
+**HISTORICAL WORKING DRAFT — framework superseded by the [v0.3.0 theory candidate](../../theory/ESI-v0.3.0.md). This manuscript has not yet been revised and must not be cited as current theory.**
+
 **ESI Research Paper 001 — working manuscript v0.1**
 
 Proposed author: yaqiang.chen (陈亚强), Independent Researcher  
@@ -40,20 +42,19 @@ Turing [9] illustrates how a difficult conceptual question may be reframed as a 
 
 ### 3.1 Three projections
 
-Let a system have a declared boundary, observation scale and reference microstate \(x\in\mathcal X\). Define
+Let a system have a declared boundary, observation scale and reference microstate $x\in\mathcal X$. Define
 
-\[
+$$
 \pi(x)=(f_E(x),f_S(x),f_I(x))=(E,S,I)=z,
 \qquad \mathcal Z=\pi(\mathcal X)\subseteq\mathcal E\times\mathcal S\times\mathcal I .
-\]
-
-Here \(E\) is an energy/resource description, \(S\) is a structural description and \(I\) is an informational description. They are typed projections, not necessarily scalars or independent degrees of freedom. The image is a subset of the product because not all combinations need be physically realizable.
+$$
+Here $E$ is an energy/resource description, $S$ is a structural description and $I$ is an informational description. They are typed projections, not necessarily scalars or independent degrees of freedom. The image is a subset of the product because not all combinations need be physically realizable.
 
 | Projection | Candidate state description | Measurement or representation |
 |---|---|---|
-| Energy \(E\) | internal energy, exergy, boundary flows, resource inventory | J, W; simulated units explicitly distinct |
-| Structure \(S\) | components, attributes, topology and interaction constraints | typed relational graph or another declared representation |
-| Information \(I\) | encoded states, distributions, relationships with a specified variable | symbols, bits, entropy or mutual information functionals |
+| Energy $E$ | internal energy, exergy, boundary flows, resource inventory | J, W; simulated units explicitly distinct |
+| Structure $S$ | components, attributes, topology and interaction constraints | typed relational graph or another declared representation |
+| Information $I$ | encoded states, distributions, relationships with a specified variable | symbols, bits, entropy or mutual information functionals |
 
 An energy state is not the same as a supply of free energy. A graph is one possible structural representation, not a universal structure scalar. Information measures depend on the probability model and choice of random variables. A single physical state can instantiate both structural and informational descriptions. The environment, intervention set and time parameter must remain explicit; they must not absorb arbitrary omitted state.
 
@@ -61,26 +62,23 @@ An energy state is not the same as a supply of free energy. A graph is one possi
 
 For a fixed system closed to matter, with heat input and delivered work taken as positive:
 
-\[
+$$
 \dot U_{\rm phys}=\dot Q-\dot W .
-\]
-
+$$
 Matter transport requires additional energy terms. The entropy balance for a specified thermodynamic system is
 
-\[
+$$
 \dot S_{\rm th}=\dot S_{\rm exchange}+\sigma,\qquad \sigma\geq 0.
-\]
-
-The thermal entropy rate has units of J/(K s). The information-theoretic entropy \(H(X)=-\sum_x p(x)\log_2 p(x)\) is measured in bits. These equations are not identities between the two entropies. Local organization and the persistence of encoded structure are compatible with nonnegative total entropy production. Static stored information need not consume energy continuously in the same way as active computation.
+$$
+The thermal entropy rate has units of J/(K s). The information-theoretic entropy $H(X)=-\sum_x p(x)\log_2 p(x)$ is measured in bits. These equations are not identities between the two entropies. Local organization and the persistence of encoded structure are compatible with nonnegative total entropy production. Static stored information need not consume energy continuously in the same way as active computation.
 
 ### 3.3 Dynamical model
 
-For finite microstates, assume a controlled transition kernel \(P(x'|x,u,\omega)\), where \(u\) is an allowed external intervention and \(\omega\) denotes declared environment or boundary conditions. If an abstract kernel exists, its evolution is
+For finite microstates, assume a controlled transition kernel $P(x'|x,u,\omega)$, where $u$ is an allowed external intervention and $\omega$ denotes declared environment or boundary conditions. If an abstract kernel exists, its evolution is
 
-\[
+$$
 Z_{t+1}\sim K(\cdot|Z_t,u_t,\omega_t).
-\]
-
+$$
 A factorization into energy, structure and information conditional distributions follows from the chain rule. It does not identify a physical causal ordering. A general unspecified kernel is a modeling language, not a predictive law. Causal dependence requires explicit interventions or appropriately justified causal assumptions.
 
 ## 4. Candidate principles and scientific status
@@ -88,71 +86,67 @@ A factorization into energy, structure and information conditional distributions
 | ID | Candidate principle | Formal role | Evidence required |
 |---|---|---|---|
 | P1 | Free-energy constraint | Thermodynamic balance and physical feasibility | Defined boundary, measurements and existing physical laws |
-| P2 | Structure-dependent function | \(F=\mathcal F(S,I,\omega)\) | Controlled structure interventions |
+| P2 | Structure-dependent function | $F=\mathcal F(S,I,\omega)$ | Controlled structure interventions |
 | P3 | Informational representation | Predictive dependence of representation on target | Independent data and encoder definition |
-| P4 | Cumulative selection | \(K_{t+1}=K_t+A_t-D_t\) on an anchored capability scale | Verified gains and losses relative to controls |
+| P4 | Cumulative selection | $K_{t+1}=K_t+A_t-D_t$ on an anchored capability scale | Verified gains and losses relative to controls |
 | P5 | Bounded functional agency | Operational description of permitted initiative | Recorded outputs, matched scripted baseline |
-| P6 | Organization effect | \(\Delta F=F_{\rm group}-F_{\rm baseline}\) | Equal-budget comparison |
+| P6 | Organization effect | $\Delta F=F_{\rm group}-F_{\rm baseline}$ | Equal-budget comparison |
 | P7 | Open-ended evolution hypothesis | Repeated novelty, utility and transfer | Independent tests; finite evidence cannot establish unlimited open-endedness |
 
-The first principle inherits a physical constraint; several others are definitions, accounting identities or hypothesis templates. They are not seven newly established laws. A data-processing inequality \(I(Y;Z)\leq I(Y;O)\) applies when \(Y\to O\to Z\) is the stipulated Markov chain. A representation informed by other data must be modeled with those inputs rather than interpreted as a violation of the inequality.
+The first principle inherits a physical constraint; several others are definitions, accounting identities or hypothesis templates. They are not seven newly established laws. A data-processing inequality $I(Y;Z)\leq I(Y;O)$ applies when $Y\to O\to Z$ is the stipulated Markov chain. A representation informed by other data must be modeled with those inputs rather than interpreted as a violation of the inequality.
 
 ## 5. Mathematical criteria
 
-Throughout this section, fix the reference system, finite state and outcome spaces, intervention set, horizon and observation rules. We write \(Q_u(y|x)\) for the specified outcome kernel. An observation at a future horizon can be included by fixing the admissible intervention sequence or abstract-history policy.
+Throughout this section, fix the reference system, finite state and outcome spaces, intervention set, horizon and observation rules. We write $Q_u(y|x)$ for the specified outcome kernel. An observation at a future horizon can be included by fixing the admissible intervention sequence or abstract-history policy.
 
 ### 5.1 Criterion I: predictive sufficiency
 
 Define the fiber diameter
 
-\[
+$$
 D(\pi)=\max_{u,\;x,x':\pi(x)=\pi(x')}
 d_{\mathrm{TV}}(Q_u(\cdot|x),Q_u(\cdot|x')),
 \qquad
 d_{\mathrm{TV}}(p,q)=\tfrac12\sum_y|p(y)-q(y)|.
-\]
-
-**Proposition 1.** A common abstract predictive kernel \(q_u(y|z)\) reproduces \(Q_u(y|x)\) for all declared states and interventions if and only if \(D(\pi)=0\).
+$$
+**Proposition 1.** A common abstract predictive kernel $q_u(y|z)$ reproduces $Q_u(y|x)$ for all declared states and interventions if and only if $D(\pi)=0$.
 
 *Proof.* If a common kernel exists, all states in a fiber have identical outcome distributions. Conversely, if the diameter is zero, define the abstract kernel using any representative of each nonempty fiber. The choice of representative does not change the distribution. This proves the equivalence.
 
-**Approximate interpretation.** Choose a representative distribution in each fiber. Its total variation distance from every member distribution is at most \(D\); a convex mixture of fiber distributions also satisfies this bound. For any candidate common kernel, the triangle inequality gives a worst-case distance at least \(D/2\). Thus the optimal worst-case reconstruction error lies between \(D/2\) and \(D\). This is a standard metric argument, not a claim of a novel universal theorem. The bound concerns the specified one-horizon distributions, not indefinite multi-step accuracy. For bounded losses in [0,1], TV also bounds the change in expected loss for a fixed decision rule.
+**Approximate interpretation.** Choose a representative distribution in each fiber. Its total variation distance from every member distribution is at most $D$; a convex mixture of fiber distributions also satisfies this bound. For any candidate common kernel, the triangle inequality gives a worst-case distance at least $D/2$. Thus the optimal worst-case reconstruction error lies between $D/2$ and $D$. This is a standard metric argument, not a claim of a novel universal theorem. The bound concerns the specified one-horizon distributions, not indefinite multi-step accuracy. For bounded losses in [0,1], TV also bounds the change in expected loss for a fixed decision rule.
 
 ### 5.2 Criterion II: conditional minimality
 
-For a fixed prior and deterministic target, the best zero-one prediction risk based on features \(F\) is
+For a fixed prior and deterministic target, the best zero-one prediction risk based on features $F$ is
 
-\[
+$$
 R(F)=1-\sum_f\max_y p(F=f,Y=y).
-\]
-
+$$
 The prior and intervention distribution must be specified. Define deletion losses
 
-\[
+$$
 \Delta_E=R(S,I)-R(E,S,I),\quad
 \Delta_S=R(E,I)-R(E,S,I),\quad
 \Delta_I=R(E,S)-R(E,S,I).
-\]
-
+$$
 Because a predictor can ignore additional features, optimal risk cannot rise when features are added. If the full ESI features achieve the full-state optimal risk and all three deletion losses are positive, ESI is irreducible with respect to these three deletions and this loss. It need not be the smallest representation over all possible encoders. In particular, one bit encoding the Boolean AND of three known bits suffices for the one-step AND prediction task, although each original bit is indispensable when the only permitted operation is deletion.
 
-Under optimal log-loss for a fixed joint distribution, the increase in conditional entropy from coarsening \(X\) to \(Z=\pi(X)\) equals \(I(Y;X|Z)\). This expectation does not establish a worst-case statement over interventions without corresponding support and assumptions.
+Under optimal log-loss for a fixed joint distribution, the increase in conditional entropy from coarsening $X$ to $Z=\pi(X)$ equals $I(Y;X|Z)$. This expectation does not establish a worst-case statement over interventions without corresponding support and assumptions.
 
 Global minimality requires a declared encoder class and complexity budget, such as occupied state count or code length under a fixed prior. A lossless encoding of the full microstate disguised as information would make predictive sufficiency vacuous. Cost, measurement precision, target leakage and interpretability must therefore be controlled.
 
 ### 5.3 Criterion III: controlled closure
 
-For every allowed intervention \(u\), states \(x,x'\) in the same fiber and destination block \(b\), require
+For every allowed intervention $u$, states $x,x'$ in the same fiber and destination block $b$, require
 
-\[
+$$
 \sum_{w:\pi(w)=b} P(w|x,u,\omega)
 =
 \sum_{w:\pi(w)=b} P(w|x',u,\omega).
-\]
-
+$$
 **Proposition 2.** Under this controlled strong-lumpability condition, the block process has an exact abstract transition kernel for each allowed intervention.
 
-*Proof.* Define \(K(b|z,u,\omega)\) as the block-transition sum for a representative of \(z\). The equality makes the definition independent of the representative. Each row is normalized because the blocks partition the microstate space. For any distribution supported on a current block, the probability of the next block is the same weighted sum of identical transition probabilities. Induction extends this to declared action sequences and policies based on abstract histories. Equal block observation laws, or a corresponding joint transition-observation condition, are needed when predicting external observations. Policies observing hidden microstates are outside this result.
+*Proof.* Define $K(b|z,u,\omega)$ as the block-transition sum for a representative of $z$. The equality makes the definition independent of the representative. Each row is normalized because the blocks partition the microstate space. For any distribution supported on a current block, the probability of the next block is the same weighted sum of identical transition probabilities. Induction extends this to declared action sequences and policies based on abstract histories. Equal block observation laws, or a corresponding joint transition-observation condition, are needed when predicting external observations. Policies observing hidden microstates are outside this result.
 
 Predicting a single observable accurately does not imply closed dynamics. Conversely, closure of abstract dynamics does not guarantee that an arbitrary external observable is recoverable.
 
@@ -175,21 +169,19 @@ Together the examples show why neither sufficiency nor irreducibility follows fr
 
 ## 7. From individual competence to collective continuity
 
-Define a candidate evidence vector over a finite observation interval \(T\):
+Define a candidate evidence vector over a finite observation interval $T$:
 
-\[
+$$
 C_T=(A,O,K,V).
-\]
+$$
+Here $A$ refers to bounded initiative observed in permitted tasks; $O$ to coordination and differentiated contribution; $K$ to continuity of verified knowledge or capability when participants change; and $V$ to observed cumulative improvement or useful novelty. This vector is an operational proposal, not a necessary-and-sufficient definition of civilization. A society in decline can still be a civilization; positive growth is evidence of one process, not an ontological requirement.
 
-Here \(A\) refers to bounded initiative observed in permitted tasks; \(O\) to coordination and differentiated contribution; \(K\) to continuity of verified knowledge or capability when participants change; and \(V\) to observed cumulative improvement or useful novelty. This vector is an operational proposal, not a necessary-and-sufficient definition of civilization. A society in decline can still be a civilization; positive growth is evidence of one process, not an ontological requirement.
+The central empirical question is whether retained knowledge has measurable causal value beyond frozen prior capabilities and additional computation. On fixed anchor tasks let $J$ denote verified performance. A proposed matched transmission effect is
 
-The central empirical question is whether retained knowledge has measurable causal value beyond frozen prior capabilities and additional computation. On fixed anchor tasks let \(J\) denote verified performance. A proposed matched transmission effect is
-
-\[
+$$
 D_K=\mathbb E[J_{\rm after}(\text{inherited records})-
 J_{\rm after}(\text{no inherited records})].
-\]
-
+$$
 This is a controlled comparison, not yet an observed result. External model upgrades, evaluation leakage, additional inference budgets and hidden human assistance must not be mistaken for internal accumulation. A static archive can preserve information without active collective learning; a single capable model can improve without forming a persistent social organization. These discriminant examples motivate keeping the dimensions separate.
 
 The v0.2.1 eight-layer reference architecture—from resources and physical substrate through infrastructure, cognition, perception/action, functional agency, social organization and civilization—is a conceptual dependency map, not a historical law or a deployable architecture. This paper makes no claim about artificial consciousness, personhood, autonomous physical existence or inevitable progression.
