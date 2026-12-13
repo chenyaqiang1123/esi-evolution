@@ -38,15 +38,16 @@ The scoped representation is $Z_t=\pi_\Lambda(X_t)=(E_t,S_t,I_t)$, with boundary
 - **ESI theory:** three typed descriptive dimensions; five scoped research hypotheses; falsification criteria.
 - **ESI-ACB:** Artificial Civilization Benchmark; eight capability dimensions; independent safety gate.
 - **ESI-ACM:** Artificial Civilization Maturity; operational levels L0–L7, not a certification standard.
-- **Experiments:** reproducible, resource-bounded simulations and comparative measurements. The current reference studies are analytical and synthetic; no empirical civilization evaluation. The historical v0.1 scorer remains synthetic-only.
+- **Experiments:** reproducible, resource-bounded simulations and comparative measurements. The reference studies are analytical and synthetic; EXP-014 is an exploratory ordinary data-drift study, not a knowledge-continuity or civilization evaluation. The historical v0.1 scorer remains synthetic-only.
 
 ## Quick start
 
-Python 3.10+; standard library only. No network, API key, external tools or agents are needed.
+Python 3.12.x for current CI. The legacy scorer and current Python evidence validator use the standard library. Historical JavaScript reference replay also requires Node.js 22.16.0; data experiments require their specified scientific Python dependencies.
 
 ```sh
 python -m benchmark.score benchmark/example.json
 python -m unittest discover -s tests -v
+python scripts/reproduce.py
 ```
 
 The example scores are synthetic. Thresholds are placeholders, not empirical cutoffs or proof of civilization.
@@ -56,7 +57,7 @@ The example scores are synthetic. Thresholds are placeholders, not empirical cut
 - `theory/`: theory in Chinese and English overview, definitions and hypotheses
 - `benchmark/`: protocol, sample record and scoring utility
 - `experiments/`: finite reference models and archived calculation outputs
-- `tests/`: tests for scoring only
+- `tests/`: scorer and native Python evidence-validator tests
 - `REFERENCES.md`: research antecedents
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`: review and governance
 
