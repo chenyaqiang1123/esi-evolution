@@ -1,6 +1,6 @@
 # v0.3.0 evidence and prior-art review
 
-Status: initial scoped review, not systematic review or priority clearance. Copyright © 2026 yaqiang.chen; SPDX-License-Identifier: CC-BY-4.0. AI-assisted. Reviewed repository main at e9121fe7b3a07756b349281c7ee720f372a1638b and the exact pending heads of PR #15 and #16. This is a documentary review, not an independent rerun of every script.
+Status: initial scoped review, not systematic review or priority clearance. Copyright © 2026 yaqiang.chen; SPDX-License-Identifier: CC-BY-4.0. AI-assisted. Reviewed repository main at e9121fe7b3a07756b349281c7ee720f372a1638b and the exact heads of PR #15 and #16, subsequently merged into main (b80ceec and d95cb5). This is a documentary review, not an independent rerun of every script.
 
 ## Evidence register / 证据账本
 
@@ -13,8 +13,8 @@ Status: initial scoped review, not systematic review or priority clearance. Copy
 | 0.2.5 | EXP-009 Gaussian | conditional correlation changes risk and information gain at equal hypothetical count | measured bit/J or universal intelligence bound |
 | 0.2.6 | EXP-010 static collective | pairwise statistics insufficient; XOR joint evidence | irreducible distributed intelligence, real AI team advantage |
 | 0.2.7 | EXP-011 continuity | record survival and predictive benefit distinct | real cultural innovation, energy-matched advantage |
-| 0.2.8 | EXP-012 [pending PR #15](https://github.com/chenyaqiang1123/esi-evolution/pull/15), head d81b06c3be20fc8f74f9c8b247e2380d93267788 | finite function space; novelty distinct from utility; centralized control matches | autonomous innovation or open-ended evolution |
-| 0.2.9 | EXP-013 [pending PR #16](https://github.com/chenyaqiang1123/esi-evolution/pull/16), head f42c70d616220209b819f074b57305406274ca5d | exogenous stock dynamics; threshold sharpening under independent null | endogenous ESI coupling or physical civilization phase transition |
+| 0.2.8 | EXP-012 [merged PR #15](https://github.com/chenyaqiang1123/esi-evolution/pull/15), head d81b06c3be20fc8f74f9c8b247e2380d93267788 | finite function space; novelty distinct from utility; centralized control matches | autonomous innovation or open-ended evolution |
+| 0.2.9 | EXP-013 [merged PR #16](https://github.com/chenyaqiang1123/esi-evolution/pull/16), head f42c70d616220209b819f074b57305406274ca5d | exogenous stock dynamics; threshold sharpening under independent null | endogenous ESI coupling or physical civilization phase transition |
 
 Original outputs and verification counts belong to their individual reports. Counts are heterogeneous arithmetic checks, not sample sizes, replication counts or evidence weights. No cross-study aggregate significance or energy unit conversion is meaningful. The reference studies share some mathematical themes and do not form independent empirical corroboration. No laboratory or real AI data are available here.
 
