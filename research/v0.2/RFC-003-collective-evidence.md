@@ -8,10 +8,9 @@ Extend RFC-001 information efficiency to the O dimension of RFC-003/ACB. Compare
 ## 1. Three-vote error model
 Let binary target Y be uniform. Three fixed predictors produce votes Y XOR e_j, where error vector e is independent of Y and each marginal error probability p=1/4. The fixed majority rule fails when K=sum e_j >=2. In the independent case the risk is 3p²-2p³=5/32. In a mixture distribution, with probability rho the three errors are identical copies of one Bernoulli(p) draw, and otherwise independent Bernoulli(p) draws. Pairwise error correlation is exactly rho, and majority risk is
 
-\[
+$$
 R_{\rm maj}(\rho)=\rho p+(1-\rho)(3p^2-2p^3).
-\]
-
+$$
 This formula holds for this particular joint law, not all correlated predictors. Give each configuration identical hypothetical three-vote cost and identical aggregation cost. No measured power or latency is claimed.
 
 | rho | individual error | majority error | majority accuracy |
@@ -25,10 +24,9 @@ This formula holds for this particular joint law, not all correlated predictors.
 ## 2. Pairwise independence is insufficient
 For an exchangeable error law, define t=P(K=3). Set P(K=0)=7/16-t, P(K=1)=3/8+3t, P(K=2)=3/16-3t, P(K=3)=t. For 0<=t<=1/16 these are valid probabilities; assign them uniformly to the patterns having each K. Every marginal is Bernoulli(1/4), every pair has joint error probability 1/16, and every pairwise correlation is zero. Nevertheless
 
-\[
+$$
 R_{\rm maj}=3/16-2t.
-\]
-
+$$
 More generally the indicator of majority error equals e1 e2 + e1 e3 + e2 e3 - 2 e1 e2 e3. Its expectation explicitly depends on a third-order joint moment.
 
 | t | marginal accuracy | pair correlation | majority accuracy |
