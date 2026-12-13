@@ -13,4 +13,4 @@ The founder has confirmed the right to publicly publish and license the personal
 
 The founder initiated the research questions and directs the project. Academic authorship on individual manuscripts is determined by actual contributions, approval of the manuscript and accountability for the work. Additional authors will be recorded when confirmed; no unconfirmed co-authors or institutional endorsements are implied. Material AI assistance is documented in [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 
-ORCID has been supplied by the founder and recorded in citation metadata. A project archive DOI has not yet been assigned.
+ORCID has been supplied by the founder and recorded in citation metadata. The v0.2.1 project archive DOI is https://doi.org/10.5281/zenodo.25132154 (founder-reported archival record). It does not identify the v0.3.0 candidate or Paper 001; no DOI for those is claimed.
