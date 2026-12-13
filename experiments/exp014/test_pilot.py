@@ -87,6 +87,23 @@ class TestPilot(unittest.TestCase):
         self.assertIsNone(r["history_effect"])
         self.assertTrue(r["failures"])
 
+    def test_convergence_summary(self):
+        def row(target, effect, converged):
+            return {"target": target, "history_effect": effect,
+                    "delta_intact_vs_randomized": 0.0,
+                    "conditions": {g: {"resources": {"converged": converged if g == "historical-mix" else True}}
+                                   for g in GROUPS}}
+        rows = [row(t, .1, True) for t in TARGETS] + [row(6, -.3, False)]
+        result = summarize(rows)
+        b = result["batches"][0]
+        self.assertEqual(b["fully_converged_pairs"], 1)
+        self.assertEqual(b["nonconverged_successful_pairs"], 1)
+        self.assertEqual(b["nonconverged_fits_by_condition"]["historical-mix"], 1)
+        self.assertAlmostEqual(b["mean_history_effect"], -.1)
+        self.assertAlmostEqual(b["converged_only_mean_history_effect"], .1)
+        self.assertAlmostEqual(result["equal_batch_converged_only_mean_history_effect"], .1)
+        self.assertEqual(summarize([{"target":6,"history_effect":.1,"delta_intact_vs_randomized":.1}])["batches"][0]["convergence_unknown_successful_pairs"],1)
+
     def test_unseen_class_and_summary(self):
         a = metrics(np.array([1, 6]), np.array([1, 1]))
         self.assertEqual(a["accuracy"], 0.5)
