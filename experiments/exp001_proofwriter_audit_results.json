@@ -1,0 +1,897 @@
+{
+  "source": "https://github.com/teacherpeterpan/Logic-LLM/tree/main/data/ProofWriter",
+  "source_blobs": {
+    "train": "67edd09ebea370229d0eb27558688dfe5107f1fc",
+    "dev": "084fa95c4a2ef6b743a7307907896812509126af",
+    "test": "044f68ddfe87d6aa2b5693a4384f122b4475b814"
+  },
+  "split_results": {
+    "train": {
+      "n": 3000,
+      "labels": {
+        "F": 1000,
+        "T": 1000,
+        "U": 1000
+      },
+      "contexts": 2022,
+      "parsed": 3000,
+      "unparsed": [],
+      "polarity": {
+        "-": 1492,
+        "+": 1508
+      },
+      "unsigned_groups": 2970,
+      "mixed_label_groups": 30,
+      "negation_pairs": 30,
+      "pair_labels": {
+        "T/F": 29,
+        "F/T": 1
+      },
+      "consistent_pairs": 30,
+      "unsigned_min_errors": 30,
+      "signed_min_errors": 0,
+      "unknown_as_false_errors": 1000,
+      "literalMatches": 154,
+      "literalWrong": 0,
+      "explicitNegMatches": 161,
+      "explicitNegWrong": 0,
+      "pairs": [
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-456_Q11",
+          "negative": "ProofWriter_RelNeg-OWA-D5-456_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-115_Q9",
+          "negative": "ProofWriter_AttNeg-OWA-D5-115_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-934_Q3",
+          "negative": "ProofWriter_AttNeg-OWA-D5-934_Q4",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-182_Q7",
+          "negative": "ProofWriter_AttNeg-OWA-D5-182_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-505_Q9",
+          "negative": "ProofWriter_AttNeg-OWA-D5-505_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-319_Q7",
+          "negative": "ProofWriter_AttNeg-OWA-D5-319_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-611_Q11",
+          "negative": "ProofWriter_AttNeg-OWA-D5-611_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-44_Q7",
+          "negative": "ProofWriter_AttNeg-OWA-D5-44_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-609_Q9",
+          "negative": "ProofWriter_AttNeg-OWA-D5-609_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-36_Q10",
+          "negative": "ProofWriter_AttNeg-OWA-D5-36_Q9",
+          "labels": [
+            "F",
+            "T"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-1076_Q5",
+          "negative": "ProofWriter_AttNeg-OWA-D5-1076_Q6",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-322_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-322_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-920_Q9",
+          "negative": "ProofWriter_AttNeg-OWA-D5-920_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-36_Q5",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-36_Q6",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-869_Q9",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-869_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-748_Q7",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-748_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-272_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-272_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-134_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-134_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-870_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-870_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-579_Q11",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-579_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-759_Q5",
+          "negative": "ProofWriter_AttNeg-OWA-D5-759_Q6",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-470_Q7",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-470_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-911_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-911_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-343_Q11",
+          "negative": "ProofWriter_RelNeg-OWA-D5-343_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-1008_Q11",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-1008_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-34_Q5",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-34_Q6",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-566_Q9",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-566_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-915_Q9",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-915_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-451_Q1",
+          "negative": "ProofWriter_RelNeg-OWA-D5-451_Q2",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-255_Q11",
+          "negative": "ProofWriter_AttNeg-OWA-D5-255_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        }
+      ]
+    },
+    "dev": {
+      "n": 600,
+      "labels": {
+        "T": 200,
+        "F": 200,
+        "U": 200
+      },
+      "contexts": 345,
+      "parsed": 600,
+      "unparsed": [],
+      "polarity": {
+        "+": 302,
+        "-": 298
+      },
+      "unsigned_groups": 594,
+      "mixed_label_groups": 6,
+      "negation_pairs": 6,
+      "pair_labels": {
+        "T/F": 6
+      },
+      "consistent_pairs": 6,
+      "unsigned_min_errors": 6,
+      "signed_min_errors": 0,
+      "unknown_as_false_errors": 200,
+      "literalMatches": 32,
+      "literalWrong": 0,
+      "explicitNegMatches": 28,
+      "explicitNegWrong": 0,
+      "pairs": [
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-604_Q11",
+          "negative": "ProofWriter_RelNeg-OWA-D5-604_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-1176_Q11",
+          "negative": "ProofWriter_AttNeg-OWA-D5-1176_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-226_Q3",
+          "negative": "ProofWriter_RelNeg-OWA-D5-226_Q4",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-249_Q9",
+          "negative": "ProofWriter_RelNeg-OWA-D5-249_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-709_Q11",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-709_Q12",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-442_Q9",
+          "negative": "ProofWriter_RelNeg-OWA-D5-442_Q10",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        }
+      ]
+    },
+    "test": {
+      "n": 600,
+      "labels": {
+        "T": 200,
+        "U": 200,
+        "F": 200
+      },
+      "contexts": 457,
+      "parsed": 600,
+      "unparsed": [],
+      "polarity": {
+        "+": 308,
+        "-": 292
+      },
+      "unsigned_groups": 594,
+      "mixed_label_groups": 6,
+      "negation_pairs": 6,
+      "pair_labels": {
+        "T/F": 6
+      },
+      "consistent_pairs": 6,
+      "unsigned_min_errors": 6,
+      "signed_min_errors": 0,
+      "unknown_as_false_errors": 200,
+      "literalMatches": 28,
+      "literalWrong": 0,
+      "explicitNegMatches": 34,
+      "explicitNegWrong": 0,
+      "pairs": [
+        {
+          "positive": "ProofWriter_AttNeg-OWA-D5-1204_Q7",
+          "negative": "ProofWriter_AttNeg-OWA-D5-1204_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-1298_Q7",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-1298_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-91_Q7",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-91_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNoneg-OWA-D5-597_Q3",
+          "negative": "ProofWriter_RelNoneg-OWA-D5-597_Q4",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_AttNoneg-OWA-D5-1055_Q7",
+          "negative": "ProofWriter_AttNoneg-OWA-D5-1055_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        },
+        {
+          "positive": "ProofWriter_RelNeg-OWA-D5-571_Q7",
+          "negative": "ProofWriter_RelNeg-OWA-D5-571_Q8",
+          "labels": [
+            "T",
+            "F"
+          ],
+          "consistent": true
+        }
+      ]
+    }
+  },
+  "context_overlap": {
+    "dev/train": 0,
+    "dev/test": 0,
+    "test/train": 0
+  },
+  "pooled": {
+    "n": 4200,
+    "labels": {
+      "F": 1400,
+      "T": 1400,
+      "U": 1400
+    },
+    "contexts": 2824,
+    "parsed": 4200,
+    "unparsed": [],
+    "polarity": {
+      "-": 2082,
+      "+": 2118
+    },
+    "unsigned_groups": 4158,
+    "mixed_label_groups": 42,
+    "negation_pairs": 42,
+    "pair_labels": {
+      "T/F": 41,
+      "F/T": 1
+    },
+    "consistent_pairs": 42,
+    "unsigned_min_errors": 42,
+    "signed_min_errors": 0,
+    "unknown_as_false_errors": 1400,
+    "literalMatches": 214,
+    "literalWrong": 0,
+    "explicitNegMatches": 223,
+    "explicitNegWrong": 0,
+    "pairs": [
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-456_Q11",
+        "negative": "ProofWriter_RelNeg-OWA-D5-456_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-115_Q9",
+        "negative": "ProofWriter_AttNeg-OWA-D5-115_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-934_Q3",
+        "negative": "ProofWriter_AttNeg-OWA-D5-934_Q4",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-182_Q7",
+        "negative": "ProofWriter_AttNeg-OWA-D5-182_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-505_Q9",
+        "negative": "ProofWriter_AttNeg-OWA-D5-505_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-319_Q7",
+        "negative": "ProofWriter_AttNeg-OWA-D5-319_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-611_Q11",
+        "negative": "ProofWriter_AttNeg-OWA-D5-611_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-44_Q7",
+        "negative": "ProofWriter_AttNeg-OWA-D5-44_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-609_Q9",
+        "negative": "ProofWriter_AttNeg-OWA-D5-609_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-36_Q10",
+        "negative": "ProofWriter_AttNeg-OWA-D5-36_Q9",
+        "labels": [
+          "F",
+          "T"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-1076_Q5",
+        "negative": "ProofWriter_AttNeg-OWA-D5-1076_Q6",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-322_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-322_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-920_Q9",
+        "negative": "ProofWriter_AttNeg-OWA-D5-920_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-36_Q5",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-36_Q6",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-869_Q9",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-869_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-748_Q7",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-748_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-272_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-272_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-134_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-134_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-870_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-870_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-579_Q11",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-579_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-759_Q5",
+        "negative": "ProofWriter_AttNeg-OWA-D5-759_Q6",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-470_Q7",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-470_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-911_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-911_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-343_Q11",
+        "negative": "ProofWriter_RelNeg-OWA-D5-343_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-1008_Q11",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-1008_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-34_Q5",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-34_Q6",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-566_Q9",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-566_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-915_Q9",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-915_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-451_Q1",
+        "negative": "ProofWriter_RelNeg-OWA-D5-451_Q2",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-255_Q11",
+        "negative": "ProofWriter_AttNeg-OWA-D5-255_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-604_Q11",
+        "negative": "ProofWriter_RelNeg-OWA-D5-604_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-1176_Q11",
+        "negative": "ProofWriter_AttNeg-OWA-D5-1176_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-226_Q3",
+        "negative": "ProofWriter_RelNeg-OWA-D5-226_Q4",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-249_Q9",
+        "negative": "ProofWriter_RelNeg-OWA-D5-249_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-709_Q11",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-709_Q12",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-442_Q9",
+        "negative": "ProofWriter_RelNeg-OWA-D5-442_Q10",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNeg-OWA-D5-1204_Q7",
+        "negative": "ProofWriter_AttNeg-OWA-D5-1204_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-1298_Q7",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-1298_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-91_Q7",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-91_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNoneg-OWA-D5-597_Q3",
+        "negative": "ProofWriter_RelNoneg-OWA-D5-597_Q4",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_AttNoneg-OWA-D5-1055_Q7",
+        "negative": "ProofWriter_AttNoneg-OWA-D5-1055_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      },
+      {
+        "positive": "ProofWriter_RelNeg-OWA-D5-571_Q7",
+        "negative": "ProofWriter_RelNeg-OWA-D5-571_Q8",
+        "labels": [
+          "T",
+          "F"
+        ],
+        "consistent": true
+      }
+    ]
+  }
+}
