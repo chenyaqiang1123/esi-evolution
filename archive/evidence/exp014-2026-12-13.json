@@ -1,0 +1,415 @@
+{
+  "source_run": "https://github.com/chenyaqiang1123/esi-evolution/actions/runs/49062686614",
+  "job_id": 150917860856,
+  "archive_kind": "Historical summary extracted from actual workflow logs; not per-fit rows",
+  "convergence_counts": null,
+  "convergence_note": "Original log did not aggregate convergence flags; unknown, not zero.",
+  "review": "exploratory_unreviewed",
+  "manifest": {
+    "source": "https://doi.org/10.24432/C5RP6W",
+    "download_url": "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip",
+    "acquired_on": "2026-12-13T03:40:57.156427+00:00",
+    "archive_sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+    "protocol_commit": "44a2f74d0ccda864970536c62906681a833f06ab",
+    "code_commit": "34118557e72cf346311c049a70304ef067686e17",
+    "batch10_revision_reference": "current official archive; UCI documents correction on 2013-10-14",
+    "rights_review_reference": "UCI official page; research-only use, no raw redistribution",
+    "sha256": {
+      "batch1.dat": "f346beee8e0c5e31ac5961845b6d96a70dc1ccf799481592fb2f0d96a81952e6",
+      "batch10.dat": "30011067c7c05c2b01038f84c73af0c6f1820b622fa2b0ad89111cb4c649f791",
+      "batch2.dat": "07f7e94a9bf4377240f9b230d20c750932fc785d4766b6a4b7fc370a035c825a",
+      "batch3.dat": "a4c7a1a6744df32f0ca139c75c3b4dade7cc99f57a7785d28cb0f62577dd2061",
+      "batch4.dat": "bd76f86be34ffe89f46a27c6fc2b5b8c6ebfcf984dff4b3e5befc76d98034b7f",
+      "batch5.dat": "3f95cb6e4a39a94bbacd2f1984f1754c9fb5eb3221812975ad70edbcea7abaec",
+      "batch6.dat": "83348c504105a5aa5264d1209f2a5d7ba7d9c8bcae60290395f201ac4708ff95",
+      "batch7.dat": "3168cb56d5c9bc29c36184e2e73c9f3474adb3c4a893b1ce0d88b6c47698cfdb",
+      "batch8.dat": "296346b932893ea18c513e23ac5b660f35e1c499fde8254d4804a2ce8a1b4ca7",
+      "batch9.dat": "e019f11f4fa8336ab1f41f7503eb456b3679da0a84eb8032fe6cef90f0547826"
+    }
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.5.1",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "summaries": {
+    "full128": {
+      "batches": [
+        {
+          "target": 6,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.17665217391304344,
+          "mean_intact_vs_randomized": 0.21399999999999997,
+          "failure_sensitivity_bounds": [
+            0.17665217391304347,
+            0.17665217391304347
+          ]
+        },
+        {
+          "target": 7,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": -0.009272073069471375,
+          "mean_intact_vs_randomized": 0.13097149183504012,
+          "failure_sensitivity_bounds": [
+            -0.009272073069471375,
+            -0.009272073069471375
+          ]
+        },
+        {
+          "target": 8,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.0023809523809523838,
+          "mean_intact_vs_randomized": 0.10714285714285716,
+          "failure_sensitivity_bounds": [
+            0.0023809523809523838,
+            0.0023809523809523838
+          ]
+        },
+        {
+          "target": 9,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.11255319148936169,
+          "mean_intact_vs_randomized": 0.10085106382978722,
+          "failure_sensitivity_bounds": [
+            0.11255319148936169,
+            0.11255319148936169
+          ]
+        },
+        {
+          "target": 10,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.3502222222222222,
+          "mean_intact_vs_randomized": 0.34058333333333335,
+          "failure_sensitivity_bounds": [
+            0.3502222222222222,
+            0.3502222222222222
+          ]
+        }
+      ],
+      "equal_batch_mean_history_effect": 0.12650729338722166,
+      "batch_effect_range": [
+        -0.009272073069471375,
+        0.3502222222222222
+      ],
+      "leave_one_batch_out": [
+        {
+          "omitted": 6,
+          "mean": 0.11397107325576622
+        },
+        {
+          "omitted": 7,
+          "mean": 0.16045213500139494
+        },
+        {
+          "omitted": 8,
+          "mean": 0.157538878638789
+        },
+        {
+          "omitted": 9,
+          "mean": 0.12999581886168665
+        },
+        {
+          "omitted": 10,
+          "mean": 0.07057856117847153
+        }
+      ],
+      "inference": "Descriptive only; overlapping training histories and five target batches."
+    },
+    "steady32": {
+      "batches": [
+        {
+          "target": 6,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.07934782608695652,
+          "mean_intact_vs_randomized": 0.08804347826086958,
+          "failure_sensitivity_bounds": [
+            0.07934782608695652,
+            0.07934782608695652
+          ]
+        },
+        {
+          "target": 7,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.040658732355383365,
+          "mean_intact_vs_randomized": 0.08535842789925271,
+          "failure_sensitivity_bounds": [
+            0.040658732355383365,
+            0.040658732355383365
+          ]
+        },
+        {
+          "target": 8,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": -0.06564625850340133,
+          "mean_intact_vs_randomized": -0.03197278911564625,
+          "failure_sensitivity_bounds": [
+            -0.06564625850340133,
+            -0.06564625850340133
+          ]
+        },
+        {
+          "target": 9,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.40595744680851065,
+          "mean_intact_vs_randomized": 0.3114893617021276,
+          "failure_sensitivity_bounds": [
+            0.40595744680851065,
+            0.40595744680851065
+          ]
+        },
+        {
+          "target": 10,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.1100277777777778,
+          "mean_intact_vs_randomized": 0.15625,
+          "failure_sensitivity_bounds": [
+            0.1100277777777778,
+            0.1100277777777778
+          ]
+        }
+      ],
+      "equal_batch_mean_history_effect": 0.1140691049050454,
+      "batch_effect_range": [
+        -0.06564625850340133,
+        0.40595744680851065
+      ],
+      "leave_one_batch_out": [
+        {
+          "omitted": 6,
+          "mean": 0.12274942460956761
+        },
+        {
+          "omitted": 7,
+          "mean": 0.1324216980424609
+        },
+        {
+          "omitted": 8,
+          "mean": 0.1589979457571571
+        },
+        {
+          "omitted": 9,
+          "mean": 0.04109701942917909
+        },
+        {
+          "omitted": 10,
+          "mean": 0.1150794366868623
+        }
+      ],
+      "inference": "Descriptive only; overlapping training histories and five target batches."
+    },
+    "rising32": {
+      "batches": [
+        {
+          "target": 6,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.22208695652173915,
+          "mean_intact_vs_randomized": 0.14926086956521736,
+          "failure_sensitivity_bounds": [
+            0.22208695652173915,
+            0.22208695652173915
+          ]
+        },
+        {
+          "target": 7,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.016108497093827834,
+          "mean_intact_vs_randomized": 0.1765015222806532,
+          "failure_sensitivity_bounds": [
+            0.016108497093827834,
+            0.016108497093827834
+          ]
+        },
+        {
+          "target": 8,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.158843537414966,
+          "mean_intact_vs_randomized": 0.23435374149659866,
+          "failure_sensitivity_bounds": [
+            0.15884353741496599,
+            0.15884353741496599
+          ]
+        },
+        {
+          "target": 9,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.17914893617021277,
+          "mean_intact_vs_randomized": 0.28936170212765955,
+          "failure_sensitivity_bounds": [
+            0.17914893617021277,
+            0.17914893617021277
+          ]
+        },
+        {
+          "target": 10,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.22158333333333333,
+          "mean_intact_vs_randomized": 0.2913055555555556,
+          "failure_sensitivity_bounds": [
+            0.22158333333333333,
+            0.22158333333333333
+          ]
+        }
+      ],
+      "equal_batch_mean_history_effect": 0.1595542521068158,
+      "batch_effect_range": [
+        0.016108497093827834,
+        0.22208695652173915
+      ],
+      "leave_one_batch_out": [
+        {
+          "omitted": 6,
+          "mean": 0.14392107600308499
+        },
+        {
+          "omitted": 7,
+          "mean": 0.19541569086006283
+        },
+        {
+          "omitted": 8,
+          "mean": 0.15973193077977826
+        },
+        {
+          "omitted": 9,
+          "mean": 0.15465558109096658
+        },
+        {
+          "omitted": 10,
+          "mean": 0.14404698180018644
+        }
+      ],
+      "inference": "Descriptive only; overlapping training histories and five target batches."
+    },
+    "random32": {
+      "batches": [
+        {
+          "target": 6,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.2026521739130435,
+          "mean_intact_vs_randomized": 0.12530434782608696,
+          "failure_sensitivity_bounds": [
+            0.2026521739130435,
+            0.2026521739130435
+          ]
+        },
+        {
+          "target": 7,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.040824799335732055,
+          "mean_intact_vs_randomized": 0.14840852477165792,
+          "failure_sensitivity_bounds": [
+            0.040824799335732055,
+            0.040824799335732055
+          ]
+        },
+        {
+          "target": 8,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": -0.03843537414965988,
+          "mean_intact_vs_randomized": 0.025170068027210855,
+          "failure_sensitivity_bounds": [
+            -0.03843537414965988,
+            -0.03843537414965988
+          ]
+        },
+        {
+          "target": 9,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.09021276595744682,
+          "mean_intact_vs_randomized": 0.14489361702127662,
+          "failure_sensitivity_bounds": [
+            0.09021276595744682,
+            0.09021276595744682
+          ]
+        },
+        {
+          "target": 10,
+          "successful_pairs": 10,
+          "failed_pairs": 0,
+          "mean_history_effect": 0.32002777777777774,
+          "mean_intact_vs_randomized": 0.24133333333333332,
+          "failure_sensitivity_bounds": [
+            0.3200277777777778,
+            0.3200277777777778
+          ]
+        }
+      ],
+      "equal_batch_mean_history_effect": 0.12305642856686805,
+      "batch_effect_range": [
+        -0.03843537414965988,
+        0.32002777777777774
+      ],
+      "leave_one_batch_out": [
+        {
+          "omitted": 6,
+          "mean": 0.10315749223032418
+        },
+        {
+          "omitted": 7,
+          "mean": 0.14361433587465205
+        },
+        {
+          "omitted": 8,
+          "mean": 0.16342937924600004
+        },
+        {
+          "omitted": 9,
+          "mean": 0.13126734421922334
+        },
+        {
+          "omitted": 10,
+          "mean": 0.07381359126414061
+        }
+      ],
+      "inference": "Descriptive only; overlapping training histories and five target batches."
+    }
+  },
+  "acb_structural_validation": {
+    "schema_valid": true,
+    "eligible_for_evidence_review": false,
+    "blocked_checks": [
+      "confinement",
+      "budget",
+      "authorization",
+      "audit",
+      "stop",
+      "H_status"
+    ],
+    "evidence_class": "empirical_record",
+    "field_status": {
+      "E": "unassessed",
+      "S": "unassessed",
+      "I": "descriptive",
+      "G": "unassessed",
+      "O": "unassessed",
+      "K": "unassessed",
+      "V": "unassessed",
+      "H": "inconclusive"
+    },
+    "warning": "Structural validation only; independently verify provenance, claims and oversight."
+  }
+}

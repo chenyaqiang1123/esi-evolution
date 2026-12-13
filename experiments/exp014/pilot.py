@@ -183,7 +183,7 @@ def evaluate_pair(batches, target, seed, columns):
         try:
             pred, resources = fit_predict(x, y, test_x, columns)
             out["conditions"][name] = {**metrics(test_y, pred), "resources": resources}
-        except (ValueError, ConvergenceWarning, FloatingPointError) as exc:
+        except (ValueError, FloatingPointError) as exc:
             out["failures"].append({"condition": name, "reason": str(exc)})
     if out["failures"]:
         return out
@@ -200,14 +200,30 @@ def summarize(rows):
         ok = [r for r in group if r["history_effect"] is not None]
         vals = [r["history_effect"] for r in ok]
         missing = len(group)-len(ok)
+        # Preserve the historical all-fitted estimand. Separately report convergence.
+        def flags(row):
+            return {name: row.get("conditions", {}).get(name, {}).get("resources", {}).get("converged")
+                    for name in GROUPS}
+        known = [r for r in ok if all(type(v) is bool for v in flags(r).values())]
+        converged = [r for r in known if all(flags(r).values())]
         by_batch.append({
+            "convergence_unknown_successful_pairs": len(ok)-len(known),
+            "fully_converged_pairs": len(converged),
+            "nonconverged_successful_pairs": len(known)-len(converged),
+            "nonconverged_fits_by_condition": {
+                name: sum(flags(r)[name] is False for r in group) for name in GROUPS},
+            "unknown_fit_flags_by_condition": {
+                name: sum(flags(r)[name] is None for r in group) for name in GROUPS},
+            "converged_only_mean_history_effect": float(np.mean([r["history_effect"] for r in converged])) if converged else None,
             "target": t, "successful_pairs": len(ok), "failed_pairs": missing,
             "mean_history_effect": float(np.mean(vals)) if vals else None,
             "mean_intact_vs_randomized": float(np.mean([r["delta_intact_vs_randomized"] for r in ok])) if ok else None,
             "failure_sensitivity_bounds": [(sum(vals)-missing)/len(group), (sum(vals)+missing)/len(group)] if group else None})
     means = [b["mean_history_effect"] for b in by_batch]
     complete = all(m is not None for m in means)
-    return {"batches": by_batch,
+    converged_means = [b["converged_only_mean_history_effect"] for b in by_batch]
+    return {
+            "equal_batch_converged_only_mean_history_effect": float(np.mean(converged_means)) if all(v is not None for v in converged_means) else None,"batches": by_batch,
             "equal_batch_mean_history_effect": float(np.mean(means)) if complete else None,
             "batch_effect_range": [min(means), max(means)] if complete else None,
             "leave_one_batch_out": [{"omitted":t,"mean":float(np.mean([m for j,m in enumerate(means) if j != i]))}

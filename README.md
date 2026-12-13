@@ -8,6 +8,8 @@
 
 **Status:** v0.3.0 research consolidation candidate on main; v0.2.1 is the archived release identified by the DOI above. Not a validated physical law or empirical civilization benchmark. No v0.3.0 release or DOI is claimed. See [evidence review](research/v0.3/EVIDENCE-REVIEW.md) and [historical theory](theory/ESI-v0.1.md).
 
+**Current focus:** Freeze new reference examples; assess semantic-record continuity under resource constraints. Earlier mathematical, classification, logic and drift studies are historical reference material, not a distinct ESI law. Routine CI runs core tests; historical replay is on demand. See [historical studies](experiments/001-transmission.md) and [drift archive](archive/evidence/exp014-2026-12-13.json).
+
 ## Research question
 
 How can systems subject to physical constraints organize energy, structure and information into persistent, adaptive intelligence, and under what conditions can a population of intelligent systems exhibit cumulative, civilization-like evolution?

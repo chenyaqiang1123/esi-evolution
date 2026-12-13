@@ -1,4 +1,6 @@
-# EXP-014: ordinary historical-data drift study
+# EXP-014: archived ordinary historical-data drift study
+
+[Historical run summary](../../archive/evidence/exp014-2026-12-13.json) from [run 49062686614](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/49062686614). Original convergence counts were not in the log; they remain unknown. Re-run manually with workflow_dispatch or from a Git checkout. The amended summary now reports convergence counts and converged-only sensitivity without replacing the original all-fitted estimand.
 
 Exploratory amendment before accessing data: do not interpret historical CSV rows as compressed knowledge or civilization continuity. Four conditions: recent-only, historical-mix, randomized-history, recent-small. The redundant centralized repeat is removed. m=min(200,floor(recent/4),floor(old/2)) avoids almost-complete resampling of small batches; matched counts are not matched compute. Convergence warnings are retained and flagged, actual fit failures remain visible. Earlier protocol is preserved in git and is not the confirmatory protocol for this amended run.
 

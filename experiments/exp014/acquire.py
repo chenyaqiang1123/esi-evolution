@@ -2,7 +2,8 @@
 import hashlib
 import io
 import json
-import os
+import subprocess
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import urlopen
@@ -22,7 +23,14 @@ def read_batches(z):
                 return read_batches(nested)
     raise ValueError("official archive layout not recognized")
 
+def current_commit():
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Expected a Git commit SHA")
+    return sha
+
 def main():
+    code_commit = current_commit()
     with urlopen(URL,timeout=60) as response:
         raw=response.read(32*1024*1024+1)
     if len(raw)>32*1024*1024:
@@ -36,7 +44,7 @@ def main():
     manifest={"source":SOURCE,"download_url":URL,"acquired_on":datetime.now(timezone.utc).isoformat(),
         "archive_sha256":hashlib.sha256(raw).hexdigest(),
         "protocol_commit":"44a2f74d0ccda864970536c62906681a833f06ab",
-        "code_commit":os.environ["GITHUB_SHA"],"batch10_revision_reference":"current official archive; UCI documents correction on 2013-10-14",
+        "code_commit":code_commit,"batch10_revision_reference":"current official archive; UCI documents correction on 2013-10-14",
         "rights_review_reference":"UCI official page; research-only use, no raw redistribution",
         "sha256":{k:hashlib.sha256(v).hexdigest() for k,v in batches.items()}}
     Path("exp014-acquisition.json").write_text(json.dumps(manifest,indent=2))

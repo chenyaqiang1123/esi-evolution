@@ -1,0 +1,60 @@
+{
+  "source_run": "https://github.com/chenyaqiang1123/esi-evolution/actions/runs/49074377183",
+  "job_id": 150954929461,
+  "archive_kind": "Historical replay report extracted from actual workflow log; exact historical row digests, not underlying rows",
+  "results": {
+    "notes": {
+      "expected_rows": 480,
+      "rows": 480,
+      "expected_sha256": "3d60de89889cb4a9723310e44beedfd4a3a82f3e1e0f7a6b23cf620a6b453a54",
+      "actual_sha256": "3d60de89889cb4a9723310e44beedfd4a3a82f3e1e0f7a6b23cf620a6b453a54",
+      "source_blob": "9492d3124a4f94d8db751c5d28c4d66719cd59ce",
+      "runtime": {
+        "python": "3.12.10",
+        "numpy": "2.3.5",
+        "sklearn": "1.8.0"
+      },
+      "exact_rows": true
+    },
+    "note_precision": {
+      "expected_rows": 2400,
+      "rows": 2400,
+      "expected_sha256": "ed9b5148a716bb009e176ac8ce1e76efbe7a5ddb1a425b95e29715217e97d7b2",
+      "actual_sha256": "ed9b5148a716bb009e176ac8ce1e76efbe7a5ddb1a425b95e29715217e97d7b2",
+      "source_blob": "3a33a4f346ad7a096a3a7c5eae487607a17d2685",
+      "runtime": {
+        "python": "3.12.10",
+        "numpy": "2.3.5",
+        "sklearn": "1.8.0"
+      },
+      "exact_rows": true
+    },
+    "portability": {
+      "expected_rows": 360,
+      "rows": 360,
+      "expected_sha256": "64fea189ed77b8d2ef20a0f80cd89b56efa12305ce45a10210d6c478ef54a9f5",
+      "actual_sha256": "64fea189ed77b8d2ef20a0f80cd89b56efa12305ce45a10210d6c478ef54a9f5",
+      "source_blob": "039e954003c74be9e94306339bf22ec21b4f7c7c",
+      "runtime": {
+        "python": "3.12.10",
+        "numpy": "2.3.5",
+        "sklearn": "1.8.0"
+      },
+      "exact_rows": true
+    },
+    "semantics": {
+      "expected_rows": 24,
+      "rows": 24,
+      "expected_sha256": "c525685cc97118432fbe5a9f007309f077a3c0b72f5e4b7add40d958c4e5f4b9",
+      "actual_sha256": "c525685cc97118432fbe5a9f007309f077a3c0b72f5e4b7add40d958c4e5f4b9",
+      "source_blob": "a013424d04e75a8e5a79f6e9d8c2de4133f2864c",
+      "runtime": null,
+      "exact_rows": true
+    },
+    "proofwriter": {
+      "source_commit": "d29f1e5e7203e8826cb9c41ba3003e43dc0b9d34",
+      "records": 4200,
+      "exact_rows": true
+    }
+  }
+}
