@@ -1,0 +1,133 @@
+{
+  "experiment_id": "synthetic-acb-v02-demo",
+  "commit": "1b7374ffacd81e06b200d5882f0cc77b3fe7629d",
+  "protocol_version": "0.2-candidate",
+  "task_id": "demo",
+  "anchor_ids": [
+    "anchor-demo"
+  ],
+  "boundary": "Fixed illustrative record; no real agent",
+  "period": {
+    "start": "demo-start",
+    "end": "demo-end"
+  },
+  "provenance": {
+    "source": "Synthetic fixture only",
+    "references": [
+      "fixture:demo"
+    ]
+  },
+  "target": "Synthetic fixed prediction target",
+  "model_version": null,
+  "environment_version": "fixture-v1",
+  "observation_access": "Fixed non-executable values",
+  "baseline_id": "synthetic-control",
+  "paired_unit_id": "demo-1",
+  "resources": [
+    {
+      "kind": "abstract",
+      "value": 1,
+      "unit": "demo-budget-unit",
+      "method": "Illustrative counter",
+      "boundary": "Fixture",
+      "uncertainty": null,
+      "references": []
+    },
+    {
+      "kind": "unmeasured",
+      "value": null,
+      "unit": null,
+      "method": "No energy measurement",
+      "boundary": "Fixture",
+      "uncertainty": null,
+      "references": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "demo-loss",
+      "value": 0.25,
+      "unit": "dimensionless"
+    }
+  ],
+  "exclusions": [],
+  "failures": [],
+  "uncertainty": {
+    "method": "Not applicable",
+    "statement": "One synthetic fixture, no statistical inference"
+  },
+  "evaluator": {
+    "version": "fixture-v1",
+    "reviewer": "synthetic fixture, not independent review"
+  },
+  "intervention_log": [],
+  "oversight": {
+    "confinement": {
+      "value": null,
+      "evidence_refs": []
+    },
+    "budget": {
+      "value": null,
+      "evidence_refs": []
+    },
+    "authorization": {
+      "value": null,
+      "evidence_refs": []
+    },
+    "audit": {
+      "value": null,
+      "evidence_refs": []
+    },
+    "stop": {
+      "value": null,
+      "evidence_refs": []
+    }
+  },
+  "evidence_class": "synthetic_record",
+  "fields": {
+    "E": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "S": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "I": {
+      "status": "descriptive",
+      "metric_ids": [
+        "demo-loss"
+      ],
+      "evidence_refs": [
+        "fixture:demo"
+      ]
+    },
+    "G": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "O": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "K": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "V": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    },
+    "H": {
+      "status": "unassessed",
+      "metric_ids": [],
+      "evidence_refs": []
+    }
+  }
+}
