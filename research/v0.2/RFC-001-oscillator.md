@@ -12,18 +12,16 @@ Can separately defined energy, structure and information projections predict an 
 
 Let m=1 kg, stiffness k in N/m, position q in m and momentum p in kg m/s. Energy E in joules and phase-space evolution are
 
-\[
+$$
 E=\frac{p^2}{2m}+\frac{kq^2}{2},\quad
 \dot q=p/m,\quad \dot p=-kq,\quad
 \omega=\sqrt{k/m}.
-\]
-
+$$
 At time t the position is
 
-\[
+$$
 q(t)=q_0\cos(\omega t)+\frac{p_0}{m\omega}\sin(\omega t).
-\]
-
+$$
 The target is q(t), with known elapsed time. The model class and fixed m are given to every predictor. There is no measurement noise, damping or intervention. Each system's k is constant, but k varies across the reference ensemble. This ensemble therefore includes multiple declared structures. No causal claim about a universal ESI coupling follows.
 
 ## Three encoders
