@@ -1,0 +1,43 @@
+name: Continuity calibration (LongMemEval-S)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/**'
+      - 'tests/test_lme_baseline.py'
+      - '.github/workflows/continuity-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_lme_baseline.py -v
+      - name: Acquire pinned benchmark (no redistribution)
+        run: |
+          curl --fail --location --retry 3 --max-time 480 \
+            https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json \
+            --output "$RUNNER_TEMP/lme.json"
+          echo "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442  $RUNNER_TEMP/lme.json" | sha256sum -c -
+      - run: python experiments/continuity/lme_baseline.py "$RUNNER_TEMP/lme.json" --output calibration.json
+      - name: Verify serialized budget caps
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open("calibration.json"))
+          assert data["mode"] == "calibration_only"
+          assert data["selected_count"] == 80 and data["reserved_count"] == 420
+          assert len(data["rows"]) == 28 * data["eligible_count"]
+          assert all(r["budget"] is None or r["bytes"] <= r["budget"] for r in data["rows"])
+          assert all(r["delivery_bytes"] <= data["delivery_budget"] for r in data["rows"])
+          print("Calibration instances:", data["eligible_count"], "rows:", len(data["rows"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-calibration
+          path: calibration.json

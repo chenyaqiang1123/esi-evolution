@@ -1,0 +1,135 @@
+{
+  "source_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "source_count": 500,
+  "mode": "calibration_only",
+  "selected_count": 80,
+  "eligible_count": 76,
+  "reserved_count": 420,
+  "budgets": [
+    8192,
+    32768,
+    131072
+  ],
+  "delivery_budget": 8192,
+  "rows": 2128,
+  "new_density_rows": 456,
+  "workflow_run": "https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50638252969",
+  "workflow_artifact_id": 17370604298,
+  "source_head": "59eeee509767b41b752c687d741cf43c193f7dd6",
+  "prior_rows_reproduced_exactly_excluding_times": 1672,
+  "raw_json_sha256": "be261078318c3d1efbca0bea9290dc7740b6c4bee7a676e6bf52fc8a1d95b1a4",
+  "artifact_zip_sha256": "989d1712707cfa1af8e0e1744e29702c8fa271734b616182a73bee257aaca719",
+  "archive_path": "archive/evidence/continuity-density-calibration-2026-12-20.zip.b64",
+  "archive_format": "Base64 of original CI ZIP; decode then verify exact SHA-256 before extraction",
+  "density_summary": [
+    {
+      "policy": "density",
+      "budget": 8192,
+      "reader": "bm25",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.013157894736842105,
+      "retrieved_evidence_turn_recall": 0.013157894736842105,
+      "retrieved_evidence_session_recall": 0.0837719298245614,
+      "bytes": 7674.671052631579,
+      "encode_seconds": 0.09715224668421026,
+      "decode_rank_delivery_seconds": 0.001103135460525516,
+      "paired_delta_vs_recency": -0.02631578947368421,
+      "win_tie_loss": [
+        1,
+        70,
+        5
+      ]
+    },
+    {
+      "policy": "density",
+      "budget": 8192,
+      "reader": "tfidf",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.013157894736842105,
+      "retrieved_evidence_turn_recall": 0.013157894736842105,
+      "retrieved_evidence_session_recall": 0.0837719298245614,
+      "bytes": 7674.671052631579,
+      "encode_seconds": 0.09715224668421026,
+      "decode_rank_delivery_seconds": 0.0012479443815790528,
+      "paired_delta_vs_recency": -0.02631578947368421,
+      "win_tie_loss": [
+        1,
+        70,
+        5
+      ]
+    },
+    {
+      "policy": "density",
+      "budget": 32768,
+      "reader": "bm25",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.035526315789473684,
+      "retrieved_evidence_turn_recall": 0.035526315789473684,
+      "retrieved_evidence_session_recall": 0.3574561403508772,
+      "bytes": 32305.184210526317,
+      "encode_seconds": 0.11044067303947287,
+      "decode_rank_delivery_seconds": 0.004996482657894833,
+      "paired_delta_vs_recency": -0.18859649122807018,
+      "win_tie_loss": [
+        2,
+        49,
+        25
+      ]
+    },
+    {
+      "policy": "density",
+      "budget": 32768,
+      "reader": "tfidf",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.035526315789473684,
+      "retrieved_evidence_turn_recall": 0.035526315789473684,
+      "retrieved_evidence_session_recall": 0.37280701754385964,
+      "bytes": 32305.184210526317,
+      "encode_seconds": 0.11044067303947287,
+      "decode_rank_delivery_seconds": 0.006037738881578962,
+      "paired_delta_vs_recency": -0.19078947368421054,
+      "win_tie_loss": [
+        2,
+        48,
+        26
+      ]
+    },
+    {
+      "policy": "density",
+      "budget": 131072,
+      "reader": "bm25",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.3945175438596491,
+      "retrieved_evidence_turn_recall": 0.3848684210526316,
+      "retrieved_evidence_session_recall": 0.8576754385964912,
+      "bytes": 130831.8552631579,
+      "encode_seconds": 0.20178817035526347,
+      "decode_rank_delivery_seconds": 0.025544094578946325,
+      "paired_delta_vs_recency": -0.30701754385964913,
+      "win_tie_loss": [
+        6,
+        30,
+        40
+      ]
+    },
+    {
+      "policy": "density",
+      "budget": 131072,
+      "reader": "tfidf",
+      "n": 76,
+      "stored_evidence_turn_recall": 0.3945175438596491,
+      "retrieved_evidence_turn_recall": 0.3611842105263158,
+      "retrieved_evidence_session_recall": 0.8307017543859649,
+      "bytes": 130831.8552631579,
+      "encode_seconds": 0.20178817035526347,
+      "decode_rank_delivery_seconds": 0.030857713802632292,
+      "paired_delta_vs_recency": -0.3557017543859649,
+      "win_tie_loss": [
+        4,
+        28,
+        44
+      ]
+    }
+  ],
+  "interpretation": "Greedy lexical coverage per estimated compressed byte improves over earlier salience policies at 32 and 128 KiB, but loses to recency at all three budgets with both readers. At 128 KiB TF-IDF, session recall 83.07% vs actual gold turn recall 36.12%. These are calibration measurements, not held-out evidence, task answering, or ESI novelty."
+}
