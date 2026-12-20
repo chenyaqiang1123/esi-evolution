@@ -17,7 +17,7 @@ class TestContinuityBaseline(unittest.TestCase):
 
     def test_separate_ids_and_labels(self):
         rows, sessions, turns = lme.separate(self.record())
-        self.assertEqual(sessions, {0})
+        self.assertEqual(sessions, {"answer_123"})
         self.assertEqual(turns, {(0, 0)})
         for excluded in (b"answer_123", b"unrelated_id", b"has_answer", b"red secret", b"which color"):
             self.assertNotIn(excluded, lme.wire(rows))
@@ -49,6 +49,16 @@ class TestContinuityBaseline(unittest.TestCase):
                 self.assertLessEqual(row["bytes"], row["budget"])
             if row["policy"] == "reset":
                 self.assertEqual(row["retrieved_evidence_turn_recall"], 0)
+
+    def test_duplicate_session_id_counts_once(self):
+        record = self.record()
+        record["haystack_session_ids"][1] = "answer_123"
+        rows, gold, _ = lme.separate(record)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(gold, {"answer_123"})
+        results = lme.evaluate(record, budgets=(128,))
+        self.assertTrue(all(r["duplicate_session_occurrences"] == 1 for r in results))
+        self.assertTrue(all(0 <= r["retrieved_evidence_session_recall"] <= 1 for r in results))
 
     def test_mismatched_labels_fail(self):
         record = self.record()
