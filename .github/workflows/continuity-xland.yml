@@ -1,0 +1,72 @@
+name: Continuity XLand environment audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/xland_audit.py'
+      - 'experiments/continuity/requirements-xland.txt'
+      - 'tests/test_xland_audit.py'
+      - '.github/workflows/continuity-xland.yml'
+permissions:
+  contents: read
+jobs:
+  environment-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JAX_PLATFORMS: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/continuity/requirements-xland.txt
+      - run: python -m unittest discover -s tests -p 'test_xland_audit.py' -v
+      - name: Obtain exact upstream ruleset artifact
+        run: |
+          curl --fail --location --retry 3 --max-time 300 \
+            https://huggingface.co/datasets/Howuhh/xland_minigrid/resolve/430ac76a22b99d860c39944d6904d6d4cc2763e4/small_1m_v3 \
+            --output "$RUNNER_TEMP/small_1m_v3"
+          echo "c9c8ec0ec06d6337481e07c13872cd89df201e787093fc718e7ec368910195bf  $RUNNER_TEMP/small_1m_v3" | sha256sum -c -
+      - run: python -m experiments.continuity.xland_audit "$RUNNER_TEMP/small_1m_v3" --output xland-audit.json
+      - name: Verify paired resets, drift controls and evaluator-only evidence
+        run: |
+          python - <<'PY'
+          import json, math
+          from collections import defaultdict
+          d=json.load(open("xland-audit.json"))
+          assert d["mode"]=="environment_contract_audit_not_memory_experiment"
+          assert d["source_cases"]==1_000_000 and d["worlds"]==48 and d["same_initial_layout"] and d["deterministic_reset"]
+          assert len(d["rows"])==288
+          pairs=defaultdict(dict)
+          allowed={"source_id","reset_seed","condition","active_rules","changed_rules","delta_active","first_public_divergence",
+                   "success","steps_to_success","episode_steps","probe_actions_supplied","targeted_probe_length",
+                   "targeted_first_public_divergence","targeted_success"}
+          for r in d["rows"]:
+              assert set(r)==allowed
+              assert 2<=r["active_rules"]<=4 and 0<=r["changed_rules"]<=r["active_rules"]
+              assert math.isclose(r["delta_active"],r["changed_rules"]/r["active_rules"],abs_tol=1e-12)
+              assert 1<=r["episode_steps"]<=d["max_steps"] and r["probe_actions_supplied"]==d["max_steps"]
+              assert 0<=r["targeted_probe_length"]<=d["max_steps"]
+              assert r["success"]==(r["steps_to_success"] is not None)
+              if r["success"]: assert r["steps_to_success"]==r["episode_steps"]
+              if r["first_public_divergence"] is not None: assert 1<=r["first_public_divergence"]<=d["max_steps"]
+              if r["targeted_first_public_divergence"] is not None: assert 1<=r["targeted_first_public_divergence"]<=r["targeted_probe_length"]
+              key=r["source_id"],r["reset_seed"]
+              assert r["condition"] not in pairs[key]
+              pairs[key][r["condition"]]=r
+          assert len(pairs)==96
+          assert len({i for i,s in pairs})==48
+          for arms in pairs.values():
+              assert set(arms)=={"unchanged","one_directional_rule","all_directional_rules"}
+              a,b,c=(arms[k] for k in ("unchanged","one_directional_rule","all_directional_rules"))
+              assert a["changed_rules"]==0 and b["changed_rules"]==1 and c["changed_rules"]>=2
+              assert a["active_rules"]==b["active_rules"]==c["active_rules"]
+              assert a["targeted_probe_length"]==b["targeted_probe_length"]==c["targeted_probe_length"]
+              assert a["first_public_divergence"] is None and a["targeted_first_public_divergence"] is None
+          print("Paired environment contract verified; negative scientific outcomes are valid.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-xland-environment-audit
+          path: xland-audit.json
