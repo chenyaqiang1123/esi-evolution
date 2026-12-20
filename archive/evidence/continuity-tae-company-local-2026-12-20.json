@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/SeerRay-Lab/TAE-Bench",
+  "revision": "49eab40a97561740b8590a7b8e672ab584dad2cc",
+  "per_task_sha256": "23c97f74d63e32542add6345907112b68164452c05b59792292f7cfce87b0b27",
+  "summary_sha256": "6b75c3aa620091712a5603c5db8b9a2817de53259b7c1e3ce4f0e32bdf815fc8",
+  "zip_sha256": "a2d4abbdc5c818e30041ba1b40bee452752b861a43bec66e2b79cba07d545016",
+  "results_sha256": "498e17ef730e3be9b653152b63aef81b4c9ba6551e319cc8a86e8ef8d80a0f98",
+  "all_rows": 5157,
+  "selected_rows": 1528,
+  "pairwise": 28,
+  "local_replay_byte_identical": true,
+  "interpretation": "external_observational_evidence_not_esi_causality"
+}
