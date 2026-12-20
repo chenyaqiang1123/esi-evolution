@@ -1,0 +1,78 @@
+{
+  "deterministic_reset": true,
+  "eligible_worlds": 498188,
+  "environment": "XLand-MiniGrid-R1-9x9",
+  "max_steps": 128,
+  "mode": "environment_contract_audit_not_memory_experiment",
+  "reset_seeds": [
+    19461,
+    27671
+  ],
+  "runtime": {
+    "backend": "cpu",
+    "jax": "0.4.38",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "xminigrid": "0.9.3"
+  },
+  "same_initial_layout": true,
+  "selection_seed": 20261220,
+  "source_cases": 1000000,
+  "source_revision": "430ac76a22b99d860c39944d6904d6d4cc2763e4",
+  "source_sha256": "c9c8ec0ec06d6337481e07c13872cd89df201e787093fc718e7ec368910195bf",
+  "worlds": 48,
+  "date": "2026-12-20",
+  "run_kind": "local pinned public dataset CPU environment audit",
+  "row_count": 288,
+  "json_sha256": "a415b575eec0dc67df036621657bbe8820174f22cb5eba0f8f2138dc30e78daf",
+  "zip_sha256": "25a7b2c62bd670b483e448da9a2291d9db80c1caf94b33875b60c6332b7a8712",
+  "zip_bytes": 2739,
+  "prior_same_protocol_json_sha256": "a415b575eec0dc67df036621657bbe8820174f22cb5eba0f8f2138dc30e78daf",
+  "exact_local_replay": true,
+  "aggregates": {
+    "unchanged": {
+      "n": 96,
+      "random_divergent": 0,
+      "random_success": 1,
+      "targeted_planned": 85,
+      "targeted_divergent": 0,
+      "targeted_success": 4,
+      "mean_delta_active": 0.0,
+      "random_median_first_divergence": null,
+      "targeted_median_first_divergence": null,
+      "changed_rule_counts": {
+        "0": 96
+      }
+    },
+    "one_directional_rule": {
+      "n": 96,
+      "random_divergent": 12,
+      "random_success": 2,
+      "targeted_planned": 85,
+      "targeted_divergent": 84,
+      "targeted_success": 0,
+      "mean_delta_active": 0.4027777777777778,
+      "random_median_first_divergence": 88.0,
+      "targeted_median_first_divergence": 12.0,
+      "changed_rule_counts": {
+        "1": 96
+      }
+    },
+    "all_directional_rules": {
+      "n": 96,
+      "random_divergent": 18,
+      "random_success": 2,
+      "targeted_planned": 85,
+      "targeted_divergent": 84,
+      "targeted_success": 2,
+      "mean_delta_active": 0.8975694444444444,
+      "random_median_first_divergence": 56.0,
+      "targeted_median_first_divergence": 12.0,
+      "changed_rule_counts": {
+        "3": 18,
+        "2": 72,
+        "4": 6
+      }
+    }
+  }
+}
