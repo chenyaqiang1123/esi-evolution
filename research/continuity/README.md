@@ -84,3 +84,30 @@ Local partial-data smoke checks are not scientific results. No new candidate,
 controlled drift, real model measurements or paper claims are introduced.
 
 **Acquisition and first run:** [CI 50628808318](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50628808318) obtained the full file and verified its SHA-256, then stopped on a duplicated session ID after 7 eligible records. No calibration result was produced. Retain all occurrences as distinct ordinal storage records; score session recall against the distinct original gold IDs via evaluator-only mapping. Count repeated session occurrences and preserve turn-label recall at occurrence level. This fixes the data contract rather than excluding the record.
+
+## First completed calibration and next baseline (2026-12-20)
+
+[Run 50629032303](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50629032303) succeeded at head `dc7874b4732d68f615238945caa30af2439082ff` (Python 3.12). The pinned 277,383,467-byte source matched SHA-256. Of 80 preselected question IDs, 76 are non-abstention; 420 remain untouched by this calibration. Three of 76 have repeated session IDs. All 1,672 result rows (76 × 22 conditions) pass storage/delivery caps and paired-condition checks. No dialogue is redistributed. [Exact ZIP encoded as Base64](../../archive/evidence/continuity-calibration-2026-12-20.zip.b64) and [manifest with aggregates](../../archive/evidence/continuity-calibration-2026-12-20.json) are permanent evidence, not a replacement for independent replication.
+
+Mean delivered gold-turn recall (%), first calibration, TF-IDF reader:
+
+| Storage ceiling | Recency | IDF salience | Interleaved salience |
+|---:|---:|---:|---:|
+| 8 KiB | 3.95 | 0.00 | 0.00 |
+| 32 KiB | 22.63 | 0.00 | 1.32 |
+| 128 KiB | 71.69 | 10.53 | 15.39 |
+
+Full compressed history: 81.23% TF-IDF and 75.11% BM25; mean archive 156,501 bytes (unmatched). Reset yields zero retrieval. All deliveries use the same 8 KiB cap. At 128 KiB, interleaved salience retrieves a gold session in aggregate at 69.82% (TF-IDF), yet retrieves only 15.39% of gold turns: session recall cannot substitute for evidence retention. IDF/coverage turn recall is poor already **at storage**, before reader retrieval; this is not a semantic-decoding failure. The simple salience objective can favor long turns, while interleaving prioritizes coverage of sessions rather than required evidence. This is an empirical calibration diagnosis, not a proof about the cause or a scientific novelty claim.
+
+Before testing a typed representation, add a stronger conventional baseline:
+greedy marginal weighted lexical coverage per estimated compressed byte
+(`density`, no question/label input). This draws on established
+[budgeted maximum coverage](https://doi.org/10.1016/S0020-0190(99)00031-9)
+and [submodular summarization](https://aclanthology.org/P11-1052/).
+It uses singleton compressed byte costs as estimates; the actual packed
+archive is capped by the same independent wire-size check. No approximation
+guarantee is claimed for the global compression/prefix heuristic. Evaluate
+only on the same 80 calibration IDs; the 420 reserved cases are not opened
+for performance evaluation. Even a gain would be a baseline result, not
+an ESI law. Dense retrieval and official expansion/time-aware methods are
+still required for a credible downstream semantic representation study.
