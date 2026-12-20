@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import hashlib
+import heapq
 import json
 import math
 from pathlib import Path
@@ -72,6 +73,37 @@ def coverage_order(rows):
             for sid in order if k < len(g := groups[sid])]
 
 
+def density_order(rows):
+    """Conventional greedy weighted term coverage per estimated compressed byte.
+
+    Query/label independent. Singleton compressed sizes are approximate marginal
+    costs; pack() independently enforces the actual serialized archive ceiling.
+    """
+    terms = [set(tokens(row[4])) for row in rows]
+    df = Counter(term for distinct in terms for term in distinct)
+    weights = {t: math.log(1 + len(rows) / count) for t, count in df.items()}
+    costs = [max(1, len(encode([row])) - len(encode([]))) for row in rows]
+    covered = set()
+
+    def priority(i):
+        return (-math.fsum(weights[t] for t in sorted(terms[i] - covered)) / costs[i], i)
+
+    # Lazy greedy: a previously computed gain is an upper bound; recompute
+    # before selecting. Tie-break by ordinal to make ranking reproducible.
+    heap = [priority(i) for i in range(len(rows))]
+    heapq.heapify(heap)
+    chosen = []
+    while heap:
+        _, i = heapq.heappop(heap)
+        current = priority(i)
+        if heap and current > heap[0]:
+            heapq.heappush(heap, current)
+            continue
+        chosen.append(i)
+        covered.update(terms[i])
+    return chosen
+
+
 def pack(rows, order, budget):
     # The prefix is frozen before the query is visible. Search for a fitting prefix;
     # compressed size need not be monotonic, so this is not claimed optimal.
@@ -136,7 +168,8 @@ def evaluate(record, budgets=BUDGETS):
     artifacts.append(("full", None, full, time.perf_counter() - start))
     artifacts.append(("reset", None, encode([]), 0.0))
     for policy, order_fn in (("recency", lambda r: reversed(range(len(r)))),
-                             ("salience", salience_order), ("coverage", coverage_order)):
+                             ("salience", salience_order), ("coverage", coverage_order),
+                             ("density", density_order)):
         start = time.perf_counter()
         order = list(order_fn(rows))
         order_time = time.perf_counter() - start
