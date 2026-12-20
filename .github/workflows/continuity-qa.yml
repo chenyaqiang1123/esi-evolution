@@ -1,0 +1,86 @@
+name: Continuity answer calibration (LongMemEval-S)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/lme_qa.py'
+      - 'experiments/continuity/lme_baseline.py'
+      - 'experiments/continuity/requirements-qa.txt'
+      - 'tests/test_lme_qa.py'
+      - '.github/workflows/continuity-qa.yml'
+permissions:
+  contents: read
+jobs:
+  answer-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/continuity/requirements-qa.txt
+      - run: python -m unittest discover -s tests -p 'test_lme*.py' -v
+      - name: Acquire pinned benchmark and fixed reader (no redistribution)
+        run: |
+          curl --fail --location --retry 3 --max-time 480 \
+            https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json \
+            --output "$RUNNER_TEMP/lme.json"
+          model_base=https://huggingface.co/onnx-community/tinyroberta-squad2-ONNX/resolve/7c9f69b7e6228375169a4553bcfa6639152e3a69
+          curl --fail --location --retry 3 --max-time 480 "$model_base/onnx/model_quantized.onnx" --output "$RUNNER_TEMP/model.onnx"
+          curl --fail --location --retry 3 --max-time 120 "$model_base/tokenizer.json" --output "$RUNNER_TEMP/tokenizer.json"
+          echo "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442  $RUNNER_TEMP/lme.json" | sha256sum -c -
+          echo "4db70e7a019e32bf652fb9d30a5c24d18b6949fae2f1dd00d9fe6d43052b77cd  $RUNNER_TEMP/model.onnx" | sha256sum -c -
+      - name: Smoke-test actual reader
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          from experiments.continuity.lme_qa import OnnxReader
+          root = Path(os.environ["RUNNER_TEMP"])
+          r = OnnxReader(root / "model.onnx", root / "tokenizer.json")
+          pred, cost = r.read("What color is the car?", [[0, 0, "2024-01-01", "user", "The car is blue."]])
+          assert pred.casefold() == "blue" and cost["windows"] == 1
+          print("Pinned model inference smoke test passed")
+          PY
+      - run: python -m experiments.continuity.lme_qa "$RUNNER_TEMP/lme.json" --model "$RUNNER_TEMP/model.onnx" --tokenizer "$RUNNER_TEMP/tokenizer.json" --output qa.json
+      - name: Verify pairings, privacy and resource ceilings; summarize
+        run: |
+          python - <<'PY'
+          import json, math, statistics
+          from collections import defaultdict
+          data = json.load(open("qa.json"))
+          assert data["mode"] == "dev_extract_qa_calibration"
+          assert data["selected_count"] == 80 and data["reserved_count"] == 420
+          assert data["scored_count"] + len(data["unscorable"]) == data["eligible_count"]
+          assert data["scored_count"] > 0
+          arms = {("reset", None), ("full", None), ("oracle_marked_turns", None),
+                  ("recency", 32768), ("recency", 131072), ("density", 32768), ("density", 131072)}
+          allowed = {"question_id", "question_type", "policy", "budget", "storage_bytes", "delivery_bytes",
+                     "gold_span_in_marked_turns", "gold_span_in_delivery", "retrieved_evidence_turn_recall",
+                     "abstained", "exact_match", "lexical_f1", "windows", "input_tokens",
+                     "padded_token_slots", "window_cap_reached", "reader_seconds"}
+          paired, grouped = defaultdict(list), defaultdict(list)
+          for r in data["rows"]:
+              arm = (r["policy"], r["budget"])
+              assert set(r) == allowed and arm in arms
+              assert r["budget"] is None or r["storage_bytes"] <= r["budget"]
+              assert 0 <= r["delivery_bytes"] <= data["delivery_budget"]
+              assert 0 <= r["windows"] <= data["max_windows"]
+              assert 0 <= r["input_tokens"] <= r["padded_token_slots"] <= data["max_windows"] * data["max_length"]
+              assert r["exact_match"] in (0, 1) and 0 <= r["lexical_f1"] <= 1
+              assert math.isfinite(r["reader_seconds"]) and r["reader_seconds"] >= 0
+              paired[r["question_id"]].append(arm)
+              grouped[arm].append(r)
+          assert len(paired) == data["scored_count"]
+          assert all(len(a) == len(arms) and set(a) == arms for a in paired.values())
+          print("Eligible:", data["eligible_count"], "Scored:", data["scored_count"], "Rows:", len(data["rows"]))
+          for arm, rr in grouped.items():
+              avg = lambda k: round(100 * statistics.mean(r[k] for r in rr), 2)
+              print(arm, "EM%", avg("exact_match"), "F1%", avg("lexical_f1"),
+                    "literal span present%", avg("gold_span_in_delivery"), "abstained%", avg("abstained"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-qa-calibration
+          path: qa.json
