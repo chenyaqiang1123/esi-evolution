@@ -1,0 +1,67 @@
+name: Continuity company evidence
+on:
+  pull_request:
+    paths:
+      - 'experiments/continuity/tae_company_evidence.py'
+      - 'tests/test_tae_company_evidence.py'
+      - 'research/continuity/company-evidence.md'
+      - 'archive/evidence/continuity-tae-company-*'
+      - '.github/workflows/continuity-company-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p test_tae_company_evidence.py
+      - name: Download and replay pinned public data
+        run: |
+          mkdir -p /tmp/tae
+          revision=49eab40a97561740b8590a7b8e672ab584dad2cc
+          for file in per_task.csv summary.csv; do
+            curl --fail --location --retry 3 --max-time 120 "https://raw.githubusercontent.com/SeerRay-Lab/TAE-Bench/${revision}/results/${file}" -o "/tmp/tae/${file}"
+          done
+          python experiments/continuity/tae_company_evidence.py /tmp/tae/per_task.csv /tmp/tae/summary.csv --output company-evidence.json
+      - name: Check archived evidence and replay
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, math, pathlib, zipfile
+          root = pathlib.Path("archive/evidence")
+          stem = "continuity-tae-company-local-2026-12-20"
+          manifest = json.loads((root / (stem + ".json")).read_text())
+          blob = base64.b64decode((root / (stem + ".zip.b64")).read_text())
+          assert hashlib.sha256(blob).hexdigest() == manifest["zip_sha256"]
+          saved = zipfile.ZipFile(io.BytesIO(blob)).read("results.json")
+          assert hashlib.sha256(saved).hexdigest() == manifest["results_sha256"]
+          actual = json.loads(pathlib.Path("company-evidence.json").read_text())
+          expected = json.loads(saved)
+          def compare(a, b):
+              if isinstance(a, dict):
+                  assert type(b) is dict and a.keys() == b.keys()
+                  for k in a: compare(a[k], b[k])
+              elif isinstance(a, list):
+                  assert type(b) is list and len(a) == len(b)
+                  for x, y in zip(a,b): compare(x,y)
+              elif isinstance(a, float):
+                  assert isinstance(b, (int,float)) and math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-12)
+              else:
+                  assert a == b
+          compare(expected,actual)
+          assert (actual["all_rows"],actual["selected_rows"],len(actual["pairwise"])) == (5157,1528,28)
+          for p in actual["pairwise"]:
+              assert sum(p[k] for k in ("both_solved","a_only_solved","b_only_solved","neither_solved")) == 191
+              assert p["step_a_minus_b_on_common_success"]["n"] == p["both_solved"]
+              assert p["eir_a_minus_b_on_common_success"]["n"] <= p["both_solved"]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-company-evidence
+          path: company-evidence.json
+          if-no-files-found: error
