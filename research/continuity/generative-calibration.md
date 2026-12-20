@@ -55,3 +55,69 @@ python -m experiments.continuity.lme_generative /path/to/lme.json \
   --encoder /path/to/encoder.onnx --decoder /path/to/decoder.onnx \
   --tokenizer /path/to/tokenizer.json --output generative.json
 ```
+
+
+## Completed local results (2026-12-20)
+
+All 31 eligible cases scored, three arms each, 93 paired rows. Pinned
+weights, tokenizer and dataset were checked; all workflow validation checks
+passed locally. The gate is scientifically **negative**.
+
+| Arm | Strict match (all 31) | Strict match (common 29) | All-case lexical F1 |
+|---|---:|---:|---:|
+| Reset | 1/31 (3.23%) | 1/29 | 8.02% |
+| Full retrieved history | 6/31 (19.35%) | 5/29 | 33.73% |
+| Oracle-marked turns | 9/31 (29.03%) | 9/29 | 47.48% |
+
+Oracle literal-positive exact match: 8/18 (44.44%), below the fixed 75%
+minimum; all-case oracle exact match also below 50%. The reader is
+insufficient as a semantic candidate-selection instrument. The output cap was reached on two full-history cases
+and one reset case. Across 31 full-history cases the input token ceiling
+removed a total of 19 tail turns; oracle lost none. The prior extractive
+and current generative runs differ in prompt, architecture, token limits
+and answer support, so the common 29 comparisons are descriptive only.
+The 420 holdout questions remain unevaluated. No joule or equal-compute
+claim.
+
+[Exact local ZIP as Base64](../../archive/evidence/continuity-generative-local-2026-12-20.zip.b64)
+and [manifest and aggregates](../../archive/evidence/continuity-generative-local-2026-12-20.json).
+Independent CI run [50643147066](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50643147066)
+was still running when local evidence was captured.
+
+## Decision: stop weak-reader calibration as the main research activity
+
+A targeted literature check on 2026-12-20 further narrows the question:
+
+- [LongMemEval](https://arxiv.org/abs/2410.10813) already separates indexing,
+  retrieval and reading; decomposing continuity into these stages is not
+  an ESI contribution.
+- [MemCollab](https://arxiv.org/abs/2603.23234v2) contrasts agent trajectories
+  to construct memory that transfers across model families; it reports
+  negative transfer from naive sharing. Cross-model portability alone is
+  not novel.
+- [AFTER](https://arxiv.org/abs/2606.23127v1) evaluates procedural-memory
+  transfer across tasks, roles and model backbones on enterprise tasks.
+- [CICM](https://arxiv.org/abs/2609.38866v2) studies failure to use updated
+  information even when recoverable internally. Do not claim that
+  selection failure or old-value binding is new.
+- [WebArena-Drift](https://arxiv.org/abs/2612.11614v1), submitted December 7,
+  controls interface and workflow changes and evaluates memory utility,
+  staleness and selective repair. The paper says artifacts will be
+  released upon publication; availability of a runnable implementation
+  was not established by this review.
+- [LongMemEval-V2](https://arxiv.org/abs/2605.12493v1) already uses web-agent
+  histories and compact evidence gathering with accuracy/latency tradeoffs.
+  Its official [repository](https://github.com/xiaowu0162/LongMemEval-V2)
+  is available; it is still a QA-style formulation, not direct action
+  success.
+
+Next, audit existing runnable deterministic-outcome environments before
+building another benchmark. Prefer task success determined by the
+environment, rather than lexical matching or a weak reader. Keep
+explicitly matched total exploration/write/read resources, nonexecutable
+records, fixed byte ceilings, heterogeneous replacement and paired
+controlled drift in a single protocol. Include strong trace selection,
+cross-model memory distillation, stale-memory repair and matched-budget
+centralized baselines as applicable. The joint resource-risk boundary is
+a candidate research question, not established novelty. If this joint
+condition is already addressed by prior work, narrow or abandon it.
