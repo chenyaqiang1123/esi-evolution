@@ -55,3 +55,38 @@ python -m experiments.continuity.lme_qa /path/to/lme.json \
 
 Status: implementation and local inference smoke test; real-data results
 must be verified and archived before making any empirical claim.
+
+
+## Completed local calibration (2026-12-20)
+
+The complete 277,383,467-byte source matched the pinned digest and actual
+quantized model inference completed in Python 3.12.16. There were 31
+preselected eligible questions; 29 had string references and two
+knowledge-update references were integers (explicitly unscorable under the
+predeclared string-only evaluator). All 203 paired result rows passed the
+workflow's validation checks locally. No reserved case was evaluated.
+
+| Arm | Exact match | Lexical F1 | Delivered literal span present |
+|---|---:|---:|---:|
+| Reset | 0.00% | 0.00% | 0.00% |
+| Full history | 20.69% | 23.24% | 55.17% |
+| Recency 32 KiB | 10.34% | 10.34% | 31.03% |
+| Recency 128 KiB | 20.69% | 24.62% | 51.72% |
+| Density 32 KiB | 0.00% | 0.00% | 17.24% |
+| Density 128 KiB | 10.34% | 12.62% | 48.28% |
+| Oracle marked turns (diagnostic) | 27.59% | 30.23% | 55.17% |
+
+Oracle exact match is only 8/29; even restricted to the 16 oracle-delivered
+literal-span-positive cases it is 8/16, exactly at the predeclared minimum.
+This is a weak calibration, not a validated selection gate. Do not use it
+to rank new semantic candidates. Equal exact-match counts for full and
+128 KiB recency do not establish equivalence. The next fixed evaluator
+must support numeric references, semantic and temporal answers and be
+independently calibrated before choosing a typed representation. Both
+failures and unsupported references remain in the archive.
+
+[Exact local derived result ZIP (Base64)](../../archive/evidence/continuity-qa-local-2026-12-20.zip.b64)
+and [manifest, hashes, denominators and aggregates](../../archive/evidence/continuity-qa-local-2026-12-20.json).
+The independent CI run [50642076450](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50642076450)
+was in progress when this local evidence was captured; it is not claimed
+as an independent successful replay yet.
