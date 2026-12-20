@@ -105,3 +105,18 @@ python -m pip install -r experiments/continuity/requirements-xland.txt
 python -m unittest discover -s tests -p test_xland_audit.py -v
 python -m experiments.continuity.xland_audit /path/to/small_1m_v3 --output xland-audit.json
 ```
+
+
+## Independent CI replay
+
+[CI run 50645051464](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50645051464)
+passed the full XLand workflow. The downloaded artifact 17372923660
+matches GitHub's ZIP digest. All 288 paired rows, every field, and all
+metadata match the local audit; the JSON bytes are identical
+(SHA-256 `a415b575eec0dc67df036621657bbe8820174f22cb5eba0f8f2138dc30e78daf`).
+No timing measurements are included in this deterministic replay claim.
+This confirms the measured contract, not equal task feasibility or a
+knowledge transmission effect.
+
+[Exact CI output ZIP as Base64](../../archive/evidence/continuity-xland-ci-2026-12-20.zip.b64)
+and [manifest comparing local and CI](../../archive/evidence/continuity-xland-ci-2026-12-20.json).
