@@ -1,0 +1,6 @@
+# Isolated optional environment audit; not a replacement for QA/core deps.
+xminigrid==0.9.3
+jax==0.4.38
+jaxlib==0.4.38
+flax==0.10.2
+numpy==2.2.6
