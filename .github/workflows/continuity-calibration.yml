@@ -32,7 +32,7 @@ jobs:
           data = json.load(open("calibration.json"))
           assert data["mode"] == "calibration_only"
           assert data["selected_count"] == 80 and data["reserved_count"] == 420
-          assert len(data["rows"]) == 22 * data["eligible_count"]
+          assert len(data["rows"]) == 28 * data["eligible_count"]
           assert all(r["budget"] is None or r["bytes"] <= r["budget"] for r in data["rows"])
           assert all(r["delivery_bytes"] <= data["delivery_budget"] for r in data["rows"])
           print("Calibration instances:", data["eligible_count"], "rows:", len(data["rows"]))
