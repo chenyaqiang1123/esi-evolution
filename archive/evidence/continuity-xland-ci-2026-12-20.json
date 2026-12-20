@@ -1,0 +1,13 @@
+{
+  "ci_run_id": 50645051464,
+  "artifact_id": 17372923660,
+  "source_commit": "5c00727252bc1ad8af022d63ad9b27b89a32479b",
+  "zip_bytes": 3073,
+  "zip_sha256": "6b1ff4dd8e9f4e98acbddf9452705dbf9c2179ffb4223550f6ce38a948a1db9d",
+  "json_sha256": "a415b575eec0dc67df036621657bbe8820174f22cb5eba0f8f2138dc30e78daf",
+  "local_json_sha256": "a415b575eec0dc67df036621657bbe8820174f22cb5eba0f8f2138dc30e78daf",
+  "rows": 288,
+  "row_field_differences": [],
+  "metadata_differences": {},
+  "exact_byte_match": true
+}
