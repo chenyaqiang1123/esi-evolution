@@ -121,3 +121,43 @@ cross-model memory distillation, stale-memory repair and matched-budget
 centralized baselines as applicable. The joint resource-risk boundary is
 a candidate research question, not established novelty. If this joint
 condition is already addressed by prior work, narrow or abandon it.
+
+
+## Independent CI replay
+
+All three workflows passed on the implementation commit. CI artifact
+17372484487 has the verified GitHub ZIP digest. Compared all 93 paired
+rows to the local run, matching metadata and all non-time fields except
+11 field entries (three lexical-F1, four generated-token counts, and
+four decoder-prefix-slot counts). Exact match counts and the failed
+calibration gate are identical. Local vs CI F1: reset 8.02% vs 8.02%,
+full 33.73% vs 33.02%, oracle 47.48% vs 47.57%. Do not claim bitwise
+reproducibility of generated answers.
+
+[Exact CI ZIP as Base64](../../archive/evidence/continuity-generative-ci-2026-12-20.zip.b64)
+and [manifest listing the differences](../../archive/evidence/continuity-generative-ci-2026-12-20.json).
+
+## Candidate environment triage (not another experiment)
+
+- [MemoryArena](https://arxiv.org/abs/2602.16313v2) (ICML 2026) already
+  couples memory and action across dependent sessions. The
+  [preview code](https://github.com/ZexueHe/MemoryArena) merits inspection
+  for executable success checks; do not claim this formulation as new.
+- [XLand-MiniGrid](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4d8a58a62c1a85ebb2cbea798c2779e2-Abstract.html)
+  provides existing rule-generated goal environments with changeable
+  dynamics and programmatic reward. Its
+  [public implementation](https://github.com/dunnolab/xland-minigrid) exposes
+  rulesets, reset/step, reward and observations. First assess whether
+  partial-observation textual adapters, explicit reset and matched
+  exploration can implement the cross-generation drift protocol without
+  leaking hidden rules or modifying task success. A package import or
+  reset/step smoke check alone is not experimental evidence.
+- [CICM source](https://github.com/JamesJunyuGuo/CICM) is an additional
+  diagnostic reference with programmatic labels; its data license is
+  CC BY-NC 4.0, so do not redistribute it in ESI. It measures update
+  failures rather than executable action success.
+
+Prefer auditing an existing environment over inventing yet another toy
+dataset; assess validity, baseline strength and actual CPU feasibility
+first. One high-density protocol should tie the environment to the
+resource-matched cross-generation question.
