@@ -82,3 +82,5 @@ checks its digest. Its derived calibration JSON contains no dialogue text.
 Preserve the results and manifest once an actual full run is available.
 Local partial-data smoke checks are not scientific results. No new candidate,
 controlled drift, real model measurements or paper claims are introduced.
+
+**Acquisition and first run:** [CI 50628808318](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50628808318) obtained the full file and verified its SHA-256, then stopped on a duplicated session ID after 7 eligible records. No calibration result was produced. Retain all occurrences as distinct ordinal storage records; score session recall against the distinct original gold IDs via evaluator-only mapping. Count repeated session occurrences and preserve turn-label recall at occurrence level. This fixes the data contract rather than excluding the record.
