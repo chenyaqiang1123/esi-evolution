@@ -38,8 +38,6 @@ def separate(record):
     sessions = record["haystack_sessions"]
     if not len(ids) == len(dates) == len(sessions):
         raise ValueError("session metadata mismatch")
-    if len(set(ids)) != len(ids):
-        raise ValueError("duplicate session identifier")
     gold = set(record["answer_session_ids"])
     if not gold <= set(ids):
         raise ValueError("unknown evidence session")
@@ -49,7 +47,7 @@ def separate(record):
             rows.append([i, j, dates[i], turn["role"], turn["content"]])
             if turn.get("has_answer") is True:
                 marked.add((i, j))
-    return rows, {i for i, sid in enumerate(ids) if sid in gold}, marked
+    return rows, gold, marked
 
 
 def salience_order(rows):
@@ -162,7 +160,10 @@ def evaluate(record, budgets=BUDGETS):
                 "retained_turns": len(restored), "source_turns": len(rows),
                 "stored_evidence_turn_recall": recall(gold_turns, keys(restored)),
                 "retrieved_evidence_turn_recall": recall(gold_turns, keys(received)),
-                "retrieved_evidence_session_recall": recall(gold_sessions, {r[0] for r in received}),
+                "retrieved_evidence_session_recall": recall(
+                    gold_sessions, {record["haystack_session_ids"][r[0]] for r in received}),
+                "duplicate_session_occurrences": len(record["haystack_session_ids"]) -
+                    len(set(record["haystack_session_ids"])),
                 "encode_seconds": encode_s, "decode_rank_delivery_seconds": elapsed,
             })
     return results
