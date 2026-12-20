@@ -1,0 +1,104 @@
+{
+  "ci_run_id": 50643147066,
+  "artifact_id": 17372484487,
+  "source_commit": "7bc876683467ccf3656d956a68f4b8c6df01491f",
+  "zip_bytes": 3851,
+  "zip_sha256": "004766b3860fc7f6b058b896204504a83ac6ce4778c74e2e60532b882009cd8a",
+  "json_sha256": "d01f169eebd2328c657c61bb3b0585b419803f3d260bb6c5e80038538c5cc678",
+  "rows": 93,
+  "local_json_sha256": "8305ddbfd8e6ce21b4ed9b20ecab75e0e0308714d3fa1a55d392ae044d1bab5d",
+  "non_time_row_field_differences": [
+    {
+      "question_id": "1d4da289",
+      "policy": "full",
+      "field": "lexical_f1",
+      "local": 0.6451612903225806,
+      "ci": 0.5
+    },
+    {
+      "question_id": "1d4da289",
+      "policy": "full",
+      "field": "generated_tokens",
+      "local": 14,
+      "ci": 10
+    },
+    {
+      "question_id": "1d4da289",
+      "policy": "full",
+      "field": "decoder_token_slots",
+      "local": 105,
+      "ci": 55
+    },
+    {
+      "question_id": "b6019101",
+      "policy": "full",
+      "field": "lexical_f1",
+      "local": 0.14285714285714285,
+      "ci": 0.06896551724137931
+    },
+    {
+      "question_id": "b6019101",
+      "policy": "full",
+      "field": "generated_tokens",
+      "local": 15,
+      "ci": 30
+    },
+    {
+      "question_id": "b6019101",
+      "policy": "full",
+      "field": "decoder_token_slots",
+      "local": 120,
+      "ci": 465
+    },
+    {
+      "question_id": "eaca4986",
+      "policy": "oracle_marked_turns",
+      "field": "lexical_f1",
+      "local": 0.7407407407407407,
+      "ci": 0.7692307692307693
+    },
+    {
+      "question_id": "eaca4986",
+      "policy": "oracle_marked_turns",
+      "field": "generated_tokens",
+      "local": 15,
+      "ci": 14
+    },
+    {
+      "question_id": "eaca4986",
+      "policy": "oracle_marked_turns",
+      "field": "decoder_token_slots",
+      "local": 120,
+      "ci": 105
+    },
+    {
+      "question_id": "06db6396",
+      "policy": "full",
+      "field": "generated_tokens",
+      "local": 21,
+      "ci": 11
+    },
+    {
+      "question_id": "06db6396",
+      "policy": "full",
+      "field": "decoder_token_slots",
+      "local": 231,
+      "ci": 66
+    }
+  ],
+  "metadata_differences": [],
+  "ci_gate": {
+    "oracle_n": 31,
+    "oracle_exact": 9,
+    "literal_positive_n": 18,
+    "literal_positive_exact": 8,
+    "passed": false
+  },
+  "local_gate": {
+    "oracle_n": 31,
+    "oracle_exact": 9,
+    "literal_positive_n": 18,
+    "literal_positive_exact": 8,
+    "passed": false
+  }
+}
