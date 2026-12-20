@@ -90,3 +90,20 @@ and [manifest, hashes, denominators and aggregates](../../archive/evidence/conti
 The independent CI run [50642076450](https://github.com/chenyaqiang1123/esi-evolution/actions/runs/50642076450)
 was in progress when this local evidence was captured; it is not claimed
 as an independent successful replay yet.
+
+
+### Independent CI replay
+
+All three workflows succeeded on the implementation commit. CI run
+50642076450 generated 203 rows; the exact artifact ZIP hash matches the
+GitHub artifact digest. Pairing local and CI rows by question ID, policy
+and storage budget finds identical metadata and all non-time fields
+except one lexical F1 (128 KiB recency, dev ID c6853660: local 0.153846,
+CI 0.666667). Exact-match counts are unchanged. The aggregate recency
+128 KiB F1 is 24.62% locally versus 26.39% in CI. This difference is
+consistent with reader prediction variability across execution
+environments, but its mechanism is not established; no bitwise replay
+claim is made. Retain both runs instead of overwriting either result.
+
+[Exact CI result ZIP (Base64)](../../archive/evidence/continuity-qa-ci-2026-12-20.zip.b64)
+and [CI manifest with recorded field difference](../../archive/evidence/continuity-qa-ci-2026-12-20.json).
