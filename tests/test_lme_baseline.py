@@ -33,7 +33,7 @@ class TestContinuityBaseline(unittest.TestCase):
 
     def test_caps_and_whole_turns(self):
         rows = [[0, i, "d", "user", "text " + str(i) * 20] for i in range(20)]
-        for policy in (lme.coverage_order, lme.salience_order, lambda r: reversed(range(len(r)))):
+        for policy in (lme.coverage_order, lme.salience_order, lme.density_order, lambda r: reversed(range(len(r)))):
             for budget in (16, 40, 128, 1024):
                 packed = lme.pack(rows, policy(rows), budget)
                 self.assertLessEqual(len(packed), budget)
@@ -42,7 +42,7 @@ class TestContinuityBaseline(unittest.TestCase):
 
     def test_both_readers_and_reset(self):
         results = lme.evaluate(self.record(), budgets=(128,))
-        self.assertEqual(len(results), 10)
+        self.assertEqual(len(results), 12)
         for row in results:
             self.assertLessEqual(row["delivery_bytes"], lme.DELIVERY)
             if row["budget"] is not None:
@@ -59,6 +59,17 @@ class TestContinuityBaseline(unittest.TestCase):
         results = lme.evaluate(record, budgets=(128,))
         self.assertTrue(all(r["duplicate_session_occurrences"] == 1 for r in results))
         self.assertTrue(all(0 <= r["retrieved_evidence_session_recall"] <= 1 for r in results))
+
+    def test_density_is_permutation_and_diversifies_equal_cost_ties(self):
+        rows = [[0, 0, "d", "user", "alpha beta"],
+                [0, 1, "d", "user", "alpha beta"],
+                [0, 2, "d", "user", "gamma beta"]]
+        order = lme.density_order(rows)
+        self.assertEqual(sorted(order), [0, 1, 2])
+        self.assertEqual(lme.density_order(rows), order)
+        self.assertIn(2, order[:2])
+        self.assertTrue(any(i in (0, 1) for i in order[:2]))
+        self.assertEqual(lme.density_order([]), [])
 
     def test_mismatched_labels_fail(self):
         record = self.record()
