@@ -1,0 +1,156 @@
+{
+  "mode": "dev_extract_qa_calibration",
+  "source_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "selected_count": 80,
+  "reserved_count": 420,
+  "eligible_count": 31,
+  "scored_count": 29,
+  "unscorable": [
+    {
+      "question_id": "a2f3aa27",
+      "question_type": "knowledge-update",
+      "reason": "not a non-empty string reference"
+    },
+    {
+      "question_id": "0f05491a",
+      "question_type": "knowledge-update",
+      "reason": "not a non-empty string reference"
+    }
+  ],
+  "question_types": [
+    "knowledge-update",
+    "single-session-assistant",
+    "single-session-user"
+  ],
+  "model_revision": "7c9f69b7e6228375169a4553bcfa6639152e3a69",
+  "model_sha256": "4db70e7a019e32bf652fb9d30a5c24d18b6949fae2f1dd00d9fe6d43052b77cd",
+  "tokenizer_git_blob": "9ea94f7c863d744928853a0cef77f4c068fed4ac",
+  "runtime": {
+    "numpy": "2.2.6",
+    "onnxruntime": "1.20.1",
+    "tokenizers": "0.21.0"
+  },
+  "retriever": "tfidf",
+  "storage_budgets": [
+    32768,
+    131072
+  ],
+  "delivery_budget": 8192,
+  "max_length": 384,
+  "max_windows": 10,
+  "max_span": 32,
+  "date": "2026-12-20",
+  "run_kind": "local full pinned dataset, independent CI pending at capture",
+  "source_commit": "d53f15d4b95b815955147847c62e9ce59e15dbab",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "row_count": 203,
+  "qa_json_sha256": "28f177ec71be870e6de985ee0696e9f95b71c3d1412297818b1b22f830e9edcb",
+  "zip_sha256": "4e1db393cc687f64f1226445e83100727db2bdf81aeb63988f4fcd7af9dc0894",
+  "zip_bytes": 6424,
+  "aggregates": [
+    {
+      "policy": "reset",
+      "budget": null,
+      "n": 29,
+      "exact_match": 0,
+      "lexical_f1": 0.0,
+      "gold_span_in_delivery": 0,
+      "abstained": 1,
+      "retrieved_evidence_turn_recall": 0.0,
+      "storage_bytes": 10,
+      "delivery_bytes": 2,
+      "reader_seconds": 5.350620697221342e-06,
+      "padded_token_slots": 0
+    },
+    {
+      "policy": "full",
+      "budget": null,
+      "n": 29,
+      "exact_match": 0.20689655172413793,
+      "lexical_f1": 0.23240399031253603,
+      "gold_span_in_delivery": 0.5517241379310345,
+      "abstained": 0.41379310344827586,
+      "retrieved_evidence_turn_recall": 0.896551724137931,
+      "storage_bytes": 157195.62068965516,
+      "delivery_bytes": 8165.310344827586,
+      "reader_seconds": 0.767716298241402,
+      "padded_token_slots": 2846.896551724138
+    },
+    {
+      "policy": "recency",
+      "budget": 32768,
+      "n": 29,
+      "exact_match": 0.10344827586206896,
+      "lexical_f1": 0.10344827586206896,
+      "gold_span_in_delivery": 0.3103448275862069,
+      "abstained": 0.7586206896551724,
+      "retrieved_evidence_turn_recall": 0.2413793103448276,
+      "storage_bytes": 32424.241379310344,
+      "delivery_bytes": 8144,
+      "reader_seconds": 0.7839523934827286,
+      "padded_token_slots": 2833.655172413793
+    },
+    {
+      "policy": "recency",
+      "budget": 131072,
+      "n": 29,
+      "exact_match": 0.20689655172413793,
+      "lexical_f1": 0.2461970937608119,
+      "gold_span_in_delivery": 0.5172413793103449,
+      "abstained": 0.4827586206896552,
+      "retrieved_evidence_turn_recall": 0.7068965517241379,
+      "storage_bytes": 130743.72413793103,
+      "delivery_bytes": 8162.793103448276,
+      "reader_seconds": 0.8043726609655472,
+      "padded_token_slots": 2846.896551724138
+    },
+    {
+      "policy": "density",
+      "budget": 32768,
+      "n": 29,
+      "exact_match": 0,
+      "lexical_f1": 0.0,
+      "gold_span_in_delivery": 0.1724137931034483,
+      "abstained": 0.9655172413793104,
+      "retrieved_evidence_turn_recall": 0.06896551724137931,
+      "storage_bytes": 32188.758620689656,
+      "delivery_bytes": 8035.724137931034,
+      "reader_seconds": 0.8188288553793145,
+      "padded_token_slots": 2767.448275862069
+    },
+    {
+      "policy": "density",
+      "budget": 131072,
+      "n": 29,
+      "exact_match": 0.10344827586206896,
+      "lexical_f1": 0.1262368815592204,
+      "gold_span_in_delivery": 0.4827586206896552,
+      "abstained": 0.6551724137931034,
+      "retrieved_evidence_turn_recall": 0.5172413793103449,
+      "storage_bytes": 130857.13793103448,
+      "delivery_bytes": 8164.724137931034,
+      "reader_seconds": 0.7935885269999933,
+      "padded_token_slots": 2833.655172413793
+    },
+    {
+      "policy": "oracle_marked_turns",
+      "budget": null,
+      "n": 29,
+      "exact_match": 0.27586206896551724,
+      "lexical_f1": 0.30233406024260595,
+      "gold_span_in_delivery": 0.5517241379310345,
+      "abstained": 0.4827586206896552,
+      "retrieved_evidence_turn_recall": 1.0,
+      "storage_bytes": 426.41379310344826,
+      "delivery_bytes": 814.3103448275862,
+      "reader_seconds": 0.06998742313798458,
+      "padded_token_slots": 261.2413793103448
+    }
+  ],
+  "oracle_literal_span_positive_count": 16,
+  "oracle_literal_span_positive_exact_count": 8,
+  "unscorable_reference_types": {
+    "int": 2
+  }
+}

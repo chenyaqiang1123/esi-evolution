@@ -1,0 +1,21 @@
+{
+  "ci_run_id": 50642076450,
+  "artifact_id": 17373055726,
+  "source_commit": "d53f15d4b95b815955147847c62e9ce59e15dbab",
+  "zip_bytes": 6580,
+  "zip_sha256": "2a5c8ae2f5c2a17abb39bf035d4f53310786e4f72c59fa37010dc9771bd1d069",
+  "qa_json_sha256": "0b626ca1364b891583191eedc7ecfb399b16678557c6353f7359e20635273a02",
+  "rows": 203,
+  "local_json_sha256": "28f177ec71be870e6de985ee0696e9f95b71c3d1412297818b1b22f830e9edcb",
+  "non_time_row_field_differences": [
+    {
+      "question_id": "c6853660",
+      "policy": "recency",
+      "budget": 131072,
+      "field": "lexical_f1",
+      "local": 0.15384615384615385,
+      "ci": 0.6666666666666666
+    }
+  ],
+  "metadata_differences": []
+}
