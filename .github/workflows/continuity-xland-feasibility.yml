@@ -1,0 +1,71 @@
+name: Continuity XLand feasibility
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/xland_feasibility.py'
+      - 'experiments/continuity/xland_audit.py'
+      - 'experiments/continuity/requirements-xland.txt'
+      - 'tests/test_xland_feasibility.py'
+      - '.github/workflows/continuity-xland-feasibility.yml'
+      - 'archive/evidence/continuity-xland-feasibility-*'
+permissions:
+  contents: read
+jobs:
+  native-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JAX_PLATFORMS: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/continuity/requirements-xland.txt
+      - run: python -m unittest discover -s tests -p test_xland_feasibility.py -v
+      - name: Obtain pinned upstream benchmark
+        run: |
+          curl --fail --location --retry 3 --max-time 300 \
+            https://huggingface.co/datasets/Howuhh/xland_minigrid/resolve/430ac76a22b99d860c39944d6904d6d4cc2763e4/small_1m_v3 \
+            --output "$RUNNER_TEMP/small_1m_v3"
+          echo "c9c8ec0ec06d6337481e07c13872cd89df201e787093fc718e7ec368910195bf  $RUNNER_TEMP/small_1m_v3" | sha256sum -c -
+      - name: Full native feasibility replay
+        run: python -m experiments.continuity.xland_feasibility "$RUNNER_TEMP/small_1m_v3" --output feasibility.json
+      - name: Check result schema and compare archived local evidence
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, pathlib, zipfile
+          from collections import defaultdict
+          root = pathlib.Path("archive/evidence")
+          stem = "continuity-xland-feasibility-local-2026-12-20"
+          m = json.loads((root/(stem+".json")).read_text())
+          blob = base64.b64decode((root/(stem+".zip.b64")).read_bytes())
+          assert hashlib.sha256(blob).hexdigest()==m["zip_sha256"]
+          saved = zipfile.ZipFile(io.BytesIO(blob)).read("feasibility.json")
+          assert hashlib.sha256(saved).hexdigest()==m["result_sha256"]
+          result = json.loads(pathlib.Path("feasibility.json").read_text())
+          # All comparisons are discrete; no floating point equality test.
+          assert result==json.loads(saved)
+          assert result["mode"]=="privileged_feasibility_not_agent_performance"
+          assert result["worlds"]==48 and len(result["rows"])==288
+          pairs=defaultdict(set)
+          for r in result["rows"]:
+              assert set(r)=={"source_id","reset_seed","condition","witnessed","steps","plan_sha256","expansions","proposals"}
+              assert r["condition"] not in pairs[r["source_id"],r["reset_seed"]]
+              pairs[r["source_id"],r["reset_seed"]].add(r["condition"])
+              assert 1<=r["expansions"]<=result["max_expansions"]
+              assert 0<=r["proposals"]<=r["expansions"]*result["max_candidates"]
+              assert r["witnessed"]==(r["steps"] is not None)
+              assert r["witnessed"]==(r["plan_sha256"] is not None)
+              if r["witnessed"]:
+                  assert 1<=r["steps"]<=result["max_steps"] and len(r["plan_sha256"])==64
+          assert len(pairs)==96
+          assert all(v=={"unchanged","one_directional_rule","all_directional_rules"} for v in pairs.values())
+          print("Native discrete replay matches all archived witnesses and bounded failures.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-xland-feasibility
+          path: feasibility.json
+          if-no-files-found: error
