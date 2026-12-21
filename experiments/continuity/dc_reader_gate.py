@@ -240,6 +240,29 @@ def verify_report(report, selected):
     return report["summary"]
 
 
+def verify_row(row, domain, pair, entry):
+    """Validate an observed arm against its fixed source reference."""
+    if row["pair"] != digest(domain + ":" + pair["pair_id"]) or row["arm"] != entry["arm"]:
+        raise ValueError("scored identity mismatch")
+    if (row["domain"] != domain or row["task_group"] != digest(domain + ":" + pair["task_id"])
+            or row["change"] != pair["type"] or row["prompt_sha256"] != digest(entry["prompt"])):
+        raise ValueError("scored metadata mismatch")
+    action = row["action_sha256"]
+    ok = row["status"] == "ok"
+    if ok and action not in {digest(x) for x in entry["action_set"]}:
+        raise ValueError("successful prediction is not a candidate action")
+    for arm in ("a", "b"):
+        correct = ok and action in {digest(x) for x in pair[f"answers_{arm}"]}
+        if row[f"correct_{arm}"] is not correct:
+            raise ValueError("prediction score mismatch")
+    for field in ("prompt_tokens", "completion_tokens"):
+        v = row[field]
+        if v is not None and (type(v) is not int or v < 0):
+            raise ValueError("invalid token count")
+    if ok and (row["prompt_tokens"] is None or row["completion_tokens"] is None):
+        raise ValueError("successful call lacks token counts")
+
+
 def verify_rows(rows, selected):
     """Check identity, outcome and fixed order; a partial prefix is not a full report."""
     expected = {}
@@ -254,23 +277,7 @@ def verify_rows(rows, selected):
             raise ValueError("unexpected or duplicate scored identity")
         observed.add(k)
         domain, pair, entry = expected[k]
-        if (row["domain"] != domain or row["task_group"] != digest(domain + ":" + pair["task_id"])
-                or row["change"] != pair["type"] or row["prompt_sha256"] != digest(entry["prompt"])):
-            raise ValueError("scored metadata mismatch")
-        action = row["action_sha256"]
-        ok = row["status"] == "ok"
-        if ok and action not in {digest(x) for x in entry["action_set"]}:
-            raise ValueError("successful prediction is not a candidate action")
-        for arm in ("a", "b"):
-            correct = ok and action in {digest(x) for x in pair[f"answers_{arm}"]}
-            if row[f"correct_{arm}"] is not correct:
-                raise ValueError("prediction score mismatch")
-        for field in ("prompt_tokens", "completion_tokens"):
-            v = row[field]
-            if v is not None and (type(v) is not int or v < 0):
-                raise ValueError("invalid token count")
-        if ok and (row["prompt_tokens"] is None or row["completion_tokens"] is None):
-            raise ValueError("successful call lacks token counts")
+        verify_row(row, domain, pair, entry)
     order = [(r["pair"], r["arm"]) for r in rows]
     if order != list(expected)[:len(order)]:
         raise ValueError("report is not the predetermined ordered prefix")
@@ -307,6 +314,41 @@ def verify_checkpoint(report, selected):
     return report["summary"]
 
 
+def infer_arm(llm, domain, pair, entry):
+    """Fresh context, original exact action grammar, no extra prompt text."""
+    import llama_cpp
+    llm.reset()
+    grammar = llama_cpp.LlamaGrammar.from_string("root ::= " + " | ".join(
+        json.dumps(action, ensure_ascii=False) for action in entry["action_set"]), verbose=False)
+    begin = time.perf_counter()
+    action = None
+    usage = {}
+    status = "ok"
+    try:
+        result = llm.create_chat_completion(
+            messages=[{"role": "user", "content": entry["prompt"]}],
+            grammar=grammar, temperature=0, max_tokens=32, seed=SEED)
+        action = result["choices"][0]["message"]["content"]
+        usage = result["usage"]
+        if action not in entry["action_set"] or result["choices"][0]["finish_reason"] != "stop":
+            status = "invalid_output"
+    except (RuntimeError, ValueError) as exc:
+        status = type(exc).__name__
+    ok = status == "ok"
+    row = {
+        "domain": domain, "pair": digest(domain + ":" + pair["pair_id"]),
+        "task_group": digest(domain + ":" + pair["task_id"]), "change": pair["type"],
+        "arm": entry["arm"], "status": status,
+        "prompt_sha256": digest(entry["prompt"]),
+        "action_sha256": digest(action) if isinstance(action, str) else None,
+        "correct_a": bool(ok and action in pair["answers_a"]),
+        "correct_b": bool(ok and action in pair["answers_b"]),
+        "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": usage.get("completion_tokens"),
+        "elapsed_seconds": time.perf_counter() - begin,
+    }
+    return row
+
+
 def run_reader(key, model_dir, selected, threads, output):
     import llama_cpp
 
@@ -319,37 +361,9 @@ def run_reader(key, model_dir, selected, threads, output):
     rows = []
     for domain, pair, a, b, z in selected:
         for entry in (a, b, z):
-            llm.reset()
-            grammar = llama_cpp.LlamaGrammar.from_string("root ::= " + " | ".join(
-                json.dumps(action, ensure_ascii=False) for action in entry["action_set"]), verbose=False)
-            begin = time.perf_counter()
-            action = None
-            usage = {}
-            status = "ok"
-            try:
-                result = llm.create_chat_completion(
-                    messages=[{"role": "user", "content": entry["prompt"]}],
-                    grammar=grammar, temperature=0, max_tokens=32, seed=SEED)
-                action = result["choices"][0]["message"]["content"]
-                usage = result["usage"]
-                if action not in entry["action_set"] or result["choices"][0]["finish_reason"] != "stop":
-                    status = "invalid_output"
-            except (RuntimeError, ValueError) as exc:
-                status = type(exc).__name__
-            ok = status == "ok"
-            row = {
-                "domain": domain, "pair": digest(domain + ":" + pair["pair_id"]),
-                "task_group": digest(domain + ":" + pair["task_id"]), "change": pair["type"],
-                "arm": entry["arm"], "status": status,
-                "prompt_sha256": digest(entry["prompt"]),
-                "action_sha256": digest(action) if isinstance(action, str) else None,
-                "correct_a": bool(ok and action in pair["answers_a"]),
-                "correct_b": bool(ok and action in pair["answers_b"]),
-                "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": usage.get("completion_tokens"),
-                "elapsed_seconds": time.perf_counter() - begin,
-            }
+            row = infer_arm(llm, domain, pair, entry)
             rows.append(row)
-            print(key, domain, entry["arm"], status, row["correct_a"], row["correct_b"], flush=True)
+            print(key, domain, entry["arm"], row["status"], row["correct_a"], row["correct_b"], flush=True)
             # Durable local partial checkpoint; incomplete results cannot pass qualification.
             output.with_suffix(".partial.json").write_text(json.dumps(rows, indent=2) + "\n")
     report = {

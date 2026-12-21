@@ -106,3 +106,67 @@ base64 ZIP are under `archive/evidence/continuity-tae-company-local-2026-12-20.*
 Two local runs produced byte-identical output. CI compares independently
 replayed numeric results with tolerances rather than requiring bit-exact
 floating-point results across platforms.
+
+## 2026-12-21: training, inference and agent state are different contracts
+
+Cross-check against the current public engineering practices and the sibling
+research, without adding a second experimental track. The following are
+vendor documentation/measurements unless explicitly identified as a CST
+reanalysis; they are **not ESI-controlled experiments**.
+
+| Layer | Published evidence | ESI research implication and limit |
+|---|---|---|
+| Training — recovery state | [DeepSeek 3FS pinned README](https://github.com/deepseek-ai/3FS/blob/1ef19c8e60e3f6f5efdaa95c640c5ca7969bfc03/README.md): on the 240-node production training/evaluation storage cluster, average write bandwidth 0.25 TiB/s, peak 3.23 TiB/s, checkpoint bursts approximately every 20 min. | Recovery has real resource costs. Reuse CST checkpoint analysis, and distinguish recoverable computation state from knowledge. Neither the cited measurements nor checkpoint frequency identifies semantic transfer or an optimal interval. |
+| Training — model organization | [Moonshot Kimi K3 pinned architecture and report](https://github.com/MoonshotAI/Kimi-K3/tree/3cb39dfd32e51c3328e2e4b4af21341247d06c43): 2.8T total parameters, 104B activated, KDA, attention residuals and sparse LatentMoE. The vendor describes improved scaling efficiency relative to K2. | This is CIL-style conditional activation, not ESI cross-generation memory. Study organization at separately matched quality and activation budgets through CIL; no direct parameter-count-to-energy conversion. |
+| Inference — exact/approximate runtime state | [DeepSeek 3FS pinned README](https://github.com/deepseek-ai/3FS/blob/1ef19c8e60e3f6f5efdaa95c640c5ca7969bfc03/README.md): production serving KV storage, ~100 PiB, mean reads 6.3 TiB/s, median request read latency 14.7 ms, reported mean hits ~95.0% (V4-Flash) and 97.6% (V4-Pro). | Runtime state reuse reduces recomputation under a compatible model, prefix and validity contract. Hit rate and bandwidth do not establish task correctness, physical energy, or cross-model semantic continuity. |
+| Inference — structure determines physical access | [MiniMax MFlashKV pinned transport design](https://github.com/MiniMax-AI/MFlashKV/blob/839b4521682330b5d88a4cdbbef593831fce250f/DESIGN.md) and [2026-12-07 announcement](https://www.minimax.io/blog/mflashkv-open): 4 KiB block I/O, accelerator-driven asynchronous batches; MSA2 anticipates needed blocks two layers ahead. Vendor reports comparable time per output token to all-HBM in its M4 tests. | State-access prediction and representation jointly influence resource cost. CST already covers the I/O path; ESI must measure external task utility, not equate cheaper bytes or KV access with learned knowledge. No extrapolation to other models or training. |
+| Agent — typed event sourcing | [DeepSeek Harness session documentation](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session) and [pinned code](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/core/session/src/types.ts) describe a typed append-only event log, derived message history, and compaction events. | Typed events, replay and summaries are existing engineering practice. They are strong conventional alternatives; ESI cannot claim novelty merely from making memory structural. Reuse event vocabulary ideas, not their executable harness or third-party session logs. |
+| Agent — model-specific state | [Kimi K3 pinned README, preserved thinking history](https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/README.md): the multi-turn interface requires the complete returned assistant message, including reasoning and tool calls. | A successful same-runtime continuation depends on model-specific protocol state. Compare portable, non-executable records separately from exact session replay. Do not presume an arbitrary reader reconstructs hidden reasoning or equivalent KV state. |
+| Agent — changing authority | [Google Gemini API, 2026-12-03](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/): preview adds mid-conversation system instruction/tool changes while maintaining prompt-cache reuse. [Gemini Helium, 2026-12-18](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) reports >40% fewer output tokens at comparable default-thinking score to Hydrogen. | Cache validity and current semantic authority are different; efficiency must be measured against task quality and policy scope. Vendor output-token differences are not physical energy or evidence that inheritance improves decisions. |
+
+### Direct reuse of CST and CIL (not new experiments)
+
+- [CST main e911fc9, PR #22](https://github.com/chenyaqiang1123/Computational-State-Theory-Lab/pull/22)
+  already checks DeepSeek 3FS erasure-coding layout and incorporates
+  [upstream collaborator clarification](https://github.com/deepseek-ai/3FS/issues/507#issuecomment-7898857581).
+  The published nominal V4.1-Flash block is 112 KiB; for a 4+2 object
+  slightly above that logical boundary, each fragment is rounded to
+  32 KiB, yielding 192 KiB of allocated fragments rather than the
+  nominal 168 KiB. Actual deployment input length and per-read traffic
+  remain undisclosed. Adopt the same separation of logical serialized
+  bytes, allocated bytes, transferred bytes, and measured resource
+  costs; do not count padding or cache reuse as additional semantic
+  information. See [CST crosschecks](https://github.com/chenyaqiang1123/Computational-State-Theory-Lab/blob/e911fc93a31b60259c43dcee8d8d599e097c7876/experiments/exp014c/evidence.md)
+  for existing DeepSeek/MiniMax/Google/OpenAI/Anthropic audits.
+- [CIL main dc79a16](https://github.com/chenyaqiang1123/Composite-Intelligence-Lab/tree/dc79a168159fae60070983125e8869cf931f880d)
+  provides the matched-resource, independently evaluated task-value
+  contract for organization. Its current Monte Carlo demonstration uses
+  stipulated model accuracies, not real model evidence. ESI's DC-Bench
+  qualification and future paired reader results are empirical inputs
+  CIL can reuse; do not add another simulated router here.
+
+### Consequence for the existing falsifiable hypothesis
+
+Do not treat training checkpoints, same-model KV blocks, a persistent
+typed event log and portable task knowledge as interchangeable.
+Use the already frozen DC-Bench development/holdout setup, not a new
+toy benchmark. Require an unchanged action set and task reference,
+an externally scoped artifact, a freshly initialized reader and its
+separately measured decision quality; test the existing stale A/B
+intervention under a fixed byte cap. Treat typed-event/curated traces as
+real competitors as well as prose and established DC-Ledger/ReSum-fixed.
+A current instruction or permission must override stale inherited
+records; this is a validity condition, not an assumption that the model
+will obey it. Establish any gain against matched strong controls
+separately in each reader (not pooled across readers), including
+creation, transfer and reading costs. A runtime-specific exact replay
+is a reference only where compatible; it is not a semantic transfer
+baseline for another model family.
+
+The available evidence matches these **engineering constraints**,
+not a universal ESI law. When a reader struggles to act on true supplied state, poor downstream
+performance cannot be attributed to memory loss alone. Complete the
+bounded oracle development screen first under the existing protocol.
+This does not rule out another presentation helping the model reason. No physical-energy or
+cross-vendor causal inference, private telemetry, new paid calls,
+or claim of achieved candidate benefit is made here.

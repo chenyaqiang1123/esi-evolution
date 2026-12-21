@@ -173,3 +173,107 @@ CI validates the 86 observed calls without new inference, checking
 each digest-derived exact score and the mathematically attainable
 upper bound for the incomplete prefix. Missing calls are not counted
 as observed errors or successes.
+
+## Bounded oracle feasibility (2026-12-21)
+
+[Protocol recorded before inference](https://github.com/chenyaqiang1123/esi-evolution/issues/32#issuecomment-7900466138).
+This is an acceleration of the **development prerequisite**, not a change
+to the primary equal-resource hypothesis, held-out split, or original
+full qualification result. Reuse the same 16 pairs selected from two
+development task groups per domain, exact source prompts and full action
+sets. Sort by the sum of A/B oracle UTF-8 prompt bytes, then domain and
+domain-qualified pair digest. Run A, then B only if A succeeds; no new
+blind calls because disjoint answer sets make paired blind success zero.
+An incorrect/invalid A already makes the corresponding paired outcome zero.
+
+At each completed call, L counts pairs with two correct oracle decisions;
+U = 16 minus pairs with at least one observed incorrect oracle decision
+(or invalid/failed call under the fixed scoring protocol). Every completion
+of the **unobserved** decisions has paired success in [L,U].
+Stop at L >= 4 or U < 4; an undecided run stops at the predeclared
+360-second inference wall budget, checked before each call, so the final
+call may overshoot. The predeclared schedule does not select tasks from
+model outcomes; early stops are not a full-roster accuracy estimate.
+Even L >= 4 does not establish the original zero-invalid-call criterion
+for unobserved prompts. A resource stop with bounds crossing 4 is
+inconclusive, not a failure.
+
+Historical replay (not new inference; no replay-time limit) verified
+against the original pinned input and original scored archives:
+
+| Prior model | Original observed calls | Replayed calls | Bounds | Replay outcome |
+|---|---:|---:|---:|---|
+| Qwen2.5-1.5B | 48 (32 oracle) | 16 | [0,3] | Cannot reach 4 |
+| SmolLM2-1.7B | 38 (26 oracle) | 6 | [0,13] | Missing scheduled archival observation |
+
+For Qwen, these 16 recorded calls use 11,110 input tokens, versus
+29,987 in all 32 original oracle calls (63.0% fewer within this
+**replayed subset**). This does not measure new inference latency or a
+speedup on a different model. SmolLM2's original [0,3] bound remains
+valid; the reordered replay cannot impute the missing observation.
+See [derived replay](../../archive/evidence/continuity-dc-reader-stage-replay-2026-12-21.json).
+
+Reproduce the historical replay on the pinned dataset:
+
+```sh
+python -m experiments.continuity.dc_reader_stage /tmp/dc-reader --download \
+  --replay archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json \
+  archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json
+```
+
+Additional overlap check: [Grynets et al., arXiv:2611.16143](https://arxiv.org/abs/2611.16143)
+reports an audited migration-agent memory evaluation where a
+reference-grouped split and a strong copy baseline materially change
+the apparent effect of memory (abstract-level evidence).
+Therefore preserve the group-level reserve and report strong verbatim
+controls; neither sequential screening nor explicit evidence grading
+is itself a novel ESI claim.
+
+### New Qwen3-4B observation (development only)
+
+Ran the [Qwen3-4B-Instruct-2507 non-thinking checkpoint](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507),
+in the [third-party Q4_K_M quantization](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/tree/ae44f08e1392f39c0e474af10c3ff8355c8b6688)
+pinned in the module. The 2,497,280,736-byte weights passed SHA-256
+verification before inference. CPU-only Xeon Platinum 8573C, 8 threads,
+Python 3.12.16, llama-cpp-python 0.3.38, identical original chat completion
+parameters and action grammar. Separate model acquisition/loading is
+outside the predeclared inference clock. No paid API, no energy sensor.
+
+| Calls | Oracle paired success bound | Irrecoverable pairs | Invalid calls | Input / output tokens | Inference wall seconds | Outcome |
+|---:|---:|---:|---:|---:|---:|---|
+| 14 | [0, 7] / 16 | 9 | 0 | 8,663 / 43 | 362.827 | undecided, time limit |
+
+Ten A arms were observed (five correct), four B arms were observed
+(none correct); the last A is correct but its B is unobserved.
+B is omitted after a failed A by design, so A vs B success proportions
+are **not comparable** as estimates of arm difficulty. The 360 s limit
+was checked before calls, with a final 2.827 s overrun as permitted.
+All 14 observed identities, correct-action digests, counts, adaptive
+schedule and time bounds independently verify against the locked source.
+The [new per-call hashed evidence](../../archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json)
+is not a full sample or inference replication.
+
+This run did not establish oracle feasibility, but its upper bound is
+still >= 4, so do not label the model ineligible or conclude that it
+cannot ever pass. The original two-reader gate remains unmet; no ESI
+candidate, held-out test, or cross-reader effect is claimed. The
+subsequent free/local reader choice should be more capable, and must
+retain the frozen task roster and compare paired outcomes, with the
+capacity budget and exact model pinned before more inference.
+A larger local runner would reduce CPU prefill bottlenecks; no
+automatic purchase or use of paid compute is permitted.
+
+Verify the archived observations without inference:
+```sh
+python -m experiments.continuity.dc_reader_stage /tmp/dc-reader --download \
+  --verify archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json
+```
+For fresh inference, acquire and verify the exact GGUF in MODEL, install
+`llama-cpp-python==0.3.38` (CPU build), and use
+`--model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --output new.json`.
+A time-capped rerun need not observe the same number of calls on different
+hardware. CI validates the archived evidence, not fresh inference.
+
+See the [industry cross-check update](company-evidence.md#2026-12-21-training-inference-and-agent-state-are-different-contracts)
+for the related CST/CIL contract and DeepSeek, MiniMax, Moonshot and Google
+engineering boundaries.
