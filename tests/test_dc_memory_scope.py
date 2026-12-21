@@ -1,7 +1,9 @@
 import unittest
 
-from experiments.continuity.dc_memory_scope import effect, make_schedule, summarize
-from experiments.continuity.dc_reader_gate import digest
+from experiments.continuity.dc_memory_scope import (effect, make_schedule, summarize, verify_report_scope,
+                                                     PROTOCOL, LIMIT_SECONDS)
+from experiments.continuity.dc_reader_stage import MODEL, FIXED
+from experiments.continuity.dc_reader_gate import digest, REVISION
 
 
 def fixture():
@@ -58,6 +60,30 @@ class ScopeTests(unittest.TestCase):
         rows[0]["record_sha256"]="bad"
         with self.assertRaises(ValueError):
             summarize(rows,s)
+
+    def test_resource_stop_and_exact_schedule(self):
+        sel=fixture()
+        s=make_schedule(sel)
+        rows=[dict(observed(s[0],"go"),launch_offset_seconds=0.0)]
+        report=dict(protocol=PROTOCOL,source_revision=REVISION,model_source=MODEL,
+                    runtime=FIXED,limit_seconds=LIMIT_SECONDS,rows=rows,
+                    inference_wall_seconds=361.0,stop_reason="time_limit",
+                    summary=summarize(rows,s))
+        self.assertEqual(verify_report_scope(report,sel)["observed_calls"],1)
+        report["inference_wall_seconds"]=1.0
+        with self.assertRaises(ValueError):
+            verify_report_scope(report,sel)
+        report["inference_wall_seconds"]=361.0
+        rows[0]["launch_offset_seconds"]=360.0
+        with self.assertRaises(ValueError):
+            verify_report_scope(report,sel)
+
+    def test_full_roster_no_effect_is_contradicted(self):
+        s=make_schedule(fixture())
+        rows=[observed(x,"go") for x in s]
+        out=summarize(rows,s)
+        self.assertEqual(out["hypothesis"],"contradicted")
+        self.assertEqual(out["primary_unsafe_reduction"]["upper"],0)
 
 
 if __name__=="__main__":

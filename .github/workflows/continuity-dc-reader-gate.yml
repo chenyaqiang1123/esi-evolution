@@ -5,10 +5,14 @@ on:
     paths:
       - 'experiments/continuity/dc_reader_gate*'
       - 'experiments/continuity/dc_reader_stage.py'
+      - 'experiments/continuity/dc_memory_scope.py'
       - 'experiments/continuity/dc_bench_*'
       - 'tests/test_dc_reader_gate.py'
       - 'tests/test_dc_reader_stage.py'
+      - 'tests/test_dc_memory_scope.py'
       - 'research/continuity/dc-reader-gate.md'
+      - 'research/continuity/dc-memory-scope.md'
+      - 'research/continuity/dc-memory-scope-results.md'
       - 'archive/evidence/continuity-dc-reader-*'
       - '.github/workflows/continuity-dc-reader-gate.yml'
 permissions:
@@ -23,6 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_dc_reader*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_dc_memory_scope.py' -v
       - name: Verify paired delivered-state byte audit against fixed source
         run: |
           python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" --download \
@@ -43,3 +48,14 @@ jobs:
         run: |
           python -m experiments.continuity.dc_reader_stage "$RUNNER_TEMP/dc-reader-gate" \
             --verify archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json
+      - name: Verify scope intervention observation (not rerunning inference)
+        run: |
+          python -m experiments.continuity.dc_memory_scope "$RUNNER_TEMP/dc-reader-gate" \
+            --verify archive/evidence/continuity-dc-reader-scope-qwen3-2026-12-21.json
+      - name: Verify archived common-prompt reader comparison
+        run: |
+          python -m experiments.continuity.dc_memory_scope "$RUNNER_TEMP/dc-reader-gate" \
+            --replay archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json \
+              archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json \
+              archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json > reader-scope-replay.json
+          cmp reader-scope-replay.json archive/evidence/continuity-dc-reader-scope-cross-reader-2026-12-21.json
