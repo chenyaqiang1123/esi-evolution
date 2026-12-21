@@ -1,0 +1,41 @@
+{
+  "all_three_witnessed_layouts": 77,
+  "data_sha256": "c9c8ec0ec06d6337481e07c13872cd89df201e787093fc718e7ec368910195bf",
+  "mode": "privileged_feasibility_not_agent_performance",
+  "patterns": {
+    "000": 9,
+    "001": 5,
+    "011": 1,
+    "100": 1,
+    "110": 3,
+    "111": 77
+  },
+  "result_sha256": "2f2cca6ac424c33cb1bbf649df7b4bf46e74946e9a266807e176dd6798e43166",
+  "revision": "430ac76a22b99d860c39944d6904d6d4cc2763e4",
+  "rows": 288,
+  "runtime_seconds": 208.216,
+  "same_roster_as_native_audit": true,
+  "summary": {
+    "all_directional_rules": {
+      "max_steps": 34,
+      "median_steps": 18,
+      "n": 96,
+      "witnessed": 83
+    },
+    "one_directional_rule": {
+      "max_steps": 38,
+      "median_steps": 17,
+      "n": 96,
+      "witnessed": 81
+    },
+    "unchanged": {
+      "max_steps": 35,
+      "median_steps": 17,
+      "n": 96,
+      "witnessed": 81
+    }
+  },
+  "worlds_with_both_common_layouts": 34,
+  "worlds_with_one_common_layout": 43,
+  "zip_sha256": "c78b643173e85857db4651252b2b8c2b7755a27ebfee7a330514c276ecf8639d"
+}
