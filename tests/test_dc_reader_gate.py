@@ -1,5 +1,5 @@
 import unittest
-from experiments.continuity.dc_reader_gate import MODELS, REVISION, dev_group, digest, score, verify_report, without_state
+from experiments.continuity.dc_reader_gate import MODELS, REVISION, delivery_summary, dev_group, digest, score, verify_report, without_state
 
 
 class ReaderGateTests(unittest.TestCase):
@@ -24,6 +24,11 @@ class ReaderGateTests(unittest.TestCase):
                                  correct_b=arm == "B" and i < 4,
                                  prompt_tokens=100, completion_tokens=1))
         return rows
+
+    def test_delivery_cap_applies_to_both_arms(self):
+        result = delivery_summary([(4096, 4096), (1, 4097), (16385, 2)])
+        self.assertEqual(result["pairs_fitting"], {"4096": 1, "16384": 2, "65536": 3})
+        self.assertEqual(result["arms"], 6)
 
     def test_gate_pair_not_arm_success(self):
         result = score(self.rows())
@@ -61,7 +66,9 @@ class ReaderGateTests(unittest.TestCase):
                            task_group=digest("domain:" + str(i)), change="fact",
                            prompt_sha256=digest(entry["prompt"]), action_sha256=digest(action))
         report = dict(source_revision=REVISION, model="qwen", model_source=MODELS["qwen"],
-                      rows=rows, summary=score(rows))
+                      rows=rows, summary=score(rows),
+                      runtime=dict(context=4096, seed=20261221, temperature=0, max_tokens=32,
+                                   n_batch=512, gpu_layers=0, threads=4))
         self.assertEqual(verify_report(report, selected)["oracle_pairs_correct"], 4)
         report["rows"][0]["action_sha256"] = digest("back")
         with self.assertRaises(ValueError):

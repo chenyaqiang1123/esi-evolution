@@ -1,0 +1,28 @@
+name: Continuity DC-Bench reader qualification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/dc_reader_gate*'
+      - 'experiments/continuity/dc_bench_*'
+      - 'tests/test_dc_reader_gate.py'
+      - 'research/continuity/dc-reader-gate.md'
+      - 'archive/evidence/continuity-dc-reader-*'
+      - '.github/workflows/continuity-dc-reader-gate.yml'
+permissions:
+  contents: read
+jobs:
+  validate-offline-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_dc_reader_gate.py' -v
+      - name: Verify paired delivered-state byte audit against fixed source
+        run: |
+          python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" --download \
+            --delivery-audit dc-delivery.json
+          cmp dc-delivery.json archive/evidence/continuity-dc-reader-delivery-2026-12-21.json

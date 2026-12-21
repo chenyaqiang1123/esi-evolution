@@ -1,0 +1,32 @@
+{
+  "results": {
+    "ledger_events": {
+      "arms": 1600,
+      "max_bytes": 42789,
+      "median_bytes": 15198.5,
+      "min_bytes": 4854,
+      "pairs": 800,
+      "pairs_fitting": {
+        "16384": 445,
+        "4096": 0,
+        "65536": 800
+      },
+      "total_bytes": 26087598
+    },
+    "resum_fixed": {
+      "arms": 1600,
+      "max_bytes": 13509,
+      "median_bytes": 6714.5,
+      "min_bytes": 488,
+      "pairs": 800,
+      "pairs_fitting": {
+        "16384": 800,
+        "4096": 199,
+        "65536": 800
+      },
+      "total_bytes": 10871817
+    }
+  },
+  "source_revision": "52512929c51b722a80d0b452dd6af67c07d3f8c7",
+  "unit": "UTF-8 state payload bytes"
+}
