@@ -1,0 +1,17 @@
+{
+  "domains": 8,
+  "input_bytes": 191481289,
+  "input_files": 384,
+  "lock_sha256": "4a9941ce8042a780b4841e4cf7a0a29721b549ec2adcc7f2456386ea5eea04a1",
+  "method_count": 23,
+  "mode": "published_qwen_observational_calibration_not_new_inference",
+  "output_errors_retained": 277,
+  "pairs": 800,
+  "result_sha256": "e2867ce83fa39fc8b59b20839b80c252aebd4384a579310f094c1b71858aa5f5",
+  "revision": "52512929c51b722a80d0b452dd6af67c07d3f8c7",
+  "scored_rows": 73600,
+  "source": "https://huggingface.co/datasets/dc-bench-memory/dc-bench",
+  "source_flags_reproduced": 73600,
+  "task_groups": 364,
+  "zip_sha256": "6e566a4556e5d6d450a73d7803cc2aebce2a35a51170ea69c066e69dd1daf1a8"
+}
