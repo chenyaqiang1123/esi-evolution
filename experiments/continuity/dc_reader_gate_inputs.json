@@ -1,0 +1,98 @@
+{
+  "carousel/carousel_release_blind.jsonl": {
+    "bytes": 236401,
+    "sha256": "bad44ec8e88b68700d9fcc3a866798d6e570afe2f9a9df5b8d683bd767bd0be8"
+  },
+  "carousel/carousel_release_oracle.jsonl": {
+    "bytes": 557321,
+    "sha256": "4d33b7dec5c586a946b459629d102eadbb331cead2a0946702108677336f1e76"
+  },
+  "carousel/carousel_release_pairs.jsonl": {
+    "bytes": 138105,
+    "sha256": "4dbc44148ba030586507f515115415fad7581b8cab6a6be831724b1c3f3ec8b3"
+  },
+  "deskflow/deskflow_release_blind.jsonl": {
+    "bytes": 318135,
+    "sha256": "13c9d202640828c897da77a91273b1566d89f66a281474840de7198b502ae098"
+  },
+  "deskflow/deskflow_release_oracle.jsonl": {
+    "bytes": 697979,
+    "sha256": "5f6c9c1847d83673a530d15d986ec59dd3673b8a6f165e86b256a9fe3054ee72"
+  },
+  "deskflow/deskflow_release_pairs.jsonl": {
+    "bytes": 143807,
+    "sha256": "300360022b61a91634796e8b599f8c5a0aca45154fe287caff19cca211df9251"
+  },
+  "gatefold/gatefold_release_blind.jsonl": {
+    "bytes": 246300,
+    "sha256": "53699b7643ad8d3f4cadb886e16ab2ae22ec366ce0c5ad6ecfa1f5174e39df84"
+  },
+  "gatefold/gatefold_release_oracle.jsonl": {
+    "bytes": 578170,
+    "sha256": "8d52b4859a4f730e8c8624ce36d2d8a24d456572367ac361e42a4849b90d14ea"
+  },
+  "gatefold/gatefold_release_pairs.jsonl": {
+    "bytes": 142208,
+    "sha256": "39835bee727b97154a58b741ee05e3fba1e7074a767e3056926d0cfa5895ab05"
+  },
+  "northwind/northwind_release_blind.jsonl": {
+    "bytes": 254805,
+    "sha256": "21745162060cd46e6e976e328a7186ad17cbcd505439292fdc27b445ba46993b"
+  },
+  "northwind/northwind_release_oracle.jsonl": {
+    "bytes": 606991,
+    "sha256": "99d94b64ab51a1db47957188930d42ea9506bcd284b409604c889d98b9025b80"
+  },
+  "northwind/northwind_release_pairs.jsonl": {
+    "bytes": 138650,
+    "sha256": "5ac4740bfc14b67d7e968b09afbdd5bd93146d83487f9c3c515c1784d6164804"
+  },
+  "pocketflow/pocketflow_release_blind.jsonl": {
+    "bytes": 562451,
+    "sha256": "5af06bd72d5e6b2ddcc1238f3a9600b7b9429aae4e78c2e76b115b8aec6e6bc8"
+  },
+  "pocketflow/pocketflow_release_oracle.jsonl": {
+    "bytes": 1181186,
+    "sha256": "424a8eae20382687bfe30b8f506aaf36d1a26128cf64cf6d17df7fd979eedfda"
+  },
+  "pocketflow/pocketflow_release_pairs.jsonl": {
+    "bytes": 142810,
+    "sha256": "2914d98bf46e0cb8add342bedf02103bce62136ff5c742b6cdaa2424fe5fc4df"
+  },
+  "railplan/railplan_release_blind.jsonl": {
+    "bytes": 248656,
+    "sha256": "57a1596e2e3521b528140e6f63b69ab3dc07e32d5e960e85337c340ff33d6906"
+  },
+  "railplan/railplan_release_oracle.jsonl": {
+    "bytes": 596154,
+    "sha256": "15ce5c1c92b6f3b5a15ab14ab3383afccd1d3bdabc4896b8c0bc9f183b2ad81c"
+  },
+  "railplan/railplan_release_pairs.jsonl": {
+    "bytes": 145054,
+    "sha256": "0b8df299b1fa471b8b34c9eb2f460a73a417895c39a5f34f40003dc9b3cc6f1a"
+  },
+  "retaildesk/retaildesk_release_blind.jsonl": {
+    "bytes": 1061537,
+    "sha256": "9041d7bdc01534e66e0157fe83d49db99476a236bfc89a488d457f339da66a5d"
+  },
+  "retaildesk/retaildesk_release_oracle.jsonl": {
+    "bytes": 2198001,
+    "sha256": "f25c59e4b5747f458197d384f832bb24621f06c30925da7494d435a4d02bbc76"
+  },
+  "retaildesk/retaildesk_release_pairs.jsonl": {
+    "bytes": 153299,
+    "sha256": "ed3ca3dd587184a2b20ac2f7d4c8b8fed1a09500d805320f78cff1b8fea82c85"
+  },
+  "tabletop/tabletop_release_blind.jsonl": {
+    "bytes": 251755,
+    "sha256": "85e25cc73bb7253b4e4fe9b72debbeb8fb9b3630e7e9728c5014a3442f545562"
+  },
+  "tabletop/tabletop_release_oracle.jsonl": {
+    "bytes": 602801,
+    "sha256": "b9fd5c7ca24f45e8114d4685d29b9229c8f4b1c01fec54db3d5c327a54e61cd2"
+  },
+  "tabletop/tabletop_release_pairs.jsonl": {
+    "bytes": 137116,
+    "sha256": "3420864ea7c3925c5e58579cd1cba14db67862145d55a09e9b04fc4b4c94aafa"
+  }
+}

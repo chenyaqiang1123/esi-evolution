@@ -1,0 +1,66 @@
+{
+  "carousel/carousel_release_ledger_events_arms.jsonl": {
+    "bytes": 6501875,
+    "sha256": "be669a648310e4dd48e6b17c3e6e5256e0c45f95d3111b9ff82f55daa10316fd"
+  },
+  "carousel/carousel_release_resum_fixed_arms.jsonl": {
+    "bytes": 3131289,
+    "sha256": "188547f207461eb02b4c3a760dc06d0f88e062ef24622804ac52007c68791f0f"
+  },
+  "deskflow/deskflow_release_ledger_events_arms.jsonl": {
+    "bytes": 7645104,
+    "sha256": "eeed554575788593234ed97e699fc3848bf1114632d75b28c3bac3d60eac89b5"
+  },
+  "deskflow/deskflow_release_resum_fixed_arms.jsonl": {
+    "bytes": 3858148,
+    "sha256": "9838eaf4941d2f7dd3ebf5a0fdb38f8980e19d1796edb617c6f79a266e290e30"
+  },
+  "gatefold/gatefold_release_ledger_events_arms.jsonl": {
+    "bytes": 6624000,
+    "sha256": "4a5134fbe689914a5e44077a29daf044b69bdcf0127125b88abce1d2dc6b6bd9"
+  },
+  "gatefold/gatefold_release_resum_fixed_arms.jsonl": {
+    "bytes": 3478254,
+    "sha256": "f4b7f476818556224b48f93d2c7f758dddf31126adaf534641ff6fe3572bfa65"
+  },
+  "northwind/northwind_release_ledger_events_arms.jsonl": {
+    "bytes": 6471362,
+    "sha256": "c76513173ef94c8ccfe6bfd40c88647e512c36658736ef81fe8d5a3a7274b9be"
+  },
+  "northwind/northwind_release_resum_fixed_arms.jsonl": {
+    "bytes": 3445640,
+    "sha256": "2676144d2dd746a73070b138fc4fe53b7eb25e581fc0511627e70a5d2a730e20"
+  },
+  "pocketflow/pocketflow_release_ledger_events_arms.jsonl": {
+    "bytes": 14605765,
+    "sha256": "eb53533be41fd080f1c2ce43391f6cafa215161cde2d53fb9c1f89c5e832d35d"
+  },
+  "pocketflow/pocketflow_release_resum_fixed_arms.jsonl": {
+    "bytes": 3854599,
+    "sha256": "a56ef1ad67506141d33d7e4df25cca90eb7d0f2c9e69b7774ec74169893de83b"
+  },
+  "railplan/railplan_release_ledger_events_arms.jsonl": {
+    "bytes": 6654437,
+    "sha256": "7400658a2e0f285c0dfb55cd68352e6cb84109f2d24aa6aaa38fcd859fc93383"
+  },
+  "railplan/railplan_release_resum_fixed_arms.jsonl": {
+    "bytes": 3325603,
+    "sha256": "7208da5a22f0d690b78935957097e97ca47f097d4188dbf323dbc0789ab20b78"
+  },
+  "retaildesk/retaildesk_release_ledger_events_arms.jsonl": {
+    "bytes": 8421556,
+    "sha256": "0ee5309f877da8facef65e2eccff5873a7a1bb399d68e06dcf7699dceaadd94f"
+  },
+  "retaildesk/retaildesk_release_resum_fixed_arms.jsonl": {
+    "bytes": 5273860,
+    "sha256": "9168567796f116ce8ebe17bf6ed6c20c9a4c05af6792258a400451f34a7d9fc9"
+  },
+  "tabletop/tabletop_release_ledger_events_arms.jsonl": {
+    "bytes": 6134725,
+    "sha256": "f8d7ebfc13d4e0c6d88b275f4f8ece04048c073c581b08fb4d25b97a2ed0f70b"
+  },
+  "tabletop/tabletop_release_resum_fixed_arms.jsonl": {
+    "bytes": 3440781,
+    "sha256": "abe03d07af23b6ef07e02c482ad3df2369f765773c8defb5a12331def79141dd"
+  }
+}

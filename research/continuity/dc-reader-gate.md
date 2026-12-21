@@ -1,0 +1,175 @@
+# DC-Bench: offline reader qualification
+
+**Status: published delivery audit complete; Qwen complete, SmolLM2 stopped early for runtime; joint gate failed.**
+
+This is a prerequisite for the single knowledge-continuity experiment, not a
+new benchmark, memory method, or test of ESI. See [Issue #32](https://github.com/chenyaqiang1123/esi-evolution/issues/32#issuecomment-7898366599)
+for the protocol fixed before inference.
+
+The [DC-Bench paper](https://arxiv.org/abs/2612.01503), dated 2026-12-01,
+explicitly lists reliance on one policy model and one L1 reader as a
+limitation. Its controlled synthetic applications and fixed histories are
+not deployment traces. Reuse its published full action choices, true-state
+oracle prompts and blind prompts. The previously audited [published
+calibration](dc-bench-calibration.md) is the source comparison, not a new
+inference result.
+
+## Fixed protocol
+
+- Dataset: `dc-bench-memory/dc-bench`, revision
+  `52512929c51b722a80d0b452dd6af67c07d3f8c7`; 24 locked files cover
+  every pair, oracle arm and blind arm. Pair files reuse the exact hashes
+  of the previously verified calibration. For all 800 pairs, the two
+  oracle label sets are disjoint, the available action sets are identical,
+  and removing exactly the supplied-state block yields the byte-identical
+  blind prompt. No cache, writer, raw history or future label is added.
+- Development groups are those whose SHA-256 of
+  `esi-dc-split-v1:<domain>:<task_id>` modulo 5 equals zero. In each domain
+  rank development groups by SHA-256 of
+  `esi-dc-reader-gate-v1:<domain>:<task_id>`, take two and choose one
+  pair per group by the corresponding hash of the pair ID. Development:
+  71 of 364 observed domain-qualified task groups; 293 reserved.
+  The gate uses 16 different development task groups in eight domains.
+  All records are public, so this is a holdout discipline, not a claim
+  of independent hidden test data.
+- Models: Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct, each from
+  its official GGUF repository at the exact model revision and SHA-256
+  recorded in code. Quantization Q4_K_M, CPU only. Use the source prompts
+  unchanged, model chat templates, greedy grammar-constrained action IDs
+  (all available choices), 4096 context and up to 32 generated tokens.
+  Reset state before each call; no carried KV prefix.
+- Each model processes 32 oracle arms plus 16 unique shared blind prompts.
+  Paired correctness requires both A and B correct. Any blind prediction
+  can be correct for at most one arm, hence blind pair success is zero by
+  construction; arm-level accuracy is descriptive. The oracle contains
+  correct information deliberately; the model can still fail to apply it.
+  With less than 4/16 oracle pairs or any failed/invalid call a reader
+  does not qualify. This is a deliberately modest engineering gate, not
+  an inferential threshold or an asserted upper bound on memory accuracy.
+- Record outcomes, time, prompt/output token counts, model/runtime identity,
+  and SHA-256 digests of prompts and action strings (no raw outputs or
+  source content redistributed). Inference is separate from deterministic
+  evidence validation: CI can recompute each score from the source gold
+  action digests and verify roster, but does not re-run inference.
+  Local token counts are not total energy; elapsed time is descriptive and
+  can be affected by shared CPU load. No external API, paid resource,
+  or private data.
+
+## Reproduction
+
+The pure validation path uses Python 3.12 and the standard library.
+To repeat local CPU inference install the optional isolated inference
+runtime (do not change core project dependencies). The run used
+`llama-cpp-python==0.3.38`, `numpy==2.5.5`,
+`diskcache==5.6.4`, `Jinja2==3.1.6`, `MarkupSafe==3.0.4`,
+`typing-extensions==4.16.0`. A CPU wheel was obtained from the
+[llama-cpp-python CPU wheel index](https://abetlen.github.io/llama-cpp-python/whl/cpu).
+Download the two exact GGUF files by repo/revision/file in
+[the runner](../../experiments/continuity/dc_reader_gate.py); no weights
+are stored here. The runner verifies each weight file's size and SHA-256.
+
+```sh
+python -m unittest discover -s tests -p test_dc_reader_gate.py -v
+python -m experiments.continuity.dc_reader_gate /tmp/dc-reader --download
+# After installing the optional model runtime:
+python -m experiments.continuity.dc_reader_gate /tmp/dc-reader \
+  --model qwen --model-dir /path/to/weights --threads 4 --output qwen.json
+python -m experiments.continuity.dc_reader_gate /tmp/dc-reader \
+  --model smollm --model-dir /path/to/weights --threads 4 --output smollm.json
+```
+
+Do not treat differences across CPU/hardware builds as bit-for-bit
+prediction reproducibility. The archived output is checkable evidence
+of this run, not a guarantee of identical model inference elsewhere.
+
+## Consequence for the strong baseline
+
+The upstream implementation at
+[`ccd5fca193e3a46cee8efc6b01b6244ac179dd36`](https://github.com/dc-bench-memory/dc-bench/tree/ccd5fca193e3a46cee8efc6b01b6244ac179dd36)
+already combines field records and action/outcome events with a recent
+raw window; merely introducing a typed field/event record is not novel.
+Its web and modality memory writers also use a model-tagged state cache
+to avoid silently reusing one actor's output for another. We should reuse
+these paths and isolate writer cache namespaces by exact model/version,
+not write a second ledger implementation. The ESI/CST/CIL comparison
+would need a distinct intervention (explicit validity/provenance verified
+against observed history, with their entire byte cost counted), identical
+delivered byte budgets, fixed qualified readers and a strong ledger
+control; a difference in encoding shape without these controls would not
+establish knowledge-continuity advantage. No writer has been run here.
+
+### Actual resource calibration (published representations)
+
+For all 800 pairs, independently verified and measured the UTF-8
+`state` fields in the released DC-Ledger and ReSum-fixed L2 prompts.
+All 3,200 arm prompts become the exact corresponding blind prompt
+when their memory state block is removed. Action sets and gold labels
+also match. No model is run or filtered in this measurement.
+
+| Delivered state payload | DC-Ledger | ReSum-fixed |
+|---|---:|---:|
+| Median bytes per arm | 15,198.5 | 6,714.5 |
+| Maximum bytes per arm | 42,789 | 13,509 |
+| Both arms fit 4 KiB | 0/800 | 199/800 |
+| Both arms fit 16 KiB | 445/800 | 800/800 |
+| Both arms fit 64 KiB | 800/800 | 800/800 |
+
+The 16 KiB hypothesis cannot compare the original published ledger
+success scores with a capped candidate: 355 pairs exceed that budget
+in at least one arm. Do not exclude those pairs or truncate published
+state after the fact and call it the same method. Rerun the strong
+controls using a predeclared resource limit. Payload excludes outer
+protocol/schema overhead, any separately persisted state, writer work,
+and read/creation compute; it is not a total resource cost. These
+published bytes are not new evidence of memory advantage.
+
+Reproduce both the input checks and resource result:
+```sh
+python -m experiments.continuity.dc_reader_gate /tmp/dc-reader --download \
+  --delivery-audit dc-delivery.json
+cmp dc-delivery.json archive/evidence/continuity-dc-reader-delivery-2026-12-21.json
+```
+Evidence: [derived delivery-byte audit](../../archive/evidence/continuity-dc-reader-delivery-2026-12-21.json),
+[locked published prompt inputs](../../experiments/continuity/dc_reader_gate_delivery_inputs.json).
+
+## New local-model result (2026-12-21)
+
+Two official Q4_K_M weights were verified by exact SHA-256 before inference.
+Both ran concurrently on an Intel Xeon Platinum 8573C, CPU-only, 4 threads
+each. The resource stop was not specified in advance: after the runtime
+became impractical (the last completed SmolLM2 prompt took 132 s), its
+process was interrupted, with the unobserved calls left explicitly
+unobserved. Do not treat the partial checkpoint as a complete sample.
+
+| Model | Calls completed | Oracle paired successes | Failed/invalid calls | Gate |
+|---|---:|---:|---:|---|
+| Qwen2.5-1.5B-Instruct | 48/48 | 0/16 | 0/48 | failed |
+| SmolLM2-1.7B-Instruct | 38/48 | 0/13 completed (at most 3/16 possible) | 0/38 | cannot pass; incomplete |
+
+Qwen's oracle arm score was 5/32 vs 9/32 blind, 43,290 prompt tokens and
+186 completion tokens. The 48 calls summed to 1,057 elapsed seconds.
+SmolLM2 had 13 oracle pairs with both answers observed; all failed.
+Even if **every** remaining oracle answer is correct, its final paired
+success is at most 3/16, below the predeclared 4/16 gate. No claim of
+a complete SmolLM2 run or comparative model performance. Stopping the
+run reduces secondary descriptive evidence; it does not reverse the
+logical qualification outcome. CPU wall-time was contended and not a
+measurement of energy or model efficiency.
+
+The two-reader gate therefore cannot pass. Do not proceed to a claimed
+cross-reader memory benefit, tune the held-out roster, or infer that
+ESI fails. This tests the ability to make decisions with known correct
+state under these particular quantized models, chat templates and
+constrained decoding. It does not measure memory quality. The
+next capacity sweep should use more capable, independently sourced
+local models; separate an oracle-only qualification from unneeded
+blind-pair generation (already zero by construction), predeclare any
+resource-time ceiling and prohibit paid APIs. Preserve the same reserved
+groups. No new company telemetry or physical joules were measured.
+
+Evidence: [Qwen complete](../../archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json),
+[SmolLM2 incomplete](../../archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json).
+CI validates the 86 observed calls without new inference, checking
+each digest-derived exact score and the mathematically attainable
+upper bound for the incomplete prefix. Missing calls are not counted
+as observed errors or successes.
