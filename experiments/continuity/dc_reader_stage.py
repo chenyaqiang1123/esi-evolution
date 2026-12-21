@@ -6,8 +6,9 @@ from pathlib import Path
 import platform
 import time
 
-from .dc_reader_gate import (REVISION, SEED, digest, infer_arm, load, sha_file,
-                             verify_checkpoint, verify_report, verify_row)
+from .dc_reader_gate import (REVISION, SEED, OutputJournal, canonical_digest, digest, infer_arm,
+                             load, nonnegative_time, read_report, require_fields, sha_file,
+                             verify_checkpoint, verify_report, verify_row, verify_runtime)
 
 MODEL = {
     "repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
@@ -21,6 +22,10 @@ FIXED = {"threads": 8, "context": 4096, "seed": SEED, "temperature": 0,
 TARGET = 4
 LIMIT_SECONDS = 360
 PROTOCOL = "oracle-short-circuit-v1"
+# Evidence encoding only, not a change to the predeclared decision rule.
+TIMING_FORMAT = "launch-return-v2"
+LEGACY_QWEN3_REPORT = "a7ee1fe88d0ef3bf8fbb5fbb2f76793b335ddf08bf1138b19817c21592150df5"
+QWEN3_TEMPLATE = "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
 
 
 def ordered(selected):
@@ -43,9 +48,6 @@ def inspect(rows, selected):
         domain, pair, a, b, _ = roster[i]
         entry = (a, b)[arm]
         verify_row(row, domain, pair, entry)
-        elapsed = row["elapsed_seconds"]
-        if type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed < 0:
-            raise ValueError("invalid elapsed time")
         if not row["correct_" + entry["arm"].lower()]:
             failed += 1
             i += 1
@@ -102,30 +104,57 @@ def replay(report, selected):
 
 
 def verify(report, selected):
-    if (report["protocol"] != PROTOCOL or report["source_revision"] != REVISION
-            or report["model_source"] != MODEL or report["limit_seconds"] != LIMIT_SECONDS
-            or report["target"] != TARGET or any(report["runtime"].get(k) != v for k, v in FIXED.items())):
-        raise ValueError("protocol/model/runtime mismatch")
+    if "status" in report:
+        raise ValueError("partial or status-marked report is not a final observation")
+    require_fields(report, {"protocol": PROTOCOL, "source_revision": REVISION,
+                            "limit_seconds": LIMIT_SECONDS, "target": TARGET})
+    require_fields(report["model_source"], MODEL)
+    if report["model_source"] != MODEL:
+        raise ValueError("unexpected model source fields")
+    verify_runtime(report["runtime"], FIXED, QWEN3_TEMPLATE)
     summary, _ = inspect(report["rows"], selected)
     elapsed = report["inference_wall_seconds"]
-    if type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < sum(r["elapsed_seconds"] for r in report["rows"]):
+    if not nonnegative_time(elapsed):
         raise ValueError("invalid inference wall time")
     reason = report["stop_reason"]
-    if summary != report["summary"]:
+    # Compare canonical JSON to reject type confusion (e.g. false == 0).
+    if canonical_digest(summary) != canonical_digest(report["summary"]):
         raise ValueError("summary mismatch")
     if reason != (summary["outcome"] if summary["outcome"] != "undecided" else "time_limit"):
         raise ValueError("stop reason mismatch")
     if reason == "time_limit" and elapsed < LIMIT_SECONDS:
         raise ValueError("time budget not exhausted")
+
+    # Old timestamps measured at different boundaries (launch before reset
+    # and grammar, elapsed inside infer_arm). Only the exact original
+    # legacy observation is accepted; never re-infer missing return times.
+    legacy = "timing_format" not in report
+    if legacy:
+        if canonical_digest(report) != LEGACY_QWEN3_REPORT:
+            raise ValueError("unidentified legacy timing evidence")
+    elif report["timing_format"] != TIMING_FORMAT:
+        raise ValueError("unknown timing format")
+    else:
+        require_fields(report["runtime"], {"n_threads_batch": FIXED["threads"]})
+        if any("finish_reason" not in row for row in report["rows"]):
+            raise ValueError("missing finish reason in new report")
+
     previous_end = 0.0
     for row in report["rows"]:
         launch = row["launch_offset_seconds"]
-        if (type(launch) not in (int, float) or not math.isfinite(launch)
-                or not previous_end <= launch < LIMIT_SECONDS):
+        if not nonnegative_time(launch) or not previous_end <= launch < LIMIT_SECONDS:
             raise ValueError("invalid launch time or call launched past budget")
-        previous_end = launch + row["elapsed_seconds"]
-    if previous_end > elapsed:
-        raise ValueError("last call exceeds recorded run time")
+        if legacy:
+            # Lower bound on return offset, not exact wall-clock continuity.
+            previous_end = launch + row["elapsed_seconds"]
+        else:
+            returned = row["return_offset_seconds"]
+            if (not nonnegative_time(returned) or returned < launch
+                    or returned - launch + 1e-9 < row["elapsed_seconds"]):
+                raise ValueError("call return time inconsistent with observed duration")
+            previous_end = returned
+    if previous_end > elapsed or math.fsum(r["elapsed_seconds"] for r in report["rows"]) > elapsed + 1e-9:
+        raise ValueError("last call/durations exceed recorded run time")
     return summary
 
 
@@ -133,13 +162,17 @@ def run(model_path, selected, output):
     import llama_cpp
     if llama_cpp.__version__ != FIXED["llama_cpp_python"]:
         raise ValueError("runtime version mismatch")
+    journal = OutputJournal(output, {"status": "in_progress", "protocol": PROTOCOL,
+                                     "model_source": MODEL, "rows": []})
     sha_file(model_path, MODEL)
     llm = llama_cpp.Llama(model_path=str(model_path), n_ctx=4096, n_threads=8,
                           n_threads_batch=8, n_batch=512, n_gpu_layers=0,
                           seed=SEED, verbose=False)
     runtime = dict(FIXED, python=platform.python_version(), machine=platform.machine(),
+                   n_threads_batch=FIXED["threads"],
                    effective_chat_format=str(llm.chat_format),
                    chat_template_sha256=digest(llm.metadata.get("tokenizer.chat_template", "")))
+    verify_runtime(runtime, FIXED, QWEN3_TEMPLATE)
     rows = []
     start = time.perf_counter()
     while True:
@@ -149,19 +182,23 @@ def run(model_path, selected, output):
             reason = summary["outcome"] if next_call is None else "time_limit"
             break
         row = infer_arm(llm, *next_call)
+        returned = time.perf_counter() - start
         row["launch_offset_seconds"] = elapsed
+        row["return_offset_seconds"] = returned
         rows.append(row)
         provisional, _ = inspect(rows, selected)
         print(row["domain"], row["arm"], row["status"], provisional, flush=True)
         # Durable checkpoint, deliberately not accepted as a completed report.
-        part = output.with_suffix(".partial.json")
-        part.write_text(json.dumps(dict(protocol=PROTOCOL, model_source=MODEL, runtime=runtime,
-                                        rows=rows, summary=provisional), indent=2) + "\n")
-    report = dict(protocol=PROTOCOL, source_revision=REVISION, model_source=MODEL,
+        journal.checkpoint(dict(status="in_progress", protocol=PROTOCOL,
+                                timing_format=TIMING_FORMAT, source_revision=REVISION,
+                                model_source=MODEL, runtime=runtime,
+                                rows=rows, summary=provisional))
+    report = dict(protocol=PROTOCOL, timing_format=TIMING_FORMAT,
+                  source_revision=REVISION, model_source=MODEL,
                   runtime=runtime, limit_seconds=LIMIT_SECONDS, target=TARGET,
                   rows=rows, summary=summary, stop_reason=reason, inference_wall_seconds=elapsed)
     verify(report, selected)
-    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    journal.finish(report)
     return summary
 
 
@@ -177,9 +214,9 @@ def main():
     args = parser.parse_args()
     _, selected = load(args.data, args.download)
     if args.verify:
-        summary = verify(json.loads(args.verify.read_text()), selected)
+        summary = verify(read_report(args.verify), selected)
     elif args.replay:
-        summary = [replay(json.loads(p.read_text()), selected) for p in args.replay]
+        summary = [replay(read_report(p), selected) for p in args.replay]
     else:
         if not args.output:
             parser.error("--model requires --output")

@@ -277,3 +277,85 @@ hardware. CI validates the archived evidence, not fresh inference.
 See the [industry cross-check update](company-evidence.md#2026-12-21-training-inference-and-agent-state-are-different-contracts)
 for the related CST/CIL contract and DeepSeek, MiniMax, Moonshot and Google
 engineering boundaries.
+
+## Evidence verifier correction after independent review (2026-12-21)
+
+Reviewed fixed head [1e5c4c1](https://github.com/chenyaqiang1123/esi-evolution/commit/1e5c4c126e45a835a7b389c8b2260451f0a1bed9).
+Reproduced the reported defect before editing: on the original verifier,
+13 synthetic scheduled A rows with `status="not_run"`, false correctness,
+null action/usage, and fabricated elapsed/launch values passed both
+`inspect` and `verify`, changing the unobserved [0,16] bound to the
+incorrect [0,3] and `threshold_impossible`. These are adversarial
+unit-test fixtures, not model observations.
+
+The correction keeps the original roster, short-circuit schedule,
+threshold 4, 360-second between-call stop and permitted final overrun.
+
+- Only the four actually emitted observation statuses (`ok`,
+  `invalid_output`, `RuntimeError`, `ValueError`) are valid. Unknown,
+  skipped, not-run and canceled placeholders are rejected, not counted
+  as observed failures. An unexecuted scheduled arm is absent; the
+  inspected observed prefix alone defines [L,U]. A returned invalid
+  output or a caught inference exception is an attempted failure under
+  the original protocol. Its unavailable token usage remains unknown.
+- Verify action digest shape, candidate membership, both exact reference
+  matches, strict integer token counts, positive prompt count, completion
+  at most 32 and prompt+completion at most 4096. Successful calls require
+  nonzero completion; exceptions cannot claim a returned action/usage.
+  New reports include the returned finish reason; inconsistent status /
+  reason / action is rejected. The original reports lack finish reason,
+  so their historical status is not independently inferred from it.
+- Check model source and typed runtime configuration, including known
+  archived Qwen chat format/digest; newly recorded batch thread count
+  must equal the fixed/specified thread count. Preserve the exact
+  legacy Qwen3 and Qwen2.5 report identities and the incomplete SmolLM
+  checkpoint with its missing actual runtime metadata. Legacy exceptions
+  are allowed only for the canonical object digests anchored to this
+  reviewed head. CI additionally checks the **raw SHA-256** of all five
+  original reader archives. Strict JSON parsing rejects duplicate keys
+  and nonfinite constants.
+- The original Qwen3 timestamps imply no overlap and no launch at/after
+  360 s. The last reported launch + inner call duration is 362.824383 s,
+  total inference wall 362.827481 s, inner duration sum 362.794278 s.
+  They measure different boundaries (reset/grammar/checkpoint overhead);
+  this is a consistent lower bound on completion, not proof of a full
+  continuous timing trace. We do not invent a retrospective allowed-gap
+  threshold. New timing format `launch-return-v2` explicitly records
+  actual return offsets on the same monotonic clock and checks ordering,
+  non-overlap, duration containment, prelaunch limit, final elapsed
+  time and stop reason. Inter-call and terminal gaps (including overhead
+  or scheduler delay) count toward the wall budget. A time stop with
+  zero actual attempts is unknown [0,16], not failure. This is an
+  evidence-format revision, **not** a new experimental protocol.
+- New inference outputs reserve an exclusive checkpoint named
+  `<output-filename>.partial.json` (including the output extension).
+  Existing final, new partial or legacy partial paths including dangling
+  symlinks fail closed. A partial is explicitly marked `in_progress`
+  and is not a completed observation report. File snapshots are written
+  to temporary files in the same directory and fsynced; checkpoint
+  replacement is atomic, final publication cannot replace an existing
+  file. This is local no-clobber behavior, not a power-loss guarantee
+  or protection against an attacker with filesystem write access.
+
+**Regression and source revalidation (no LLM execution).** Python 3.12.16,
+standard library only, 67 passing tests + 1 optional native simulator
+skip (68 total); 20 reader-specific tests. Re-acquired and verified the
+40 locked source files (104,206,690 bytes). Independently rechecked the
+five original archive byte digests, Qwen2.5 full 48-call report, SmolLM2
+38-call incomplete checkpoint and both historical replay output and
+delivery audit (both byte-identical). The original actual Qwen3-4B
+14-call observation verifies exactly: [0,7]/16, 9 irrecoverable pairs,
+zero reported invalid, 8,663/43 observed tokens, 362.827 s,
+**undecided**. No result or source lock changed.
+
+The verifier checks consistency of reported evidence against fixed
+identities, schedule and external references. It cannot authenticate
+whether a self-reported future exception or model invocation happened,
+re-tokenize the historical prompts without the exact runtime/model,
+independently derive the archived template fingerprint from weights,
+establish SmolLM actual runtime from its missing metadata, or verify
+wall-clock measurements cryptographically. A structurally valid newly
+created report is not an authenticated inference result. No new model
+installation or inference, published candidate, held-out evaluation,
+or changed classification. Remote CI must be checked for this exact
+new head rather than relying on the green checks for 1e5c4c1.

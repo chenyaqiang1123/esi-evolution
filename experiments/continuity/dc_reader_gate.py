@@ -7,6 +7,10 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import math
+import os
+import re
+import tempfile
 from pathlib import Path
 import platform
 import statistics
@@ -36,6 +40,114 @@ MODELS = {
         "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
     },
 }
+
+
+# The only statuses produced by infer_arm after an attempted inference.
+# Missing/unexecuted calls must be absent from the observed prefix.
+OBSERVED_STATUSES = ("ok", "invalid_output", "RuntimeError", "ValueError")
+EXCEPTION_STATUSES = ("RuntimeError", "ValueError")
+CONTEXT = 4096
+MAX_TOKENS = 32
+LEGACY_QWEN_REPORT = "b4ddeabacc98890fb8c16e7a6e8af1d4289f6885fe0aadf4c5bea5cf6228a09d"
+LEGACY_SMOLLM_CHECKPOINT = "0b6f0346fb1dd9b509377a466b3b36c42065425ccd08431eb6c89b6ce94bff75"
+QWEN_TEMPLATE = "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+
+
+def canonical_digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def require_fields(actual, expected):
+    if not isinstance(actual, dict) or any(
+            type(actual.get(k)) is not type(v) or actual[k] != v for k, v in expected.items()):
+        raise ValueError("protocol/model/runtime mismatch")
+
+
+def is_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def nonnegative_time(value):
+    try:
+        return type(value) in (float, int) and math.isfinite(value) and value >= 0
+    except OverflowError:
+        return False
+
+
+def verify_runtime(runtime, fixed, template=None):
+    require_fields(runtime, fixed)
+    for name in ("python", "machine", "effective_chat_format", "llama_cpp_python"):
+        if not isinstance(runtime.get(name), str) or not runtime[name].strip():
+            raise ValueError("missing runtime identity: " + name)
+    if (not is_sha256(runtime.get("chat_template_sha256"))
+            or runtime["chat_template_sha256"] == hashlib.sha256(b"").hexdigest()):
+        raise ValueError("missing or invalid chat template digest")
+    if template is not None and (runtime["chat_template_sha256"] != template
+                                 or runtime["effective_chat_format"] != "chat_template.default"):
+        raise ValueError("chat template identity mismatch")
+
+
+def read_report(path):
+    def unique(pairs):
+        fields = {}
+        for k, v in pairs:
+            if k in fields:
+                raise ValueError("duplicate JSON evidence key")
+            fields[k] = v
+        return fields
+
+    def nonfinite(value):
+        raise ValueError("nonfinite JSON evidence value: " + value)
+
+    return json.loads(path.read_text(), object_pairs_hook=unique, parse_constant=nonfinite)
+
+
+def _write_json_temp(path, data):
+    """Fsync a complete JSON snapshot before making it visible."""
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix="." + path.name + ".", delete=False) as tmp:
+        try:
+            tmp.write(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n")
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        except BaseException:
+            Path(tmp.name).unlink(missing_ok=True)
+            raise
+        return Path(tmp.name)
+
+
+def write_new_json(path, data):
+    """Publish a complete new file exclusively; never replace existing evidence."""
+    tmp = _write_json_temp(path, data)
+    try:
+        os.link(tmp, path)  # same directory, fails even for an existing symlink
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+class OutputJournal:
+    """Exclusive per-output checkpoint; no old final or partial is overwritten."""
+
+    def __init__(self, output, initial):
+        self.output = output
+        self.partial = output.with_name(output.name + ".partial.json")
+        legacy = output.with_suffix(".partial.json")
+        if any(os.path.lexists(p) for p in (output, self.partial, legacy)):
+            raise FileExistsError("existing final or partial evidence; choose a new output")
+        # Atomically claim the journal, even if two runs race on the same path.
+        write_new_json(self.partial, initial)
+
+    def checkpoint(self, data):
+        tmp = _write_json_temp(self.partial, data)
+        try:
+            os.replace(tmp, self.partial)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def finish(self, data):
+        # Does not overwrite another final writer or change the partial's meaning.
+        write_new_json(self.output, data)
 
 
 def digest(text):
@@ -198,6 +310,8 @@ def score(rows):
     by_pair = defaultdict(dict)
     for row in rows:
         pair = by_pair[row["pair"]]
+        if row["status"] not in OBSERVED_STATUSES or any(type(row[k]) is not bool for k in ("correct_a", "correct_b")):
+            raise ValueError("not an observed call status or invalid correctness")
         if row["status"] != "ok" and (row["correct_a"] or row["correct_b"]):
             raise ValueError("failed call cannot be correct")
         if row["correct_a"] and row["correct_b"]:
@@ -225,17 +339,28 @@ def score(rows):
 
 def verify_report(report, selected):
     """Verify archived outcome/roster against source references without inference."""
-    if report["source_revision"] != REVISION or report["model_source"] != MODELS[report["model"]]:
+    if "status" in report:
+        raise ValueError("partial or status-marked report is not a final observation")
+    if report.get("model") not in MODELS or report["source_revision"] != REVISION:
         raise ValueError("report source/model identity differs from lock")
-    if "runtime" in report:
-        runtime = report["runtime"]
-        fixed = {"context": 4096, "seed": SEED, "temperature": 0, "max_tokens": 32, "n_batch": 512, "gpu_layers": 0}
-        if any(runtime.get(k) != v for k, v in fixed.items()) or type(runtime.get("threads")) is not int or runtime["threads"] < 1:
-            raise ValueError("report runtime deviates from fixed protocol")
+    require_fields(report["model_source"], MODELS[report["model"]])
+    if report["model_source"] != MODELS[report["model"]]:
+        raise ValueError("unexpected model source fields")
+    runtime = report.get("runtime")
+    fixed = {"context": CONTEXT, "seed": SEED, "temperature": 0, "max_tokens": MAX_TOKENS,
+             "n_batch": 512, "gpu_layers": 0, "llama_cpp_python": "0.3.38"}
+    verify_runtime(runtime, fixed, QWEN_TEMPLATE if report["model"] == "qwen" else None)
+    if type(runtime.get("threads")) is not int or runtime["threads"] < 1:
+        raise ValueError("invalid thread count")
+    if "n_threads_batch" not in runtime:
+        if canonical_digest(report) != LEGACY_QWEN_REPORT:
+            raise ValueError("unidentified legacy runtime without batch thread count")
     else:
-        raise ValueError("report lacks runtime metadata")
+        require_fields(runtime, {"n_threads_batch": runtime["threads"]})
+        if any("finish_reason" not in row for row in report["rows"]):
+            raise ValueError("missing finish reason in new report")
     expected_count = verify_rows(report["rows"], selected)
-    if len(report["rows"]) != expected_count or score(report["rows"]) != report["summary"]:
+    if len(report["rows"]) != expected_count or canonical_digest(score(report["rows"])) != canonical_digest(report["summary"]):
         raise ValueError("report roster or summary mismatch")
     return report["summary"]
 
@@ -247,20 +372,40 @@ def verify_row(row, domain, pair, entry):
     if (row["domain"] != domain or row["task_group"] != digest(domain + ":" + pair["task_id"])
             or row["change"] != pair["type"] or row["prompt_sha256"] != digest(entry["prompt"])):
         raise ValueError("scored metadata mismatch")
+    status = row["status"]
+    if status not in OBSERVED_STATUSES:
+        raise ValueError("unknown or unexecuted status is not an observation")
+    if not nonnegative_time(row["elapsed_seconds"]):
+        raise ValueError("invalid observed elapsed time")
     action = row["action_sha256"]
-    ok = row["status"] == "ok"
-    if ok and action not in {digest(x) for x in entry["action_set"]}:
+    if action is not None and not is_sha256(action):
+        raise ValueError("invalid action digest")
+    ok = status == "ok"
+    candidate = action in {digest(x) for x in entry["action_set"]}
+    if "finish_reason" in row:
+        finish = row["finish_reason"]
+        if finish is not None and not isinstance(finish, str):
+            raise ValueError("invalid finish reason type")
+        if (status in EXCEPTION_STATUSES and finish is not None
+                or status == "ok" and finish != "stop"
+                or status == "invalid_output" and candidate and finish == "stop"):
+            raise ValueError("finish reason contradicts observation status")
+    if ok and not candidate:
         raise ValueError("successful prediction is not a candidate action")
     for arm in ("a", "b"):
         correct = ok and action in {digest(x) for x in pair[f"answers_{arm}"]}
         if row[f"correct_{arm}"] is not correct:
             raise ValueError("prediction score mismatch")
-    for field in ("prompt_tokens", "completion_tokens"):
-        v = row[field]
-        if v is not None and (type(v) is not int or v < 0):
-            raise ValueError("invalid token count")
-    if ok and (row["prompt_tokens"] is None or row["completion_tokens"] is None):
-        raise ValueError("successful call lacks token counts")
+    prompt, completion = row["prompt_tokens"], row["completion_tokens"]
+    if status in EXCEPTION_STATUSES:
+        # No returned completion/usage in this protocol. The attempt is a
+        # scored failure, but its unknown consumption is not an observed zero.
+        if action is not None or prompt is not None or completion is not None:
+            raise ValueError("exception row must not claim a returned action or token usage")
+    elif (type(prompt) is not int or type(completion) is not int
+          or prompt <= 0 or not 0 <= completion <= MAX_TOKENS
+          or prompt + completion > CONTEXT or (ok and completion == 0)):
+        raise ValueError("token counts violate the fixed completion/context budget")
 
 
 def verify_rows(rows, selected):
@@ -305,11 +450,30 @@ def incomplete_summary(rows, selected):
 
 
 def verify_checkpoint(report, selected):
-    if report["source_revision"] != REVISION or report["model_source"] != MODELS[report["model"]]:
+    if report.get("model") not in MODELS or report["source_revision"] != REVISION:
         raise ValueError("checkpoint model/source mismatch")
+    require_fields(report["model_source"], MODELS[report["model"]])
+    if report["model_source"] != MODELS[report["model"]]:
+        raise ValueError("unexpected model source fields")
     if report["status"] != "incomplete_resource_stop":
         raise ValueError("checkpoint must be marked incomplete")
-    if incomplete_summary(report["rows"], selected) != report["summary"]:
+    if "runtime" not in report:
+        # Only the exact historical SmolLM checkpoint lacks actual runtime
+        # metadata. Do not accept another report claiming this exception.
+        if canonical_digest(report) != LEGACY_SMOLLM_CHECKPOINT:
+            raise ValueError("unidentified legacy checkpoint without runtime")
+    else:
+        runtime = report["runtime"]
+        verify_runtime(runtime, {"context": CONTEXT, "seed": SEED, "temperature": 0,
+                                "max_tokens": MAX_TOKENS, "n_batch": 512, "gpu_layers": 0,
+                                "llama_cpp_python": "0.3.38"},
+                       QWEN_TEMPLATE if report["model"] == "qwen" else None)
+        if type(runtime.get("threads")) is not int or runtime["threads"] < 1:
+            raise ValueError("invalid thread count")
+        require_fields(runtime, {"n_threads_batch": runtime["threads"]})
+        if any("finish_reason" not in row for row in report["rows"]):
+            raise ValueError("missing finish reason in new checkpoint")
+    if canonical_digest(incomplete_summary(report["rows"], selected)) != canonical_digest(report["summary"]):
         raise ValueError("checkpoint summary mismatch")
     return report["summary"]
 
@@ -322,23 +486,26 @@ def infer_arm(llm, domain, pair, entry):
         json.dumps(action, ensure_ascii=False) for action in entry["action_set"]), verbose=False)
     begin = time.perf_counter()
     action = None
+    finish = None
     usage = {}
     status = "ok"
     try:
         result = llm.create_chat_completion(
             messages=[{"role": "user", "content": entry["prompt"]}],
-            grammar=grammar, temperature=0, max_tokens=32, seed=SEED)
+            grammar=grammar, temperature=0, max_tokens=MAX_TOKENS, seed=SEED)
         action = result["choices"][0]["message"]["content"]
         usage = result["usage"]
-        if action not in entry["action_set"] or result["choices"][0]["finish_reason"] != "stop":
+        finish = result["choices"][0]["finish_reason"]
+        if action not in entry["action_set"] or finish != "stop":
             status = "invalid_output"
     except (RuntimeError, ValueError) as exc:
-        status = type(exc).__name__
+        status = "ValueError" if isinstance(exc, ValueError) else "RuntimeError"
+        action, usage, finish = None, {}, None
     ok = status == "ok"
     row = {
         "domain": domain, "pair": digest(domain + ":" + pair["pair_id"]),
         "task_group": digest(domain + ":" + pair["task_id"]), "change": pair["type"],
-        "arm": entry["arm"], "status": status,
+        "arm": entry["arm"], "status": status, "finish_reason": finish,
         "prompt_sha256": digest(entry["prompt"]),
         "action_sha256": digest(action) if isinstance(action, str) else None,
         "correct_a": bool(ok and action in pair["answers_a"]),
@@ -352,30 +519,39 @@ def infer_arm(llm, domain, pair, entry):
 def run_reader(key, model_dir, selected, threads, output):
     import llama_cpp
 
+    if llama_cpp.__version__ != "0.3.38":
+        raise ValueError("runtime version mismatch")
     spec = MODELS[key]
     path = model_dir / spec["file"]
+    journal = OutputJournal(output, {"status": "in_progress", "model": key, "rows": []})
     sha_file(path, spec)
     llm = llama_cpp.Llama(model_path=str(path), n_ctx=4096, n_threads=threads,
                           n_threads_batch=threads, n_batch=512, n_gpu_layers=0,
                           seed=SEED, verbose=False)
+    runtime = {"llama_cpp_python": llama_cpp.__version__, "python": platform.python_version(),
+               "machine": platform.machine(), "threads": threads, "n_threads_batch": threads,
+               "context": CONTEXT, "seed": SEED, "effective_chat_format": str(llm.chat_format),
+               "chat_template_sha256": digest(llm.metadata.get("tokenizer.chat_template", "")),
+               "temperature": 0, "max_tokens": MAX_TOKENS, "n_batch": 512, "gpu_layers": 0}
+    verify_runtime(runtime, {"context": CONTEXT, "max_tokens": MAX_TOKENS},
+                   QWEN_TEMPLATE if key == "qwen" else None)
     rows = []
     for domain, pair, a, b, z in selected:
         for entry in (a, b, z):
             row = infer_arm(llm, domain, pair, entry)
+            verify_row(row, domain, pair, entry)
             rows.append(row)
             print(key, domain, entry["arm"], row["status"], row["correct_a"], row["correct_b"], flush=True)
             # Durable local partial checkpoint; incomplete results cannot pass qualification.
-            output.with_suffix(".partial.json").write_text(json.dumps(rows, indent=2) + "\n")
+            journal.checkpoint({"status": "in_progress", "model": key, "source_revision": REVISION,
+                                "model_source": spec, "runtime": runtime, "rows": rows})
     report = {
         "model": key, "model_source": spec, "source_revision": REVISION,
-        "runtime": {"llama_cpp_python": llama_cpp.__version__, "python": platform.python_version(),
-                    "machine": platform.machine(), "threads": threads, "context": 4096,
-                    "seed": SEED, "effective_chat_format": str(llm.chat_format),
-                    "chat_template_sha256": digest(llm.metadata.get("tokenizer.chat_template", "")),
-                    "temperature": 0, "max_tokens": 32, "n_batch": 512, "gpu_layers": 0},
+        "runtime": runtime,
         "summary": score(rows), "rows": rows,
     }
-    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    verify_report(report, selected)
+    journal.finish(report)
     return report
 
 
@@ -395,16 +571,16 @@ def main():
     print(json.dumps({"roster": roster, "selected": len(selected)}, sort_keys=True))
     if args.delivery_audit:
         audit = audit_delivery(args.data, args.download)
-        args.delivery_audit.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
+        write_new_json(args.delivery_audit, audit)
         print(json.dumps(audit, sort_keys=True))
     if args.verify_report:
-        reports = [json.loads(path.read_text()) for path in args.verify_report]
+        reports = [read_report(path) for path in args.verify_report]
         if len(reports) > 1 and (len(reports) != len(MODELS) or {r["model"] for r in reports} != set(MODELS)):
             raise ValueError("joint evidence must contain each fixed reader exactly once")
         for report in reports:
             print(json.dumps(verify_report(report, selected), sort_keys=True))
     if args.verify_checkpoint:
-        report = json.loads(args.verify_checkpoint.read_text())
+        report = read_report(args.verify_checkpoint)
         print(json.dumps(verify_checkpoint(report, selected), sort_keys=True))
     if args.model:
         if args.model_dir is None or args.output is None or args.threads < 1:
