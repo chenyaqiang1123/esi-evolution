@@ -1,0 +1,54 @@
+name: Continuity DC-Bench published calibration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/continuity/dc_bench_calibration.py'
+      - 'experiments/continuity/dc_bench_inputs.json'
+      - 'tests/test_dc_bench_calibration.py'
+      - 'research/continuity/dc-bench-calibration.md'
+      - 'archive/evidence/continuity-dc-bench-*'
+      - '.github/workflows/continuity-dc-bench.yml'
+permissions:
+  contents: read
+jobs:
+  published-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_dc_bench_calibration.py -v
+      - name: Independently obtain pinned files and recompute source scores
+        run: python -m experiments.continuity.dc_bench_calibration "$RUNNER_TEMP/dc-bench" --download --output dc-bench.json
+      - name: Match versioned derived evidence
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, pathlib, zipfile
+          stem=pathlib.Path("archive/evidence/continuity-dc-bench-local-2026-12-21")
+          manifest=json.loads(stem.with_suffix(".json").read_text())
+          assert hashlib.sha256(pathlib.Path("experiments/continuity/dc_bench_inputs.json").read_bytes()).hexdigest()==manifest["lock_sha256"]
+          b=base64.b64decode(stem.with_suffix(".zip.b64").read_text())
+          assert hashlib.sha256(b).hexdigest()==manifest["zip_sha256"]
+          saved=zipfile.ZipFile(io.BytesIO(b)).read("dc-bench.json")
+          assert hashlib.sha256(saved).hexdigest()==manifest["result_sha256"]
+          actual=pathlib.Path("dc-bench.json").read_bytes()
+          assert saved==actual
+          r=json.loads(actual)
+          assert (r["pairs"],r["methods"],r["scored_rows"])==(800,23,73600)
+          for method,obj in r["results"].items():
+              s=obj["overall"]
+              assert sum(s[k] for k in ("both_levels_correct","l1_only_correct","l2_only_correct","neither_level_correct"))==800
+              assert s["l1_both_correct"]==s["both_levels_correct"]+s["l1_only_correct"]
+              assert s["l2_both_correct"]==s["both_levels_correct"]+s["l2_only_correct"]
+              for field in ("domain","type","distance"):
+                  assert sum(x["pairs"] for x in obj[field].values())==800
+          print("Published calibration independently reproduced; no model inferred.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-dc-bench-calibration
+          path: dc-bench.json
+          if-no-files-found: error
