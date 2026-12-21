@@ -1,0 +1,30 @@
+{
+  "code/scripts/uniform_judge_analysis.py": {
+    "bytes": 4084,
+    "sha256": "95a223b450072352a3575106b2c62d7c18d9fdca2ac2ac7d902bd4d95f100ca7"
+  },
+  "data/gemini-00000-of-00001.parquet": {
+    "bytes": 32179,
+    "sha256": "067f08e156a14147df698dbfe2ee105e95e842f9fb199f21d64180b8a0735986"
+  },
+  "data/gpt4o_mini-00000-of-00001.parquet": {
+    "bytes": 457681,
+    "sha256": "58feff0ed55265e6a10fd292b1c231d8278e7432782630140e40065bdeb39b85"
+  },
+  "data/sonnet-00000-of-00001.parquet": {
+    "bytes": 522799,
+    "sha256": "8c178cfee1f3c988f9ec5636e3584fb9be0aa9b5a941e3370508bfb9476ca35e"
+  },
+  "data/sonnet_truncated-00000-of-00001.parquet": {
+    "bytes": 39530,
+    "sha256": "ea1fa3c867332f2aa32887ca7060de0325a83753c9f0f14381cef9b9d5f26032"
+  },
+  "validation/gpt_uniform_sonnet_verdicts.jsonl": {
+    "bytes": 568252,
+    "sha256": "f2300935a6d21a3b92d3428c918668931a8c0bc16167635529cf6a8074646634"
+  },
+  "validation/haiku_verdicts.jsonl": {
+    "bytes": 2017340,
+    "sha256": "eea96dc3a3777319a242b80e8fcdeeebb35a756c1114fa5aa22fe6ff418782d1"
+  }
+}

@@ -5,6 +5,9 @@ on:
     paths:
       - 'experiments/continuity/**'
       - 'tests/test_lme_baseline.py'
+      - 'tests/test_memdelta_audit.py'
+      - 'research/continuity/memdelta-audit.md'
+      - 'archive/evidence/continuity-memdelta-*'
       - '.github/workflows/continuity-calibration.yml'
 permissions:
   contents: read
@@ -37,6 +40,13 @@ jobs:
           assert all(r["delivery_bytes"] <= data["delivery_budget"] for r in data["rows"])
           print("Calibration instances:", data["eligible_count"], "rows:", len(data["rows"]))
           PY
+      - name: Independently verify published cross-reader and judge audit
+        run: |
+          python -m pip install --only-binary=:all: pyarrow==22.0.0
+          python -m unittest discover -s tests -p test_memdelta_audit.py -v
+          python -m experiments.continuity.memdelta_audit "$RUNNER_TEMP/memdelta" "$RUNNER_TEMP/lme.json" \
+            --download --output memdelta.json
+          cmp memdelta.json archive/evidence/continuity-memdelta-local-2026-12-21.json
       - uses: actions/upload-artifact@v4
         with:
           name: continuity-calibration
