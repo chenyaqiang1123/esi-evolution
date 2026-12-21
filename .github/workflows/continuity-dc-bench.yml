@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'experiments/continuity/dc_delivery_contrast.py'
+      - 'experiments/continuity/dc_cost_*'
+      - 'tests/test_dc_cost_lifecycle.py'
+      - 'research/continuity/dc-cost-*.md'
+      - 'archive/evidence/continuity-dc-cost-*.json'
       - 'experiments/continuity/dc_reader_gate.py'
       - 'experiments/continuity/dc_reader_gate*inputs.json'
       - 'tests/test_dc_delivery_contrast.py'
@@ -59,6 +63,16 @@ jobs:
           python -m experiments.continuity.dc_delivery_contrast "$RUNNER_TEMP/dc-bench" \
             --download --output contrast.json
           cmp contrast.json archive/evidence/continuity-dc-delivery-development.json
+      - name: Verify frozen lifecycle replay and archived I/O accounting (not timing rerun)
+        run: |
+          sha256sum --check <<'EOF'
+          ef2911ec0172ed96e4b5cd9aaccae3360426be843b708a12d85171057e6bd7e4  archive/evidence/continuity-dc-cost-development.json
+          baea165a58a0b9fe1381bf5fee001dac8191c0f0b97ea31e615075afe6bfe02b  archive/evidence/continuity-dc-cost-local-io.json
+          EOF
+          python -m unittest discover -s tests -p test_dc_cost_lifecycle.py -v
+          python -m experiments.continuity.dc_cost_lifecycle "$RUNNER_TEMP/dc-bench" \
+            --download --output cost.json --verify-io archive/evidence/continuity-dc-cost-local-io.json
+          cmp cost.json archive/evidence/continuity-dc-cost-development.json
       - uses: actions/upload-artifact@v4
         with:
           name: continuity-dc-bench-calibration

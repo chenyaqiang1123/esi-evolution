@@ -1,0 +1,1340 @@
+{
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "sqlite": "3.55.0",
+    "system": "Linux"
+  },
+  "medians": {
+    "eager_retain_both": {
+      "after_delete_file_bytes": 843776,
+      "after_insert_file_bytes": 843776,
+      "elapsed_ns": {
+        "delete_commit_ns": 184253043,
+        "insert_commit_ns": 164551447,
+        "lookup_read_ns": 2428186,
+        "materialize_and_route_ns": 5239225
+      }
+    },
+    "history_budget": {
+      "after_delete_file_bytes": 606208,
+      "after_insert_file_bytes": 606208,
+      "elapsed_ns": {
+        "delete_commit_ns": 152262415,
+        "insert_commit_ns": 172374190,
+        "lookup_read_ns": 5609539,
+        "materialize_and_route_ns": 6786947
+      }
+    },
+    "history_budget_12k": {
+      "after_delete_file_bytes": 12288,
+      "after_insert_file_bytes": 12288,
+      "elapsed_ns": {
+        "delete_commit_ns": 0,
+        "insert_commit_ns": 0,
+        "lookup_read_ns": 3431926,
+        "materialize_and_route_ns": 9888537
+      }
+    },
+    "history_budget_24k": {
+      "after_delete_file_bytes": 12288,
+      "after_insert_file_bytes": 12288,
+      "elapsed_ns": {
+        "delete_commit_ns": 0,
+        "insert_commit_ns": 0,
+        "lookup_read_ns": 3206717,
+        "materialize_and_route_ns": 13332915
+      }
+    },
+    "history_budget_2k": {
+      "after_delete_file_bytes": 2494464,
+      "after_insert_file_bytes": 2494464,
+      "elapsed_ns": {
+        "delete_commit_ns": 1602093862,
+        "insert_commit_ns": 1712868703,
+        "lookup_read_ns": 5094866,
+        "materialize_and_route_ns": 8657363
+      }
+    },
+    "lazy_ledger_first": {
+      "after_delete_file_bytes": 3772416,
+      "after_insert_file_bytes": 3772416,
+      "elapsed_ns": {
+        "delete_commit_ns": 1727119249,
+        "insert_commit_ns": 1328540037,
+        "lookup_read_ns": 6479614,
+        "materialize_and_route_ns": 7178389
+      }
+    },
+    "ledger_events": {
+      "after_delete_file_bytes": 2834432,
+      "after_insert_file_bytes": 2834432,
+      "elapsed_ns": {
+        "delete_commit_ns": 673217944,
+        "insert_commit_ns": 914792155,
+        "lookup_read_ns": 6494434,
+        "materialize_and_route_ns": 8515795
+      }
+    },
+    "magentic_dyn": {
+      "after_delete_file_bytes": 2998272,
+      "after_insert_file_bytes": 2998272,
+      "elapsed_ns": {
+        "delete_commit_ns": 1043421530,
+        "insert_commit_ns": 852223803,
+        "lookup_read_ns": 3975146,
+        "materialize_and_route_ns": 9831872
+      }
+    },
+    "resum_fixed": {
+      "after_delete_file_bytes": 2457600,
+      "after_insert_file_bytes": 2457600,
+      "elapsed_ns": {
+        "delete_commit_ns": 1082938784,
+        "insert_commit_ns": 1305884648,
+        "lookup_read_ns": 4699300,
+        "materialize_and_route_ns": 7859293
+      }
+    }
+  },
+  "mode": "local_sqlite_io_only_no_model_inference",
+  "plan": "b0dda49877908f1e4b929759afde53001711a930",
+  "runs": {
+    "eager_retain_both": [
+      {
+        "after_delete": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "after_insert": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "counts": {
+          "delete_transactions": 52,
+          "deleted_payload_bytes": 744093,
+          "deleted_rows": 104,
+          "hits": 52,
+          "insert_rows": 104,
+          "insert_transactions": 52,
+          "lookup_queries": 342,
+          "read_payload_bytes": 583813,
+          "requested_artifacts": 684,
+          "requested_copy_bytes": 8163028,
+          "written_payload_bytes": 744093
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 184253043,
+          "insert_commit_ns": 221503791,
+          "lookup_read_ns": 3483970,
+          "materialize_and_route_ns": 15048709
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "after_insert": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "counts": {
+          "delete_transactions": 52,
+          "deleted_payload_bytes": 744093,
+          "deleted_rows": 104,
+          "hits": 52,
+          "insert_rows": 104,
+          "insert_transactions": 52,
+          "lookup_queries": 342,
+          "read_payload_bytes": 583813,
+          "requested_artifacts": 684,
+          "requested_copy_bytes": 8163028,
+          "written_payload_bytes": 744093
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 188494983,
+          "insert_commit_ns": 164551447,
+          "lookup_read_ns": 2241438,
+          "materialize_and_route_ns": 4064310
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "after_insert": {
+          "allocated_bytes": 847872,
+          "file_bytes": 843776,
+          "page_bytes": 4096,
+          "pages": 206
+        },
+        "counts": {
+          "delete_transactions": 52,
+          "deleted_payload_bytes": 744093,
+          "deleted_rows": 104,
+          "hits": 52,
+          "insert_rows": 104,
+          "insert_transactions": 52,
+          "lookup_queries": 342,
+          "read_payload_bytes": 583813,
+          "requested_artifacts": 684,
+          "requested_copy_bytes": 8163028,
+          "written_payload_bytes": 744093
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 166276861,
+          "insert_commit_ns": 155869123,
+          "lookup_read_ns": 2428186,
+          "materialize_and_route_ns": 5239225
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "history_budget": [
+      {
+        "after_delete": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "after_insert": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "counts": {
+          "delete_transactions": 35,
+          "deleted_payload_bytes": 563503,
+          "deleted_rows": 35,
+          "hits": 35,
+          "insert_rows": 35,
+          "insert_transactions": 35,
+          "lookup_queries": 342,
+          "read_payload_bytes": 563503,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6315668,
+          "written_payload_bytes": 563503
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 152262415,
+          "insert_commit_ns": 172374190,
+          "lookup_read_ns": 2756002,
+          "materialize_and_route_ns": 6786947
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "after_insert": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "counts": {
+          "delete_transactions": 35,
+          "deleted_payload_bytes": 563503,
+          "deleted_rows": 35,
+          "hits": 35,
+          "insert_rows": 35,
+          "insert_transactions": 35,
+          "lookup_queries": 342,
+          "read_payload_bytes": 563503,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6315668,
+          "written_payload_bytes": 563503
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 190706338,
+          "insert_commit_ns": 233257913,
+          "lookup_read_ns": 6212056,
+          "materialize_and_route_ns": 13238922
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "after_insert": {
+          "allocated_bytes": 610304,
+          "file_bytes": 606208,
+          "page_bytes": 4096,
+          "pages": 148
+        },
+        "counts": {
+          "delete_transactions": 35,
+          "deleted_payload_bytes": 563503,
+          "deleted_rows": 35,
+          "hits": 35,
+          "insert_rows": 35,
+          "insert_transactions": 35,
+          "lookup_queries": 342,
+          "read_payload_bytes": 563503,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6315668,
+          "written_payload_bytes": 563503
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 147035587,
+          "insert_commit_ns": 122002948,
+          "lookup_read_ns": 5609539,
+          "materialize_and_route_ns": 3661708
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "history_budget_12k": [
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 12328240,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 2116960,
+          "materialize_and_route_ns": 9888537
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 12328240,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 3623204,
+          "materialize_and_route_ns": 15014106
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 12328240,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 3431926,
+          "materialize_and_route_ns": 7854493
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "history_budget_24k": [
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 18638357,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 1742664,
+          "materialize_and_route_ns": 13332915
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 18638357,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 5174394,
+          "materialize_and_route_ns": 34875532
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "after_insert": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "counts": {
+          "delete_transactions": 0,
+          "deleted_payload_bytes": 0,
+          "deleted_rows": 0,
+          "hits": 0,
+          "insert_rows": 0,
+          "insert_transactions": 0,
+          "lookup_queries": 342,
+          "read_payload_bytes": 0,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 18638357,
+          "written_payload_bytes": 0
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 0,
+          "insert_commit_ns": 0,
+          "lookup_read_ns": 3206717,
+          "materialize_and_route_ns": 11382857
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "history_budget_2k": [
+      {
+        "after_delete": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "after_insert": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2036207,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2036207,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2036207,
+          "written_payload_bytes": 2036207
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1170093380,
+          "insert_commit_ns": 1481357879,
+          "lookup_read_ns": 3629345,
+          "materialize_and_route_ns": 5750629
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "after_insert": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2036207,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2036207,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2036207,
+          "written_payload_bytes": 2036207
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 2668898684,
+          "insert_commit_ns": 2321193193,
+          "lookup_read_ns": 25248582,
+          "materialize_and_route_ns": 11989222
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "after_insert": {
+          "allocated_bytes": 2498560,
+          "file_bytes": 2494464,
+          "page_bytes": 4096,
+          "pages": 609
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2036207,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2036207,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2036207,
+          "written_payload_bytes": 2036207
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1602093862,
+          "insert_commit_ns": 1712868703,
+          "lookup_read_ns": 5094866,
+          "materialize_and_route_ns": 8657363
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "lazy_ledger_first": [
+      {
+        "after_delete": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "after_insert": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 3437051,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 3437051,
+          "requested_artifacts": 486,
+          "requested_copy_bytes": 6832025,
+          "written_payload_bytes": 3437051
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1727119249,
+          "insert_commit_ns": 1463682964,
+          "lookup_read_ns": 5683134,
+          "materialize_and_route_ns": 6427454
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "after_insert": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 3437051,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 3437051,
+          "requested_artifacts": 486,
+          "requested_copy_bytes": 6832025,
+          "written_payload_bytes": 3437051
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1799257952,
+          "insert_commit_ns": 1110236998,
+          "lookup_read_ns": 6732715,
+          "materialize_and_route_ns": 13234638
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "after_insert": {
+          "allocated_bytes": 3776512,
+          "file_bytes": 3772416,
+          "page_bytes": 4096,
+          "pages": 921
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 3437051,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 3437051,
+          "requested_artifacts": 486,
+          "requested_copy_bytes": 6832025,
+          "written_payload_bytes": 3437051
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1044736256,
+          "insert_commit_ns": 1328540037,
+          "lookup_read_ns": 6479614,
+          "materialize_and_route_ns": 7178389
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "ledger_events": [
+      {
+        "after_delete": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "after_insert": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "counts": {
+          "delete_transactions": 198,
+          "deleted_payload_bytes": 2626801,
+          "deleted_rows": 198,
+          "hits": 198,
+          "insert_rows": 198,
+          "insert_transactions": 198,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2626801,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6021775,
+          "written_payload_bytes": 2626801
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 673217944,
+          "insert_commit_ns": 914792155,
+          "lookup_read_ns": 6494434,
+          "materialize_and_route_ns": 8906150
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "after_insert": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "counts": {
+          "delete_transactions": 198,
+          "deleted_payload_bytes": 2626801,
+          "deleted_rows": 198,
+          "hits": 198,
+          "insert_rows": 198,
+          "insert_transactions": 198,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2626801,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6021775,
+          "written_payload_bytes": 2626801
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 867255949,
+          "insert_commit_ns": 1558414985,
+          "lookup_read_ns": 12421212,
+          "materialize_and_route_ns": 8515795
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "after_insert": {
+          "allocated_bytes": 2838528,
+          "file_bytes": 2834432,
+          "page_bytes": 4096,
+          "pages": 692
+        },
+        "counts": {
+          "delete_transactions": 198,
+          "deleted_payload_bytes": 2626801,
+          "deleted_rows": 198,
+          "hits": 198,
+          "insert_rows": 198,
+          "insert_transactions": 198,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2626801,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 6021775,
+          "written_payload_bytes": 2626801
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 649058853,
+          "insert_commit_ns": 682200914,
+          "lookup_read_ns": 4335392,
+          "materialize_and_route_ns": 3940550
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "magentic_dyn": [
+      {
+        "after_delete": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "after_insert": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "counts": {
+          "delete_transactions": 239,
+          "deleted_payload_bytes": 2766525,
+          "deleted_rows": 239,
+          "hits": 239,
+          "insert_rows": 239,
+          "insert_transactions": 239,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2766525,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 4736343,
+          "written_payload_bytes": 2766525
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 620610753,
+          "insert_commit_ns": 822134835,
+          "lookup_read_ns": 3476941,
+          "materialize_and_route_ns": 9831872
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "after_insert": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "counts": {
+          "delete_transactions": 239,
+          "deleted_payload_bytes": 2766525,
+          "deleted_rows": 239,
+          "hits": 239,
+          "insert_rows": 239,
+          "insert_transactions": 239,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2766525,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 4736343,
+          "written_payload_bytes": 2766525
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1109968839,
+          "insert_commit_ns": 1175043182,
+          "lookup_read_ns": 5057918,
+          "materialize_and_route_ns": 10295034
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "after_insert": {
+          "allocated_bytes": 3002368,
+          "file_bytes": 2998272,
+          "page_bytes": 4096,
+          "pages": 732
+        },
+        "counts": {
+          "delete_transactions": 239,
+          "deleted_payload_bytes": 2766525,
+          "deleted_rows": 239,
+          "hits": 239,
+          "insert_rows": 239,
+          "insert_transactions": 239,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2766525,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 4736343,
+          "written_payload_bytes": 2766525
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1043421530,
+          "insert_commit_ns": 852223803,
+          "lookup_read_ns": 3975146,
+          "materialize_and_route_ns": 7795324
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ],
+    "resum_fixed": [
+      {
+        "after_delete": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "after_insert": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2141253,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2141253,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2141253,
+          "written_payload_bytes": 2141253
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1064296912,
+          "insert_commit_ns": 996743151,
+          "lookup_read_ns": 3675151,
+          "materialize_and_route_ns": 7996563
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "after_insert": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2141253,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2141253,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2141253,
+          "written_payload_bytes": 2141253
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1082938784,
+          "insert_commit_ns": 1305884648,
+          "lookup_read_ns": 6495648,
+          "materialize_and_route_ns": 7859293
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      },
+      {
+        "after_delete": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "after_insert": {
+          "allocated_bytes": 2461696,
+          "file_bytes": 2457600,
+          "page_bytes": 4096,
+          "pages": 600
+        },
+        "counts": {
+          "delete_transactions": 342,
+          "deleted_payload_bytes": 2141253,
+          "deleted_rows": 342,
+          "hits": 342,
+          "insert_rows": 342,
+          "insert_transactions": 342,
+          "lookup_queries": 342,
+          "read_payload_bytes": 2141253,
+          "requested_artifacts": 342,
+          "requested_copy_bytes": 2141253,
+          "written_payload_bytes": 2141253
+        },
+        "elapsed_ns": {
+          "delete_commit_ns": 1978752542,
+          "insert_commit_ns": 1725642830,
+          "lookup_read_ns": 4699300,
+          "materialize_and_route_ns": 5632608
+        },
+        "initial": {
+          "allocated_bytes": 12288,
+          "file_bytes": 12288,
+          "page_bytes": 4096,
+          "pages": 3
+        },
+        "sqlite": {
+          "cache_size": -2000,
+          "journal_mode": "delete",
+          "page_size": 4096,
+          "synchronous": 2
+        }
+      }
+    ]
+  },
+  "status": "complete",
+  "wall_seconds": 41.49516568000013
+}
