@@ -1,0 +1,162 @@
+{
+  "carousel/carousel_release_history_budget_12k_arms.jsonl": {
+    "bytes": 8014416,
+    "git_blob_sha1": "fc8888a98f39a0f5f5f2249693b88af88e238d8f"
+  },
+  "carousel/carousel_release_history_budget_24k_arms.jsonl": {
+    "bytes": 9895188,
+    "git_blob_sha1": "107cc0aa830b4f34c7b41a89dd858598b42d1e5f"
+  },
+  "carousel/carousel_release_history_budget_2k_arms.jsonl": {
+    "bytes": 1810652,
+    "git_blob_sha1": "9cf50d376323db473be01336af59a143df5e3198"
+  },
+  "carousel/carousel_release_history_budget_arms.jsonl": {
+    "bytes": 4438666,
+    "git_blob_sha1": "3bee5c004ef1e9589de2e69e0cef064a935b03b7"
+  },
+  "carousel/carousel_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6003995,
+    "git_blob_sha1": "feab9ac6fa0d89bbb00a8ea2d6545ae60ef4821e"
+  },
+  "deskflow/deskflow_release_history_budget_12k_arms.jsonl": {
+    "bytes": 9182139,
+    "git_blob_sha1": "11a2c9cc9e86321df3515ccaad8925cd14b76044"
+  },
+  "deskflow/deskflow_release_history_budget_24k_arms.jsonl": {
+    "bytes": 15992967,
+    "sha256": "239dfdff59c08d83067e4a4602f6016e6aed8258d4d929b14b8b487ab09ab49e"
+  },
+  "deskflow/deskflow_release_history_budget_2k_arms.jsonl": {
+    "bytes": 2080041,
+    "git_blob_sha1": "b408f8e16c99fcb23abe283ebd47a961de1078c4"
+  },
+  "deskflow/deskflow_release_history_budget_arms.jsonl": {
+    "bytes": 4960400,
+    "git_blob_sha1": "d9ba9b2154f4790a77350b41f1a8d111b37fa45c"
+  },
+  "deskflow/deskflow_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6640024,
+    "git_blob_sha1": "108a002148281f8af4e16f1246e05b02eaeefe66"
+  },
+  "gatefold/gatefold_release_history_budget_12k_arms.jsonl": {
+    "bytes": 8298869,
+    "git_blob_sha1": "51621dbc22eda7f0a6f3ddd8fdc21a82b87a31da"
+  },
+  "gatefold/gatefold_release_history_budget_24k_arms.jsonl": {
+    "bytes": 11244228,
+    "sha256": "161c5b1e1769cf792768f7f0a04e5e0fe522efc9abe266c37369026029144701"
+  },
+  "gatefold/gatefold_release_history_budget_2k_arms.jsonl": {
+    "bytes": 1858030,
+    "git_blob_sha1": "7018ba7d88f4b0a035ebbb7f4b71dad4942e00bb"
+  },
+  "gatefold/gatefold_release_history_budget_arms.jsonl": {
+    "bytes": 4571947,
+    "git_blob_sha1": "bc8e8620e1a3e0c8670bc8fac808569d12dd76c0"
+  },
+  "gatefold/gatefold_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6296556,
+    "git_blob_sha1": "0d21bc98ae32d0e07a3efe3768282aa1d60cd463"
+  },
+  "northwind/northwind_release_history_budget_12k_arms.jsonl": {
+    "bytes": 8201154,
+    "git_blob_sha1": "5625385c237319fcc71fb2bebfe6e6ae8cbe61a0"
+  },
+  "northwind/northwind_release_history_budget_24k_arms.jsonl": {
+    "bytes": 11434215,
+    "sha256": "65135a235e1e503034a43a46d4afc62b8a538e1ad22c1982fa79a23481b4bded"
+  },
+  "northwind/northwind_release_history_budget_2k_arms.jsonl": {
+    "bytes": 1817173,
+    "git_blob_sha1": "a8482f667b8e9ebd1318bbe43d7ed4f3148c6a21"
+  },
+  "northwind/northwind_release_history_budget_arms.jsonl": {
+    "bytes": 4511433,
+    "git_blob_sha1": "7fb442f7bf1c0b898667e8193c805b6107ebffc9"
+  },
+  "northwind/northwind_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6286104,
+    "git_blob_sha1": "79cb645a444bb5171d87a61bc018763cc06af900"
+  },
+  "pocketflow/pocketflow_release_history_budget_12k_arms.jsonl": {
+    "bytes": 9027172,
+    "git_blob_sha1": "deb99520e5b6a49c0694548a49ca87e0c75f6d33"
+  },
+  "pocketflow/pocketflow_release_history_budget_24k_arms.jsonl": {
+    "bytes": 17083107,
+    "sha256": "ef0f20bf5e0e1c0413181cb97b5b7a4ee771c28569cc90e450e722ccc2b8024a"
+  },
+  "pocketflow/pocketflow_release_history_budget_2k_arms.jsonl": {
+    "bytes": 2089135,
+    "git_blob_sha1": "9a2638302b1ccb9b9a7328ad4250f49faaa88379"
+  },
+  "pocketflow/pocketflow_release_history_budget_arms.jsonl": {
+    "bytes": 4850273,
+    "git_blob_sha1": "c8fe87abe898f0afb3e72e81840a2ddf44eb3ac2"
+  },
+  "pocketflow/pocketflow_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6814379,
+    "git_blob_sha1": "3a89f70865adf3883b9f604c67fb38a8afd5a5c1"
+  },
+  "railplan/railplan_release_history_budget_12k_arms.jsonl": {
+    "bytes": 8223020,
+    "git_blob_sha1": "050750f6daf7d8da42234fab1b1a7b392c9e22ac"
+  },
+  "railplan/railplan_release_history_budget_24k_arms.jsonl": {
+    "bytes": 13327583,
+    "sha256": "e2adcaa7c9529e094079ed100644830a4ce2c997614f1e81a43ac24a6f971518"
+  },
+  "railplan/railplan_release_history_budget_2k_arms.jsonl": {
+    "bytes": 1850907,
+    "git_blob_sha1": "fd422531c328ca231208f9e78b7e5dc600091402"
+  },
+  "railplan/railplan_release_history_budget_arms.jsonl": {
+    "bytes": 4547357,
+    "git_blob_sha1": "6be375c3ad4bcabd43dd8e6748d9895641fac4c6"
+  },
+  "railplan/railplan_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6113647,
+    "git_blob_sha1": "254b5029f20dd935a5760ebb853a066a16e65a63"
+  },
+  "retaildesk/retaildesk_release_history_budget_12k_arms.jsonl": {
+    "bytes": 10421060,
+    "git_blob_sha1": "fdfbbd3cd2540abf6791a77c121620e48e1731a3"
+  },
+  "retaildesk/retaildesk_release_history_budget_24k_arms.jsonl": {
+    "bytes": 12726574,
+    "sha256": "f02ebc86394bb912400112cd082562fb34e573c8285da9f020cdc5c0a453bf6d"
+  },
+  "retaildesk/retaildesk_release_history_budget_2k_arms.jsonl": {
+    "bytes": 3650855,
+    "git_blob_sha1": "39e1f29beba5058a61977125144096b2baae8baa"
+  },
+  "retaildesk/retaildesk_release_history_budget_arms.jsonl": {
+    "bytes": 6498322,
+    "git_blob_sha1": "85989e6946b43fd13fa11630dd8c1e23cc469435"
+  },
+  "retaildesk/retaildesk_release_magentic_dyn_arms.jsonl": {
+    "bytes": 10332196,
+    "git_blob_sha1": "fe403a385e57b67a2d2f809487a95ebd9c8bf8f1"
+  },
+  "tabletop/tabletop_release_history_budget_12k_arms.jsonl": {
+    "bytes": 8160154,
+    "git_blob_sha1": "2dec65ca0a63e83965665ccb98070a9657be9976"
+  },
+  "tabletop/tabletop_release_history_budget_24k_arms.jsonl": {
+    "bytes": 9897940,
+    "git_blob_sha1": "73bf1b325de76afc0282ca53823b725384d3bb42"
+  },
+  "tabletop/tabletop_release_history_budget_2k_arms.jsonl": {
+    "bytes": 1873249,
+    "git_blob_sha1": "6b09bc1ba95cacda95ee4eb01f1d54eb36b1095c"
+  },
+  "tabletop/tabletop_release_history_budget_arms.jsonl": {
+    "bytes": 4511041,
+    "git_blob_sha1": "a0aa89bbd83745ac2e9cf43d11d0ea13a1aca8e1"
+  },
+  "tabletop/tabletop_release_magentic_dyn_arms.jsonl": {
+    "bytes": 6314533,
+    "git_blob_sha1": "08f485f958ae4f17f558afc7cf6760933f5eae9b"
+  }
+}
