@@ -4,8 +4,10 @@ on:
   pull_request:
     paths:
       - 'experiments/continuity/dc_reader_gate*'
+      - 'experiments/continuity/dc_reader_stage.py'
       - 'experiments/continuity/dc_bench_*'
       - 'tests/test_dc_reader_gate.py'
+      - 'tests/test_dc_reader_stage.py'
       - 'research/continuity/dc-reader-gate.md'
       - 'archive/evidence/continuity-dc-reader-*'
       - '.github/workflows/continuity-dc-reader-gate.yml'
@@ -20,7 +22,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p 'test_dc_reader_gate.py' -v
+      - run: python -m unittest discover -s tests -p 'test_dc_reader*.py' -v
+      - name: Check original archives and input locks against reviewed head 1e5c4c1
+        run: |
+          sha256sum --check <<'EOF'
+          4d730ad2cec541c011ca63ac1fbc12127d1c4ae0449b5b3d61fd0a67e4cb07dd  experiments/continuity/dc_reader_gate_delivery_inputs.json
+          eb9dfa5cd26cf7d29811940f007066621d4259908a7ad647e2cecbcaeba5fecb  experiments/continuity/dc_reader_gate_inputs.json
+          4a9941ce8042a780b4841e4cf7a0a29721b549ec2adcc7f2456386ea5eea04a1  experiments/continuity/dc_bench_inputs.json
+          99c334e7702a9bd2345b75ad7d3fc22df12a3e590a7ef9aaa43ae401d5a2b1a6  archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json
+          b4bc387d4f52e62fe751d7fb2648c3060540f535f9a9f407f29b7b645120e17a  archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json
+          4232c2216f537e8d69deb2d0a4d870d9f19632329d902cb3fbf47bea36e0aa95  archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json
+          52f2ea8a9fa77de045ad7f57fbbbb3a02e159b6a799920515942748eb52b195b  archive/evidence/continuity-dc-reader-stage-replay-2026-12-21.json
+          3e7f7136abde120a6726732a279c4c348869dca81180bae7492c235e0ae2912e  archive/evidence/continuity-dc-reader-delivery-2026-12-21.json
+          EOF
       - name: Verify paired delivered-state byte audit against fixed source
         run: |
           python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" --download \
@@ -31,3 +45,13 @@ jobs:
           python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" \
             --verify-report archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json \
               --verify-checkpoint archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json
+      - name: Verify deterministic replay of historical observations
+        run: |
+          python -m experiments.continuity.dc_reader_stage "$RUNNER_TEMP/dc-reader-gate" \
+            --replay archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json \
+              archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json > stage-replay.json
+          cmp stage-replay.json archive/evidence/continuity-dc-reader-stage-replay-2026-12-21.json
+      - name: Verify bounded Qwen3 observation and resource stop
+        run: |
+          python -m experiments.continuity.dc_reader_stage "$RUNNER_TEMP/dc-reader-gate" \
+            --verify archive/evidence/continuity-dc-reader-stage-qwen3-2026-12-21.json
