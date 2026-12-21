@@ -1,5 +1,5 @@
 import unittest
-from experiments.continuity.dc_reader_gate import MODELS, REVISION, delivery_summary, dev_group, digest, score, verify_report, without_state
+from experiments.continuity.dc_reader_gate import MODELS, REVISION, delivery_summary, dev_group, digest, incomplete_summary, score, verify_report, without_state
 
 
 class ReaderGateTests(unittest.TestCase):
@@ -70,6 +70,12 @@ class ReaderGateTests(unittest.TestCase):
                       runtime=dict(context=4096, seed=20261221, temperature=0, max_tokens=32,
                                    n_batch=512, gpu_layers=0, threads=4))
         self.assertEqual(verify_report(report, selected)["oracle_pairs_correct"], 4)
+        partial = incomplete_summary(rows[:15], selected)
+        self.assertEqual(partial["oracle_pairs_completed"], 5)
+        self.assertEqual(partial["oracle_pairs_correct_so_far"], 4)
+        self.assertEqual(partial["oracle_pairs_max_possible"], 15)
+        with self.assertRaises(ValueError):
+            incomplete_summary(rows[1:15], selected)
         report["rows"][0]["action_sha256"] = digest("back")
         with self.assertRaises(ValueError):
             verify_report(report, selected)

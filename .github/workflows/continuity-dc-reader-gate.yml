@@ -26,3 +26,8 @@ jobs:
           python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" --download \
             --delivery-audit dc-delivery.json
           cmp dc-delivery.json archive/evidence/continuity-dc-reader-delivery-2026-12-21.json
+      - name: Verify archived new model scores (not rerunning inference)
+        run: |
+          python -m experiments.continuity.dc_reader_gate "$RUNNER_TEMP/dc-reader-gate" \
+            --verify-report archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json \
+              --verify-checkpoint archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json

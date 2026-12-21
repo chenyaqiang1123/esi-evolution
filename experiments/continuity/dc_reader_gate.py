@@ -234,13 +234,21 @@ def verify_report(report, selected):
             raise ValueError("report runtime deviates from fixed protocol")
     else:
         raise ValueError("report lacks runtime metadata")
+    expected_count = verify_rows(report["rows"], selected)
+    if len(report["rows"]) != expected_count or score(report["rows"]) != report["summary"]:
+        raise ValueError("report roster or summary mismatch")
+    return report["summary"]
+
+
+def verify_rows(rows, selected):
+    """Check identity, outcome and fixed order; a partial prefix is not a full report."""
     expected = {}
     for domain, pair, a, b, z in selected:
         for entry in (a, b, z):
             k = digest(domain + ":" + pair["pair_id"]), entry["arm"]
             expected[k] = (domain, pair, entry)
     observed = set()
-    for row in report["rows"]:
+    for row in rows:
         k = row["pair"], row["arm"]
         if k not in expected or k in observed:
             raise ValueError("unexpected or duplicate scored identity")
@@ -263,8 +271,39 @@ def verify_report(report, selected):
                 raise ValueError("invalid token count")
         if ok and (row["prompt_tokens"] is None or row["completion_tokens"] is None):
             raise ValueError("successful call lacks token counts")
-    if observed != set(expected) or score(report["rows"]) != report["summary"]:
-        raise ValueError("report roster or summary mismatch")
+    order = [(r["pair"], r["arm"]) for r in rows]
+    if order != list(expected)[:len(order)]:
+        raise ValueError("report is not the predetermined ordered prefix")
+    return len(expected)
+
+
+
+def incomplete_summary(rows, selected):
+    """Report only observed counts and a rigorous maximum possible paired score."""
+    count = verify_rows(rows, selected)
+    if not 0 < len(rows) < count:
+        raise ValueError("checkpoint must be nonempty and incomplete")
+    correct = defaultdict(dict)
+    for r in rows:
+        if r["arm"] in ("A", "B"):
+            correct[r["pair"]][r["arm"]] = r[f"correct_{r['arm'].lower()}"]
+    completed = sum(len(v) == 2 for v in correct.values())
+    both = sum(len(v) == 2 and all(v.values()) for v in correct.values())
+    # Each pair having ANY incorrect observed oracle arm is already irrecoverable.
+    impossible = sum(not all(v.values()) for v in correct.values())
+    return {"scheduled_calls": count, "completed_calls": len(rows),
+            "oracle_pairs_completed": completed, "oracle_pairs_correct_so_far": both,
+            "oracle_pairs_max_possible": count // 3 - impossible,
+            "failed_or_invalid_calls": sum(r["status"] != "ok" for r in rows)}
+
+
+def verify_checkpoint(report, selected):
+    if report["source_revision"] != REVISION or report["model_source"] != MODELS[report["model"]]:
+        raise ValueError("checkpoint model/source mismatch")
+    if report["status"] != "incomplete_resource_stop":
+        raise ValueError("checkpoint must be marked incomplete")
+    if incomplete_summary(report["rows"], selected) != report["summary"]:
+        raise ValueError("checkpoint summary mismatch")
     return report["summary"]
 
 
@@ -334,6 +373,7 @@ def main():
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--verify-report", type=Path, nargs="+")
+    parser.add_argument("--verify-checkpoint", type=Path)
     parser.add_argument("--delivery-audit", type=Path, help="write published delivery-byte audit JSON")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -349,6 +389,9 @@ def main():
             raise ValueError("joint evidence must contain each fixed reader exactly once")
         for report in reports:
             print(json.dumps(verify_report(report, selected), sort_keys=True))
+    if args.verify_checkpoint:
+        report = json.loads(args.verify_checkpoint.read_text())
+        print(json.dumps(verify_checkpoint(report, selected), sort_keys=True))
     if args.model:
         if args.model_dir is None or args.output is None or args.threads < 1:
             parser.error("--model requires --model-dir, --output and positive --threads")

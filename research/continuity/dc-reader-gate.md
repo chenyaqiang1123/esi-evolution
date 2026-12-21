@@ -1,6 +1,6 @@
 # DC-Bench: offline reader qualification
 
-**Status: published delivery audit complete; local reader inference in progress.**
+**Status: published delivery audit complete; Qwen complete, SmolLM2 stopped early for runtime; joint gate failed.**
 
 This is a prerequisite for the single knowledge-continuity experiment, not a
 new benchmark, memory method, or test of ESI. See [Issue #32](https://github.com/chenyaqiang1123/esi-evolution/issues/32#issuecomment-7898366599)
@@ -131,3 +131,45 @@ cmp dc-delivery.json archive/evidence/continuity-dc-reader-delivery-2026-12-21.j
 ```
 Evidence: [derived delivery-byte audit](../../archive/evidence/continuity-dc-reader-delivery-2026-12-21.json),
 [locked published prompt inputs](../../experiments/continuity/dc_reader_gate_delivery_inputs.json).
+
+## New local-model result (2026-12-21)
+
+Two official Q4_K_M weights were verified by exact SHA-256 before inference.
+Both ran concurrently on an Intel Xeon Platinum 8573C, CPU-only, 4 threads
+each. The resource stop was not specified in advance: after the runtime
+became impractical (the last completed SmolLM2 prompt took 132 s), its
+process was interrupted, with the unobserved calls left explicitly
+unobserved. Do not treat the partial checkpoint as a complete sample.
+
+| Model | Calls completed | Oracle paired successes | Failed/invalid calls | Gate |
+|---|---:|---:|---:|---|
+| Qwen2.5-1.5B-Instruct | 48/48 | 0/16 | 0/48 | failed |
+| SmolLM2-1.7B-Instruct | 38/48 | 0/13 completed (at most 3/16 possible) | 0/38 | cannot pass; incomplete |
+
+Qwen's oracle arm score was 5/32 vs 9/32 blind, 43,290 prompt tokens and
+186 completion tokens. The 48 calls summed to 1,057 elapsed seconds.
+SmolLM2 had 13 oracle pairs with both answers observed; all failed.
+Even if **every** remaining oracle answer is correct, its final paired
+success is at most 3/16, below the predeclared 4/16 gate. No claim of
+a complete SmolLM2 run or comparative model performance. Stopping the
+run reduces secondary descriptive evidence; it does not reverse the
+logical qualification outcome. CPU wall-time was contended and not a
+measurement of energy or model efficiency.
+
+The two-reader gate therefore cannot pass. Do not proceed to a claimed
+cross-reader memory benefit, tune the held-out roster, or infer that
+ESI fails. This tests the ability to make decisions with known correct
+state under these particular quantized models, chat templates and
+constrained decoding. It does not measure memory quality. The
+next capacity sweep should use more capable, independently sourced
+local models; separate an oracle-only qualification from unneeded
+blind-pair generation (already zero by construction), predeclare any
+resource-time ceiling and prohibit paid APIs. Preserve the same reserved
+groups. No new company telemetry or physical joules were measured.
+
+Evidence: [Qwen complete](../../archive/evidence/continuity-dc-reader-gate-2026-12-21-qwen.json),
+[SmolLM2 incomplete](../../archive/evidence/continuity-dc-reader-gate-2026-12-21-smollm-incomplete.json).
+CI validates the 86 observed calls without new inference, checking
+each digest-derived exact score and the mathematically attainable
+upper bound for the incomplete prefix. Missing calls are not counted
+as observed errors or successes.
