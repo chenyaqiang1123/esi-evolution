@@ -2,8 +2,10 @@
   "algorithm": {
     "bootstrap_unit": "question_id",
     "dc_interval": "Wilson score 95%, unclustered",
+    "float_summation": "math.fsum",
     "interval": "two-sided 95% percentile",
     "replicates": 2000,
+    "reproduce_command": "python3 experiments/continuity/continuity_recalibration.py --output <output>",
     "seed": 20261227
   },
   "dc_bench": {
@@ -2239,21 +2241,21 @@
       "decoded_zip_bytes": 49034,
       "decoded_zip_sha256": "abe92aa04b3ed99a89a5d4641910eb15345ead26abb44cb67f4dc45a77e4ca2f",
       "member": "calibration.json",
-      "path": "/Users/jason.chen/.dsh/bot/workspace/.agent-leader/worktrees/t-cx-esi-recalibration-a1/archive/evidence/continuity-calibration-2026-12-20.zip.b64"
+      "path": "archive/evidence/continuity-calibration-2026-12-20.zip.b64"
     },
     {
       "base64_file_sha256": "2c6c980a87d875cd0e2a55e4412866696c89b64b68446353e4b9953c346071d1",
       "decoded_zip_bytes": 60975,
       "decoded_zip_sha256": "989d1712707cfa1af8e0e1744e29702c8fa271734b616182a73bee257aaca719",
       "member": "calibration.json",
-      "path": "/Users/jason.chen/.dsh/bot/workspace/.agent-leader/worktrees/t-cx-esi-recalibration-a1/archive/evidence/continuity-density-calibration-2026-12-20.zip.b64"
+      "path": "archive/evidence/continuity-density-calibration-2026-12-20.zip.b64"
     },
     {
       "base64_file_sha256": "6acf1359ce2cf7ae4b2b834815c61ce1e4e1f07b4ed5fcd717123abaf23e47c7",
       "decoded_zip_bytes": 14702,
       "decoded_zip_sha256": "6e566a4556e5d6d450a73d7803cc2aebce2a35a51170ea69c066e69dd1daf1a8",
       "member": "dc-bench.json",
-      "path": "/Users/jason.chen/.dsh/bot/workspace/.agent-leader/worktrees/t-cx-esi-recalibration-a1/archive/evidence/continuity-dc-bench-local-2026-12-21.zip.b64"
+      "path": "archive/evidence/continuity-dc-bench-local-2026-12-21.zip.b64"
     }
   ],
   "limitations": [
@@ -2310,7 +2312,7 @@
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
               -0.02850877192982456,
-              0.10178728070175422
+              0.1017872807017542
             ],
             "estimate": 0.037719298245614034,
             "n_pairs": 76
@@ -2401,7 +2403,7 @@
         "metrics": {
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
-              -0.02416666666666667,
+              -0.024166666666666666,
               0.0815899122807017
             ],
             "estimate": 0.02675438596491228,
@@ -2447,15 +2449,15 @@
         "metrics": {
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
-              -0.05574561403508773,
+              -0.055745614035087716,
               0.183799342105263
             ],
-            "estimate": 0.07083333333333332,
+            "estimate": 0.07083333333333335,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
             "ci95_percentile": [
-              -0.2741228070175439,
+              -0.2741228070175438,
               -0.10087719298245615
             ],
             "estimate": -0.18859649122807018,
@@ -2463,10 +2465,10 @@
           },
           "stored_evidence_turn_recall": {
             "ci95_percentile": [
-              -0.3245614035087719,
-              -0.13596491228070173
+              -0.32456140350877194,
+              -0.13596491228070176
             ],
-            "estimate": -0.22807017543859653,
+            "estimate": -0.22807017543859648,
             "n_pairs": 76
           }
         },
@@ -2494,7 +2496,7 @@
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
               0.04011513157894737,
-              0.23795504385964905
+              0.23795504385964902
             ],
             "estimate": 0.1344298245614035,
             "n_pairs": 76
@@ -2542,7 +2544,7 @@
               -0.09520285087719298,
               0.09825657894736836
             ],
-            "estimate": 0.0028508771929824546,
+            "estimate": 0.0028508771929824563,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2588,7 +2590,7 @@
               -0.03289473684210526,
               0.1109758771929824
             ],
-            "estimate": 0.0368421052631579,
+            "estimate": 0.03684210526315789,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2604,7 +2606,7 @@
               -0.6061458333333333,
               -0.3738980263157895
             ],
-            "estimate": -0.4910087719298245,
+            "estimate": -0.4910087719298246,
             "n_pairs": 76
           }
         },
@@ -2650,7 +2652,7 @@
               0.21051535087719297,
               0.3758991228070174
             ],
-            "estimate": 0.28925438596491226,
+            "estimate": 0.2892543859649123,
             "n_pairs": 76
           }
         },
@@ -2677,10 +2679,10 @@
         "metrics": {
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
-              0.022807017543859644,
+              0.022807017543859647,
               0.12237938596491221
             ],
-            "estimate": 0.07061403508771931,
+            "estimate": 0.0706140350877193,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2696,7 +2698,7 @@
               0.1315515350877193,
               0.29714912280701755
             ],
-            "estimate": 0.21162280701754388,
+            "estimate": 0.21162280701754385,
             "n_pairs": 76
           }
         },
@@ -2724,9 +2726,9 @@
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
               -0.02192982456140351,
-              0.09868421052631578
+              0.09868421052631579
             ],
-            "estimate": 0.03771929824561403,
+            "estimate": 0.037719298245614034,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2861,10 +2863,10 @@
         "metrics": {
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
-              -0.024561403508771923,
-              0.19958333333333322
+              -0.024561403508771926,
+              0.1995833333333332
             ],
-            "estimate": 0.09057017543859647,
+            "estimate": 0.0905701754385965,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2880,7 +2882,7 @@
               -0.31798245614035087,
               -0.1337719298245614
             ],
-            "estimate": -0.22807017543859653,
+            "estimate": -0.22807017543859648,
             "n_pairs": 76
           }
         },
@@ -2908,9 +2910,9 @@
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
               0.052845394736842105,
-              0.24123903508771927
+              0.2412390350877192
             ],
-            "estimate": 0.14714912280701753,
+            "estimate": 0.14714912280701756,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
@@ -2953,16 +2955,16 @@
         "metrics": {
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
-              -0.10155701754385967,
+              -0.10155701754385965,
               0.10307017543859649
             ],
-            "estimate": -0.006359649122807018,
+            "estimate": -0.006359649122807017,
             "n_pairs": 76
           },
           "retrieved_evidence_turn_recall": {
             "ci95_percentile": [
               0.0,
-              0.05398026315789456
+              0.053980263157894545
             ],
             "estimate": 0.02236842105263158,
             "n_pairs": 76
@@ -3010,7 +3012,7 @@
               -0.46362938596491227,
               -0.24119517543859664
             ],
-            "estimate": -0.35570175438596485,
+            "estimate": -0.3557017543859649,
             "n_pairs": 76
           },
           "stored_evidence_turn_recall": {
@@ -3018,7 +3020,7 @@
               -0.6138377192982456,
               -0.37456140350877193
             ],
-            "estimate": -0.4910087719298245,
+            "estimate": -0.4910087719298246,
             "n_pairs": 76
           }
         },
@@ -3054,7 +3056,7 @@
           "retrieved_evidence_turn_recall": {
             "ci95_percentile": [
               0.16710526315789473,
-              0.3434374999999999
+              0.34343749999999995
             ],
             "estimate": 0.25592105263157894,
             "n_pairs": 76
@@ -3062,9 +3064,9 @@
           "stored_evidence_turn_recall": {
             "ci95_percentile": [
               0.21117872807017546,
-              0.3791666666666666
+              0.37916666666666665
             ],
-            "estimate": 0.28925438596491226,
+            "estimate": 0.2892543859649123,
             "n_pairs": 76
           }
         },
@@ -3092,7 +3094,7 @@
           "retrieved_evidence_session_recall": {
             "ci95_percentile": [
               0.05263157894736842,
-              0.21798245614035092
+              0.2179824561403509
             ],
             "estimate": 0.1324561403508772,
             "n_pairs": 76
@@ -3110,7 +3112,7 @@
               0.1304550438596491,
               0.29714912280701755
             ],
-            "estimate": 0.21162280701754388,
+            "estimate": 0.21162280701754385,
             "n_pairs": 76
           }
         },

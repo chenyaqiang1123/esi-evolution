@@ -6,6 +6,8 @@
 
 可复现派生证据为 [`continuity-recalibration-2026-12-27.json`](../../archive/evidence/continuity-recalibration-2026-12-27.json)。其中记录三个输入 ZIP 的 Base64 文件与解码 ZIP SHA-256、算法、固定种子 `20261227`、`B=2000` 和全部结果。
 
+重跑命令为 `python3 experiments/continuity/continuity_recalibration.py --output <output>`；派生 JSON 经 `cmp` 验证逐字节可复现，Python 3.12 与 3.9 均一致。
+
 ## 等字节基线再校准
 
 校验得到原归档 1,672 行、扩展归档 2,128 行；原归档计数为 recency/salience/coverage 各 456 行、full/reset 各 152 行，扩展归档另有 density 456 行。重叠 1,672 行排除 `encode_seconds` 与 `decode_rank_delivery_seconds` 后差异为 0。所有比较在相同 question_id、预算和 reader 内配对，以 question_id 为重采样单元；区间是双侧 95% percentile interval，绝非行级独立重采样。

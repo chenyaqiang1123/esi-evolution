@@ -40,9 +40,9 @@ def paired_bootstrap(differences, seed=SEED, replicates=BOOTSTRAP_REPLICATES):
         return None
     rng = random.Random(seed)
     n = len(differences)
-    samples = [sum(differences[rng.randrange(n)] for _ in range(n)) / n
+    samples = [math.fsum(differences[rng.randrange(n)] for _ in range(n)) / n
                for _ in range(replicates)]
-    return {"n_pairs": n, "estimate": sum(differences) / n,
+    return {"n_pairs": n, "estimate": math.fsum(differences) / n,
             "ci95_percentile": [percentile(samples, .025), percentile(samples, .975)]}
 
 
@@ -54,12 +54,12 @@ def wilson(successes, n, z=1.959963984540054):
     return [c-h, c+h]
 
 
-def read_zip_b64(path: Path, member: str):
+def read_zip_b64(path: Path, member: str, repo: Path):
     encoded = path.read_bytes()
     decoded = base64.b64decode(encoded)
     with zipfile.ZipFile(io.BytesIO(decoded)) as zf:
         value = json.loads(zf.read(member))
-    return value, {"path": str(path.as_posix()), "base64_file_sha256": sha256(encoded),
+    return value, {"path": path.relative_to(repo).as_posix(), "base64_file_sha256": sha256(encoded),
                    "decoded_zip_sha256": sha256(decoded), "decoded_zip_bytes": len(decoded),
                    "member": member}
 
@@ -83,9 +83,9 @@ def timing(rows):
 
 def main(repo: Path):
     evidence = repo / "archive/evidence"
-    old, old_meta = read_zip_b64(evidence / "continuity-calibration-2026-12-20.zip.b64", "calibration.json")
-    dense, dense_meta = read_zip_b64(evidence / "continuity-density-calibration-2026-12-20.zip.b64", "calibration.json")
-    dc, dc_meta = read_zip_b64(evidence / "continuity-dc-bench-local-2026-12-21.zip.b64", "dc-bench.json")
+    old, old_meta = read_zip_b64(evidence / "continuity-calibration-2026-12-20.zip.b64", "calibration.json", repo)
+    dense, dense_meta = read_zip_b64(evidence / "continuity-density-calibration-2026-12-20.zip.b64", "calibration.json", repo)
+    dc, dc_meta = read_zip_b64(evidence / "continuity-dc-bench-local-2026-12-21.zip.b64", "dc-bench.json", repo)
 
     excluded = {"encode_seconds", "decode_rank_delivery_seconds"}
     dense_index = {row_key(r): r for r in dense["rows"]}
@@ -166,7 +166,9 @@ def main(repo: Path):
     return {"schema_version": 1, "mode": "archival_development_recalibration_not_confirmatory",
             "algorithm": {"bootstrap_unit": "question_id", "replicates": BOOTSTRAP_REPLICATES,
                           "seed": SEED, "interval": "two-sided 95% percentile",
-                          "dc_interval": "Wilson score 95%, unclustered"},
+                          "dc_interval": "Wilson score 95%, unclustered",
+                          "float_summation": "math.fsum",
+                          "reproduce_command": "python3 experiments/continuity/continuity_recalibration.py --output <output>"},
             "inputs": [old_meta, dense_meta, dc_meta],
             "longmemeval_s": {"selected_ids": 80, "non_abstention_ids": len(ids), "reserved_ids_opened": 0,
                 "reserved_ids_declared": 420, "question_ids": ids, "delivery_budget": dense["delivery_budget"],

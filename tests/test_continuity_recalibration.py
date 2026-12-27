@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -41,6 +43,18 @@ class RecalibrationTest(unittest.TestCase):
         dc = self.result["dc_bench"]
         self.assertEqual(len(dc["method_results"]), 23)
         self.assertFalse(dc["task_group_clustered_intervals"]["available"])
+
+    def test_script_reproduces_archived_evidence_byte_for_byte(self):
+        archived = ROOT / "archive/evidence/continuity-recalibration-2026-12-27.json"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "continuity-recalibration.json"
+            subprocess.run(
+                [sys.executable, str(ROOT / "experiments/continuity/continuity_recalibration.py"),
+                 "--output", str(output)],
+                cwd=ROOT,
+                check=True,
+            )
+            self.assertEqual(output.read_bytes(), archived.read_bytes())
 
 
 if __name__ == "__main__":
