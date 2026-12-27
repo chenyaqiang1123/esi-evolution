@@ -161,7 +161,16 @@ def main(repo: Path):
                  "continuity-dc-reader-stage-replay-2026-12-21.json",
                  "continuity-qa-ci-2026-12-20.json", "continuity-generative-ci-2026-12-20.json"):
         raw = (evidence / name).read_bytes()
-        diagnostics[name] = {"sha256": sha256(raw), "summary": json.loads(raw)}
+        source = json.loads(raw)
+        if isinstance(source, list):
+            summary = [item["summary"] for item in source]
+        elif "summary" in source:
+            summary = source["summary"]
+        else:
+            summary = {key: source[key] for key in
+                       ("non_time_row_field_differences", "metadata_differences",
+                        "ci_gate", "local_gate") if key in source}
+        diagnostics[name] = {"filename": name, "sha256": sha256(raw), "summary": summary}
 
     return {"schema_version": 1, "mode": "archival_development_recalibration_not_confirmatory",
             "algorithm": {"bootstrap_unit": "question_id", "replicates": BOOTSTRAP_REPLICATES,

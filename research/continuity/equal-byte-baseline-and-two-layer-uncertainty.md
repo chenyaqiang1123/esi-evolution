@@ -4,9 +4,9 @@
 
 这是零下载、零新推理的归档开发校准/诊断，**非 confirmatory**。脚本只解码仓库内证据；LongMemEval-S 口径是 80 个预选 ID、其中 76 个非弃权，不是“80 个非弃权”。420 个保留 ID 和 DC-Bench 293 个保留任务组均未打开；没有提出候选或决定 Paper 001 定位。
 
-可复现派生证据为 [`continuity-recalibration-2026-12-27.json`](../../archive/evidence/continuity-recalibration-2026-12-27.json)。其中记录三个输入 ZIP 的 Base64 文件与解码 ZIP SHA-256、算法、固定种子 `20261227`、`B=2000` 和全部结果。
+可复现派生证据为 [`continuity-recalibration-2026-12-27.json`](../../archive/evidence/continuity-recalibration-2026-12-27.json)。其中记录三个输入 ZIP 的 Base64 文件与解码 ZIP SHA-256、算法、固定种子 `20261227`、`B=2000` 和全部结果。读者/仪器诊断只保留最小必要摘要、源文件名与 SHA-256；全文不含完整对话或保留 ID。
 
-重跑命令为 `python3 experiments/continuity/continuity_recalibration.py --output <output>`；派生 JSON 经 `cmp` 验证逐字节可复现，Python 3.12 与 3.9 均一致。
+重跑命令为 `python3 experiments/continuity/continuity_recalibration.py --output <output>`；派生 JSON 经 `cmp` 验证逐字节可复现，bundled Python 3.13.12 与 `/usr/bin/python3` 3.9.6 逐字节一致。CI 使用 3.12.10，但本机未实测该版本；浮点求和使用 `math.fsum`，不依赖解释器的内置求和实现。
 
 ## 等字节基线再校准
 
