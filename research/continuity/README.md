@@ -1,5 +1,7 @@
 # ESI × CST continuity: baseline calibration (Issue #32)
 
+Prior-art 声明边界、唯一可证伪主假设与停止条件见 [Issue #32 先行研究矩阵与预注册](issue32-prior-art-and-preregistration.md)。
+
 Status: planned calibration, no new ESI law or model experiment. This is the
 single active empirical line after PR #31. The following is a research
 design and engineering gate, not a claim of academic novelty.
